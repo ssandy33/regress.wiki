@@ -8,6 +8,20 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 
 ## [Unreleased]
 
+### Added
+
+### Changed
+
+### Fixed
+
+### Removed
+
+### Security
+
+---
+
+## [0.3.2] — 2026-05-05 — Dependency Updates & Schwab Fixes
+
 ### Changed
 
 - Dependency bumps (security + routine maintenance) — pytest 8.3.4 → 9.0.3 (with pytest-asyncio 0.25.0 → 1.3.0 to resolve compatibility), cryptography 46.0.5 → 46.0.7, python-dotenv 1.0.1 → 1.2.2, next 16.1.7 → 16.2.4, axios 1.13.6 → 1.15.2, follow-redirects 1.15.11 → 1.16.0, protocol-buffers-schema 3.6.0 → 3.6.1, picomatch ([#105](https://github.com/ssandy33/regress/pull/105), [#107](https://github.com/ssandy33/regress/pull/107), [#108](https://github.com/ssandy33/regress/pull/108), [#109](https://github.com/ssandy33/regress/pull/109), [#110](https://github.com/ssandy33/regress/pull/110), [#111](https://github.com/ssandy33/regress/pull/111), [#112](https://github.com/ssandy33/regress/pull/112), [#113](https://github.com/ssandy33/regress/pull/113))
@@ -17,6 +31,8 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 - Schwab import: use `/accounts/accountNumbers` endpoint for hash ([#103](https://github.com/ssandy33/regress/pull/103))
 - Account hash validation now allows hyphens and underscores ([#102](https://github.com/ssandy33/regress/pull/102), closes [#98](https://github.com/ssandy33/regress/issues/98))
 - Add `SCHWAB_ENCRYPTION_KEY` to backend environment in `docker-compose.prod.yml` ([#101](https://github.com/ssandy33/regress/pull/101))
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.3.2)
 
 ---
 
