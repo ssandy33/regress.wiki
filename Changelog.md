@@ -1,0 +1,124 @@
+# Changelog
+
+All notable changes to Regress are recorded here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project uses [Semantic Versioning](https://semver.org/).
+
+Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
+
+---
+
+## [Unreleased]
+
+### Changed
+
+- Dependency bumps (security + routine maintenance) — pytest 8.3.4 → 9.0.3 (with pytest-asyncio 0.25.0 → 1.3.0 to resolve compatibility), cryptography 46.0.5 → 46.0.7, python-dotenv 1.0.1 → 1.2.2, next 16.1.7 → 16.2.4, axios 1.13.6 → 1.15.2, follow-redirects 1.15.11 → 1.16.0, protocol-buffers-schema 3.6.0 → 3.6.1, picomatch ([#105](https://github.com/ssandy33/regress/pull/105), [#107](https://github.com/ssandy33/regress/pull/107), [#108](https://github.com/ssandy33/regress/pull/108), [#109](https://github.com/ssandy33/regress/pull/109), [#110](https://github.com/ssandy33/regress/pull/110), [#111](https://github.com/ssandy33/regress/pull/111), [#112](https://github.com/ssandy33/regress/pull/112), [#113](https://github.com/ssandy33/regress/pull/113))
+
+### Fixed
+
+- Schwab import: use `/accounts/accountNumbers` endpoint for hash ([#103](https://github.com/ssandy33/regress/pull/103))
+- Account hash validation now allows hyphens and underscores ([#102](https://github.com/ssandy33/regress/pull/102), closes [#98](https://github.com/ssandy33/regress/issues/98))
+- Add `SCHWAB_ENCRYPTION_KEY` to backend environment in `docker-compose.prod.yml` ([#101](https://github.com/ssandy33/regress/pull/101))
+
+---
+
+## [0.3.1] — 2026-03-22 — Deploy & Observability Fixes
+
+### Fixed
+
+- **Caddy DNS resolution in Docker container** ([#96](https://github.com/ssandy33/regress/pull/96)) — Caddy couldn't reach Let's Encrypt due to systemd-resolved being inaccessible from inside the container. Added explicit DNS servers (Cloudflare + Google).
+- **Deploy directory mismatch** ([#97](https://github.com/ssandy33/regress/pull/97), closes [#95](https://github.com/ssandy33/regress/issues/95)) — CI/CD was deploying to `/opt/regression-tool` but containers run from `~/regress`, making every deploy a no-op.
+- **`SchwabClientError` logging in journal import handlers** ([#100](https://github.com/ssandy33/regress/pull/100), closes [#99](https://github.com/ssandy33/regress/issues/99)) — Error was silently swallowed, making 502s impossible to diagnose from production logs.
+- **Frontend Docker build** ([#94](https://github.com/ssandy33/regress/pull/94)) — `COPY --from=build /app/public ./public` failed when no `public/` directory exists. Added `mkdir -p public` to the build step.
+
+### Added
+
+- **Slack webhook notifications** ([#94](https://github.com/ssandy33/regress/pull/94)) — `SlackNotifier` service for deploy/startup and health degradation events. Reads `SLACK_WEBHOOK_URL` from environment.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.3.1)
+
+---
+
+## [0.3.0] — 2026-03-22 — Observability: Loki + Grafana Log Aggregation
+
+Phase 2 of the observability epic ([#64](https://github.com/ssandy33/regress/issues/64)). Adds centralized log aggregation, replacing the need for SSH + `docker logs` to debug production issues.
+
+### Added
+
+- **Loki + Grafana for centralized log aggregation** ([#93](https://github.com/ssandy33/regress/pull/93), closes [#66](https://github.com/ssandy33/regress/issues/66))
+  - Loki 3.4.2 with local filesystem storage and 14-day retention
+  - Grafana 11.5.2 with pre-provisioned dashboards and alerting
+  - Docker Loki log driver on backend + frontend containers
+  - Caddy reverse proxy route at `/grafana/`
+- **Pre-built dashboards** — "Application Logs" (filterable by container, level, module) and "Errors" (ERROR/WARNING level with stat panels)
+- **Alerting** — error rate alert rule (>5 errors in 5 min) wired to Slack contact point
+- **New env vars** — `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD` (required), `GRAFANA_ROOT_URL`, `SLACK_WEBHOOK_URL`
+- New backend dependency: `PyYAML==6.0.2` (config validation tests)
+
+### Deployment notes
+
+- Install the Loki Docker plugin before deploying:
+  ```
+  docker plugin install grafana/loki-docker-driver:latest --alias loki --grant-all-permissions
+  ```
+- Grafana accessible at `https://<domain>/grafana/` after deployment.
+- `GRAFANA_ADMIN_PASSWORD` must be set — service will not start without it.
+- No DB migrations; no breaking API changes.
+
+### Tests
+
+- 46 config validation tests added; 3 infrastructure tests skipped (require running Docker environment).
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.3.0) · [Compare](https://github.com/ssandy33/regress/compare/v0.2.0...v0.3.0)
+
+---
+
+## [0.2.0] — 2026-03-22 — Bug Fixes & Code Quality
+
+### Changed
+
+- **Removed `GITHUB_ID`/`GITHUB_SECRET` from backend container** ([#81](https://github.com/ssandy33/regress/pull/81), closes [#28](https://github.com/ssandy33/regress/issues/28)) — eliminates unnecessary OAuth secrets from the backend Docker image; these are only needed by the Next.js frontend for NextAuth.
+- **Aligned frontend auth middleware to check only `NEXTAUTH_SECRET`** ([#87](https://github.com/ssandy33/regress/pull/87), closes [#80](https://github.com/ssandy33/regress/issues/80)) — matches the backend's simplified auth check.
+- **GitHub Actions upgraded to Node.js 24-compatible versions** ([#91](https://github.com/ssandy33/regress/pull/91), closes [#79](https://github.com/ssandy33/regress/issues/79)) — ahead of the June 2026 deprecation deadline.
+
+### Added (tests)
+
+- Unit tests for `CacheService` ([#88](https://github.com/ssandy33/regress/pull/88), closes [#82](https://github.com/ssandy33/regress/issues/82)) — 22 tests covering get, set, TTL expiration, stale cache, large payloads, edge cases.
+- Unit tests for transforms and parsing utilities ([#89](https://github.com/ssandy33/regress/pull/89), closes [#83](https://github.com/ssandy33/regress/issues/83)) — 60 tests covering `align_datasets()`, `_infer_frequency()`, `parse_date()`, `to_float()`, `to_int()`. Documents a known `IndexError` in `align_datasets()` when all data is NaN after alignment.
+- Expanded settings router test coverage ([#90](https://github.com/ssandy33/regress/pull/90), closes [#84](https://github.com/ssandy33/regress/issues/84)) — 26 tests for 8 previously untested endpoints: cache clear/freshness, health checks, backup/restore, cache refresh.
+
+### Notes
+
+- All 13 issues in the V0.2 milestone closed.
+- No breaking changes, no new env vars, no migrations.
+- 108 new tests added (total suite 414+).
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.2.0)
+
+---
+
+## [0.1.1] — 2026-03-22 — Bug Fixes
+
+First tagged release.
+
+### Fixed
+
+- **Schwab import 502 on large date ranges** ([#75](https://github.com/ssandy33/regress/pull/75), closes [#73](https://github.com/ssandy33/regress/issues/73)) — adds 365-day date range validation to import endpoints, returning a clear 422 instead of a generic 502. Hardens date validation and logs Schwab error response bodies for debugging.
+- **Import modal dismiss via ESC and backdrop click** ([#76](https://github.com/ssandy33/regress/pull/76), closes [#72](https://github.com/ssandy33/regress/issues/72)) — adds keyboard + backdrop handlers with guards to prevent accidental dismissal during active imports; accessibility improvements (`aria-label` on backdrop).
+- **Refactored `SchwabAuthError` to use error codes** ([#77](https://github.com/ssandy33/regress/pull/77), closes [#71](https://github.com/ssandy33/regress/issues/71)) — introduces a `SchwabAuthCode` enum with 7 stable error codes, replacing brittle substring matching in auth error handling. All raise sites tagged with appropriate codes.
+
+### Notes
+
+- No breaking changes, no new env vars, no migrations.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.1.1)
+
+---
+
+## Maintaining this page
+
+When a new release is cut:
+
+1. Move the **Unreleased** section's bullets under a new version heading with the release date.
+2. Reset **Unreleased** to empty subsections (`Added`, `Changed`, `Fixed`, `Removed`, `Security`).
+3. Add a "Full release notes" link to the corresponding GitHub Release.
+
+When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
