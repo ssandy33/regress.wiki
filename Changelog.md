@@ -20,6 +20,31 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 
 ---
 
+## [0.4.0] — 2026-05-05 — Unified Dashboard
+
+First minor release since v0.3.x. Introduces a unified Dashboard as the default landing experience, summarizing positions, open legs, upcoming expirations, data readiness, and recent activity at a glance.
+
+### Added
+
+- **Unified Dashboard at `/dashboard`** ([#116](https://github.com/ssandy33/regress/pull/116), closes [#114](https://github.com/ssandy33/regress/issues/114)) — new default landing route with a five-card layout: Positions, Open Legs, Upcoming Expirations, Data Readiness, Recent Activity.
+- **New `/api/dashboard` endpoint** aggregating all five cards' data in a single response.
+- **Parallelized Schwab quote fan-out** via `ThreadPoolExecutor` so dashboard loads do not serialize one quote-per-position.
+- **`?position=` deep-link consumer in `JournalPage`** so dashboard rows can link directly to the relevant journal entry.
+
+### Changed
+
+- **Route reshuffle** — Analysis moved from `/` to `/analysis`; `/` now redirects to `/dashboard`. Bookmarked `/?session=X` URLs are preserved (the redirect carries `session` through).
+- **Header nav** updated with a new **Analysis** link alongside Dashboard / Journal.
+
+### Notes
+
+- No breaking API changes; no migrations; no new env vars.
+- Follow-up: [#115](https://github.com/ssandy33/regress/issues/115) tracks consolidating inline Card/StatCard usages introduced alongside this work.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.4.0) · [Compare](https://github.com/ssandy33/regress/compare/v0.3.2...v0.4.0)
+
+---
+
 ## [0.3.2] — 2026-05-05 — Dependency Updates & Schwab Fixes
 
 ### Changed
