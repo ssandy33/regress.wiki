@@ -20,6 +20,23 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 
 ---
 
+## [0.4.1] — 2026-05-05 — Dark Mode Toggle Fix
+
+Patch release. Single fix to make the in-app dark-mode toggle actually drive every `dark:` component variant.
+
+### Fixed
+
+- **Dark-mode toggle now drives every `dark:` component variant** ([#118](https://github.com/ssandy33/regress/pull/118), closes [#117](https://github.com/ssandy33/regress/issues/117)) — the toggle in the header was previously only flipping the body background; component cards, tables, and banners stayed in their light style because Tailwind v4's `dark:` variant defaulted to OS preference instead of the in-app `.dark` class. One-line styling fix in `frontend/app/globals.css` adds `@custom-variant dark (&:where(.dark, .dark *));` to re-bind the `dark:` variant to the class strategy that drives 512 component-level variants throughout the app. Adds a `data-testid` on the toggle and two new Playwright e2e tests covering OS-light-with-toggle and OS-dark-with-toggle flows.
+
+### Notes
+
+- No breaking changes; no migrations; no new env vars.
+- Visual change is what users were *expecting* the toggle to do all along.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.4.1) · [Compare](https://github.com/ssandy33/regress/compare/v0.4.0...v0.4.1)
+
+---
+
 ## [0.4.0] — 2026-05-05 — Unified Dashboard
 
 First minor release since v0.3.x. Introduces a unified Dashboard as the default landing experience, summarizing positions, open legs, upcoming expirations, data readiness, and recent activity at a glance.
