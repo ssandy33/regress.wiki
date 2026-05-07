@@ -20,6 +20,26 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 
 ---
 
+## [0.4.2] — 2026-05-06 — Schwab Import Fix
+
+Patch release. Fixes a P0 bug where Schwab import returned 0 trades for users with real account activity, leaving the new dashboard empty.
+
+### Fixed
+
+- **Schwab import was returning 0 trades for users with real account activity** ([#120](https://github.com/ssandy33/regress/pull/120), closes [#119](https://github.com/ssandy33/regress/issues/119)) — the import path silently dropped data for accounts whose recent activity included assignments / called-away events, or whose activity was older than 30 days. Three contributing causes fixed:
+  - **Backend transaction-types filter widened** in `schwab_client.py` — the request to Schwab's transactions endpoint now includes `RECEIVE_AND_DELIVER` alongside `TRADE`, so assignments and called-away events are returned. Previously only `TRADE` was requested, which made the existing `RECEIVE_DELIVER → assignment / called_away` mappings in `_INSTRUCTION_MAP` unreachable.
+  - **Default date range widened from 30 to 90 days** in `ImportModal.jsx` (server cap remains 365 from [#75](https://github.com/ssandy33/regress/pull/75)), so accounts whose latest activity is older than a month aren't silently empty on first import.
+  - **Empty-preview escape hatch** — when a preview returns 0 trades, an inline banner now offers a one-click **"Look back 365 days"** button that re-runs the preview against the maximum allowed window, instead of forcing the user to cancel and start over.
+
+### Notes
+
+- No breaking changes; no migrations; no new env vars.
+- This unblocks the unified Dashboard ([0.4.0](#040--2026-05-05--unified-dashboard) headline) for users who were seeing empty cards because their import was silently dropping data. P0 bug.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.4.2) · [Compare](https://github.com/ssandy33/regress/compare/v0.4.1...v0.4.2)
+
+---
+
 ## [0.4.1] — 2026-05-05 — Dark Mode Toggle Fix
 
 Patch release. Single fix to make the in-app dark-mode toggle actually drive every `dark:` component variant.
