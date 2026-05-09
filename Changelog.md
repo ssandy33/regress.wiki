@@ -4,9 +4,37 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
+> **Latest release:** [**v0.5.1**](#051--2026-05-09) — 2026-05-09 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.1) · [Compare to v0.5.0](https://github.com/ssandy33/regress/compare/v0.5.0...v0.5.1)
+>
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0 and v0.5.1 both require a one-shot reconcile.
+
+## Versions at a glance
+
+| Version | Date | Summary | Action required |
+|---|---|---|---|
+| [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.1](#051--2026-05-09) | 2026-05-09 | Persist `Trade.closed_at` on consumed legs (zombie-leg fix) | Reconcile |
+| [0.5.0](#050--2026-05-09) | 2026-05-09 | CSV import, position lifecycle, data-management UI, derived labels | Reconcile |
+| [0.4.2](#042--2026-05-06--schwab-import-fix) | 2026-05-06 | Schwab Import Fix (P0: 0-trade imports) | — |
+| [0.4.1](#041--2026-05-05--dark-mode-toggle-fix) | 2026-05-05 | Dark Mode Toggle Fix | — |
+| [0.4.0](#040--2026-05-05--unified-dashboard) | 2026-05-05 | Unified Dashboard at `/dashboard` | — |
+| [0.3.2](#032--2026-05-05--dependency-updates--schwab-fixes) | 2026-05-05 | Dependency Updates & Schwab Fixes | — |
+| [0.3.1](#031--2026-03-22--deploy--observability-fixes) | 2026-03-22 | Deploy & Observability Fixes | — |
+| [0.3.0](#030--2026-03-22--observability-loki--grafana-log-aggregation) | 2026-03-22 | Observability: Loki + Grafana log aggregation | New env vars + Loki plugin |
+| [0.2.0](#020--2026-03-22--bug-fixes--code-quality) | 2026-03-22 | Bug Fixes & Code Quality | — |
+| [0.1.1](#011--2026-03-22--bug-fixes) | 2026-03-22 | First tagged release — bug fixes | — |
+
+### Migration required
+
+- [**v0.5.1**](#051--2026-05-09) — run `make reconcile-positions ARGS=--apply` to re-stamp `Trade.closed_at` on legs closed before this fix.
+- [**v0.5.0**](#050--2026-05-09) — run `make reconcile-positions ARGS=--apply` to re-derive position labels and recompute lifecycle state.
+- [**v0.3.0**](#030--2026-03-22--observability-loki--grafana-log-aggregation) — install the Loki Docker plugin and set `GRAFANA_ADMIN_PASSWORD` before deploying.
+
 ---
 
 ## [Unreleased]
+
+_No changes pending. New PRs land under the relevant subsection below until the next release._
 
 ### Added
 
@@ -26,16 +54,14 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 
 - **Persist `Trade.closed_at` on consumed legs** ([#136](https://github.com/ssandy33/regress/pull/136)). Fixes a bug where closed option legs kept a `NULL` `closed_at` value, leaving them visible as zombies in the dashboard's "Open legs" panel even after the position was fully wheeled out and re-imported. Reported when 17 legs survived a clean + reimport cycle. The closing trade's timestamp is now stamped onto every leg it consumes (FIFO + assignment/called-away + expiration paths).
 
-### Upgrade notes
-
-After deploying, run `cd backend && python -m scripts.reconcile_positions --apply` (or `make reconcile-positions ARGS=--apply`) to re-stamp `Trade.closed_at` on existing legs that were closed before this fix shipped. The dashboard's "Open legs" KPI should drop accordingly.
+> **Migration required.** After deploying, run `cd backend && python -m scripts.reconcile_positions --apply` (or `make reconcile-positions ARGS=--apply`) to re-stamp `Trade.closed_at` on existing legs that were closed before this fix shipped. The dashboard's "Open legs" KPI should drop accordingly.
 
 ### Known issues
 
 - [#125](https://github.com/ssandy33/regress/issues/125) — Schwab Trader API returns 0 transactions despite real account activity. Blocked on Schwab-side permission/scope investigation. CSV import ([#126](https://github.com/ssandy33/regress/pull/126)) is the workaround.
 - [#133](https://github.com/ssandy33/regress/issues/133) — Dashboard notional value can show a small (~$24, ~0.4%) discrepancy vs Schwab's reported market value. Cosmetic; under investigation.
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.1) · [Compare](https://github.com/ssandy33/regress/compare/v0.5.0...v0.5.1)
+[Full release notes][rn-051] · [Compare][cmp-051]
 
 ---
 
@@ -48,16 +74,14 @@ After deploying, run `cd backend && python -m scripts.reconcile_positions --appl
 - **Data-management UI** ([#128](https://github.com/ssandy33/regress/pull/128)). New page to delete individual positions, individual trades, or clear the entire journal — no more raw SQL needed to recover from bad imports.
 - **Position labels derived from state** ([#131](https://github.com/ssandy33/regress/pull/131)). Strategy dropdown removed from import and trade form; position labels (`csp` / `cc` / `wheel` / `holding`) are now computed automatically from the trade ledger.
 
-### Upgrade notes
-
-After deploying, run `cd backend && python -m scripts.reconcile_positions --apply` (or `make reconcile-positions ARGS=--apply`) to re-derive labels and recompute lifecycle state on existing positions.
+> **Migration required.** After deploying, run `cd backend && python -m scripts.reconcile_positions --apply` (or `make reconcile-positions ARGS=--apply`) to re-derive labels and recompute lifecycle state on existing positions.
 
 ### Known issues
 
 - [#125](https://github.com/ssandy33/regress/issues/125) — Schwab Trader API returns 0 transactions despite real account activity. Blocked on Schwab-side permission/scope investigation. CSV import ([#126](https://github.com/ssandy33/regress/pull/126)) is the workaround.
 - [#133](https://github.com/ssandy33/regress/issues/133) — Dashboard notional value can show a small (~$24, ~0.4%) discrepancy vs Schwab's reported market value. Cosmetic; under investigation.
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.0) · [Compare](https://github.com/ssandy33/regress/compare/v0.4.2...v0.5.0)
+[Full release notes][rn-050] · [Compare][cmp-050]
 
 ---
 
@@ -77,7 +101,7 @@ Patch release. Fixes a P0 bug where Schwab import returned 0 trades for users wi
 - No breaking changes; no migrations; no new env vars.
 - This unblocks the unified Dashboard ([0.4.0](#040--2026-05-05--unified-dashboard) headline) for users who were seeing empty cards because their import was silently dropping data. P0 bug.
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.4.2) · [Compare](https://github.com/ssandy33/regress/compare/v0.4.1...v0.4.2)
+[Full release notes][rn-042] · [Compare][cmp-042]
 
 ---
 
@@ -94,7 +118,7 @@ Patch release. Single fix to make the in-app dark-mode toggle actually drive eve
 - No breaking changes; no migrations; no new env vars.
 - Visual change is what users were *expecting* the toggle to do all along.
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.4.1) · [Compare](https://github.com/ssandy33/regress/compare/v0.4.0...v0.4.1)
+[Full release notes][rn-041] · [Compare][cmp-041]
 
 ---
 
@@ -119,7 +143,7 @@ First minor release since v0.3.x. Introduces a unified Dashboard as the default 
 - No breaking API changes; no migrations; no new env vars.
 - Follow-up: [#115](https://github.com/ssandy33/regress/issues/115) tracks consolidating inline Card/StatCard usages introduced alongside this work.
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.4.0) · [Compare](https://github.com/ssandy33/regress/compare/v0.3.2...v0.4.0)
+[Full release notes][rn-040] · [Compare][cmp-040]
 
 ---
 
@@ -135,7 +159,7 @@ First minor release since v0.3.x. Introduces a unified Dashboard as the default 
 - Account hash validation now allows hyphens and underscores ([#102](https://github.com/ssandy33/regress/pull/102), closes [#98](https://github.com/ssandy33/regress/issues/98))
 - Add `SCHWAB_ENCRYPTION_KEY` to backend environment in `docker-compose.prod.yml` ([#101](https://github.com/ssandy33/regress/pull/101))
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.3.2)
+[Full release notes][rn-032] · [Compare][cmp-032]
 
 ---
 
@@ -152,7 +176,7 @@ First minor release since v0.3.x. Introduces a unified Dashboard as the default 
 
 - **Slack webhook notifications** ([#94](https://github.com/ssandy33/regress/pull/94)) — `SlackNotifier` service for deploy/startup and health degradation events. Reads `SLACK_WEBHOOK_URL` from environment.
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.3.1)
+[Full release notes][rn-031] · [Compare][cmp-031]
 
 ---
 
@@ -172,21 +196,17 @@ Phase 2 of the observability epic ([#64](https://github.com/ssandy33/regress/iss
 - **New env vars** — `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD` (required), `GRAFANA_ROOT_URL`, `SLACK_WEBHOOK_URL`
 - New backend dependency: `PyYAML==6.0.2` (config validation tests)
 
-### Deployment notes
-
-- Install the Loki Docker plugin before deploying:
-  ```
-  docker plugin install grafana/loki-docker-driver:latest --alias loki --grant-all-permissions
-  ```
-- Grafana accessible at `https://<domain>/grafana/` after deployment.
-- `GRAFANA_ADMIN_PASSWORD` must be set — service will not start without it.
-- No DB migrations; no breaking API changes.
+> **Deployment notes.** Install the Loki Docker plugin before deploying:
+> ```
+> docker plugin install grafana/loki-docker-driver:latest --alias loki --grant-all-permissions
+> ```
+> Grafana accessible at `https://<domain>/grafana/` after deployment. `GRAFANA_ADMIN_PASSWORD` must be set — service will not start without it. No DB migrations; no breaking API changes.
 
 ### Tests
 
 - 46 config validation tests added; 3 infrastructure tests skipped (require running Docker environment).
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.3.0) · [Compare](https://github.com/ssandy33/regress/compare/v0.2.0...v0.3.0)
+[Full release notes][rn-030] · [Compare][cmp-030]
 
 ---
 
@@ -210,7 +230,7 @@ Phase 2 of the observability epic ([#64](https://github.com/ssandy33/regress/iss
 - No breaking changes, no new env vars, no migrations.
 - 108 new tests added (total suite 414+).
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.2.0)
+[Full release notes][rn-020] · [Compare][cmp-020]
 
 ---
 
@@ -228,7 +248,7 @@ First tagged release.
 
 - No breaking changes, no new env vars, no migrations.
 
-[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.1.1)
+[Full release notes][rn-011] _(no Compare link — first tagged release)_
 
 ---
 
@@ -239,5 +259,29 @@ When a new release is cut:
 1. Move the **Unreleased** section's bullets under a new version heading with the release date.
 2. Reset **Unreleased** to empty subsections (`Added`, `Changed`, `Fixed`, `Removed`, `Security`).
 3. Add a "Full release notes" link to the corresponding GitHub Release.
+4. Add a row to the **Versions at a glance** table at the top of the page.
+5. Add a **Migration required** entry under that callout if the release needs a reconcile, env var, or other deploy-time action.
 
 When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
+
+<!-- Reference-style links: keep at bottom for clean diffs. -->
+[rn-051]: https://github.com/ssandy33/regress/releases/tag/v0.5.1
+[rn-050]: https://github.com/ssandy33/regress/releases/tag/v0.5.0
+[rn-042]: https://github.com/ssandy33/regress/releases/tag/v0.4.2
+[rn-041]: https://github.com/ssandy33/regress/releases/tag/v0.4.1
+[rn-040]: https://github.com/ssandy33/regress/releases/tag/v0.4.0
+[rn-032]: https://github.com/ssandy33/regress/releases/tag/v0.3.2
+[rn-031]: https://github.com/ssandy33/regress/releases/tag/v0.3.1
+[rn-030]: https://github.com/ssandy33/regress/releases/tag/v0.3.0
+[rn-020]: https://github.com/ssandy33/regress/releases/tag/v0.2.0
+[rn-011]: https://github.com/ssandy33/regress/releases/tag/v0.1.1
+
+[cmp-051]: https://github.com/ssandy33/regress/compare/v0.5.0...v0.5.1
+[cmp-050]: https://github.com/ssandy33/regress/compare/v0.4.2...v0.5.0
+[cmp-042]: https://github.com/ssandy33/regress/compare/v0.4.1...v0.4.2
+[cmp-041]: https://github.com/ssandy33/regress/compare/v0.4.0...v0.4.1
+[cmp-040]: https://github.com/ssandy33/regress/compare/v0.3.2...v0.4.0
+[cmp-032]: https://github.com/ssandy33/regress/compare/v0.3.1...v0.3.2
+[cmp-031]: https://github.com/ssandy33/regress/compare/v0.3.0...v0.3.1
+[cmp-030]: https://github.com/ssandy33/regress/compare/v0.2.0...v0.3.0
+[cmp-020]: https://github.com/ssandy33/regress/compare/v0.1.1...v0.2.0
