@@ -20,6 +20,47 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 
 ---
 
+## [0.5.1] — 2026-05-09
+
+### Highlights
+
+- **Persist `Trade.closed_at` on consumed legs** ([#136](https://github.com/ssandy33/regress/pull/136)). Fixes a bug where closed option legs kept a `NULL` `closed_at` value, leaving them visible as zombies in the dashboard's "Open legs" panel even after the position was fully wheeled out and re-imported. Reported when 17 legs survived a clean + reimport cycle. The closing trade's timestamp is now stamped onto every leg it consumes (FIFO + assignment/called-away + expiration paths).
+
+### Upgrade notes
+
+After deploying, run `cd backend && python -m scripts.reconcile_positions --apply` (or `make reconcile-positions ARGS=--apply`) to re-stamp `Trade.closed_at` on existing legs that were closed before this fix shipped. The dashboard's "Open legs" KPI should drop accordingly.
+
+### Known issues
+
+- [#125](https://github.com/ssandy33/regress/issues/125) — Schwab Trader API returns 0 transactions despite real account activity. Blocked on Schwab-side permission/scope investigation. CSV import ([#126](https://github.com/ssandy33/regress/pull/126)) is the workaround.
+- [#133](https://github.com/ssandy33/regress/issues/133) — Dashboard notional value can show a small (~$24, ~0.4%) discrepancy vs Schwab's reported market value. Cosmetic; under investigation.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.1) · [Compare](https://github.com/ssandy33/regress/compare/v0.5.0...v0.5.1)
+
+---
+
+## [0.5.0] — 2026-05-09
+
+### Highlights
+
+- **CSV import for historical Schwab options trades** ([#126](https://github.com/ssandy33/regress/pull/126)). Workaround for accounts where the Schwab Trader API returns 0 trades — upload an exported transactions CSV directly.
+- **Position lifecycle tracking** ([#127](https://github.com/ssandy33/regress/pull/127)). Imports now correctly track position state, equity legs, and aggregated shares across rolls and partial fills. Includes a one-shot reconciliation script (`make reconcile-positions ARGS=--apply`) for cleaning up existing journals.
+- **Data-management UI** ([#128](https://github.com/ssandy33/regress/pull/128)). New page to delete individual positions, individual trades, or clear the entire journal — no more raw SQL needed to recover from bad imports.
+- **Position labels derived from state** ([#131](https://github.com/ssandy33/regress/pull/131)). Strategy dropdown removed from import and trade form; position labels (`csp` / `cc` / `wheel` / `holding`) are now computed automatically from the trade ledger.
+
+### Upgrade notes
+
+After deploying, run `cd backend && python -m scripts.reconcile_positions --apply` (or `make reconcile-positions ARGS=--apply`) to re-derive labels and recompute lifecycle state on existing positions.
+
+### Known issues
+
+- [#125](https://github.com/ssandy33/regress/issues/125) — Schwab Trader API returns 0 transactions despite real account activity. Blocked on Schwab-side permission/scope investigation. CSV import ([#126](https://github.com/ssandy33/regress/pull/126)) is the workaround.
+- [#133](https://github.com/ssandy33/regress/issues/133) — Dashboard notional value can show a small (~$24, ~0.4%) discrepancy vs Schwab's reported market value. Cosmetic; under investigation.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.0) · [Compare](https://github.com/ssandy33/regress/compare/v0.4.2...v0.5.0)
+
+---
+
 ## [0.4.2] — 2026-05-06 — Schwab Import Fix
 
 Patch release. Fixes a P0 bug where Schwab import returned 0 trades for users with real account activity, leaving the new dashboard empty.
