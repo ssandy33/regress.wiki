@@ -6,6 +6,36 @@
 
 This is the V1.0 destination. Every milestone (V0.4 → V0.6 → V0.7 → V0.8 → V1.0) earns its place by moving toward this statement: **find** trades that fit configurable rules, **manage** them with portfolio-aware alerts, and **learn** from them via cycle-level performance tracking.
 
+## Pillar → milestone mapping
+
+The three pillars in the North Star — **configurable rules**, **portfolio-aware alerts**, and **cycle-level performance tracking** — each have a clear path through the milestones. Every open milestone earns its place by advancing at least one pillar; the table below makes the contract explicit so scope decisions can be checked against it.
+
+| Pillar | Primary milestone | Done when | Key issues |
+|---|---|---|---|
+| **Configurable rules** — encode the wheel strategy as machine-readable rules the dashboard can measure against | [V0.6 — Decision Dashboard + Trading OKRs](Roadmap#v06--decision-dashboard--trading-okrs) | The 18 OKR thresholds (premium target, capital deployment range, concentration cap, loss-review %, DTE/delta ranges, management triggers, etc.) persist across sessions and are editable from a single OKR Settings page. | [#156](https://github.com/ssandy33/regress/issues/156), [#158](https://github.com/ssandy33/regress/issues/158), [#160](https://github.com/ssandy33/regress/issues/160) |
+| **Portfolio-aware alerts** — surface what needs attention based on current portfolio state vs configured rules | [V0.6 — Decision Dashboard + Trading OKRs](Roadmap#v06--decision-dashboard--trading-okrs) (with downstream alerting in [V0.7](Roadmap#v07--trade-sync--analytics)) | Dashboard's Next Actions panel renders cards generated from OKR breaches and management triggers (50% profit, 21 DTE, 7 DTE, assignment risk, concentration, loss-review). Each card cites a reason and links to the impacted position or leg. Future async alerts (push / email) extend this in V0.7. | [#146](https://github.com/ssandy33/regress/issues/146), [#147](https://github.com/ssandy33/regress/issues/147), [#152](https://github.com/ssandy33/regress/issues/152), [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159) |
+| **Cycle-level performance tracking** — measure how each wheel cycle performed end-to-end | [V0.7 — Trade Sync & Analytics](Roadmap#v07--trade-sync--analytics) | Each closed wheel cycle (CSP → assignment → CC → called-away or expiration) produces a single rollup showing realized return, premium kept vs assigned, days in trade, rule adherence, and cycle outcome. Powers the Recent Activity OKR-impact view. | [#52](https://github.com/ssandy33/regress/issues/52), [#74](https://github.com/ssandy33/regress/issues/74), [#125](https://github.com/ssandy33/regress/issues/125) (ops blocker for #74) |
+
+### Enabling work (not pillars themselves)
+
+These milestones don't directly deliver a pillar but unblock or harden the ones that do:
+
+- **V0.4 — Journal Reliability** *(closed)* — gave us a trustworthy trade ledger. Without it, none of the three pillars could rely on the underlying data. See `#127`, `#134`, `#136`, `#138`.
+- **[V0.7.x — UX polish & PR review follow-ups](Roadmap#v07x--ux-polish--pr-review-follow-ups)** — the parallel polish track. Pays down review debt accumulated while shipping the pillar work.
+- **[V0.8 — Security Hardening](Roadmap#v08--security-hardening)** — production-ready posture so the cockpit is safe to run as the user's daily tool, not just dev-mode.
+- **[V1.0 — Production Polish & Docs](Roadmap#v10--production-polish--docs)** — capstone. Docs, observability, and deploy-from-cold so the cockpit graduates from "running on my machine" to "an operator can stand it up."
+
+### How to use this mapping
+
+When a new issue is filed or a scope change is proposed, ask:
+1. **Which pillar does this advance?** If none, it's enabling work or out of scope.
+2. **Does it move the pillar's "Done when" closer?** If not, defer or rescope.
+3. **Does it duplicate work already in another milestone?** If so, fold it in instead of opening a parallel track.
+
+If a pillar's "Done when" criteria can't be met by the current milestone scope, raise it before adding more issues — the answer is usually to extend the milestone, not to invent a new one.
+
+---
+
 ---
 
 _This page captures the longer-form strategic narrative for the project — vision, themes, and exploratory directions. For the concrete near-term execution plan, see [Roadmap](Roadmap)._

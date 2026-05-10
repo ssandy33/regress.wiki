@@ -2,7 +2,7 @@
 
 _Last updated: 2026-05-10_
 
-_See also: [Strategy](Strategy) — longer-form vision and themes._
+_See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](Strategy#north-star--regress-10), and the [Pillar → Milestone Mapping](Strategy#pillar--milestone-mapping)._
 
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones) for Regress. The plan below reflects the agreed sequencing through V1.0.
 
