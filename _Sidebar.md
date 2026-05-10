@@ -4,6 +4,7 @@
 - [[Getting Started|Getting-Started]]
 - [[Project Overview|Project-Overview]]
 - [[Roadmap]]
+- [[Strategy]]
 - [[Changelog]]
 
 ---

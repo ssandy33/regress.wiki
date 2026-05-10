@@ -2,6 +2,8 @@
 
 _Last updated: 2026-05-09_
 
+_See also: [Strategy](Strategy) — longer-form vision and themes._
+
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones) for Regress. The plan below was just applied to the issue tracker and reflects the agreed sequencing through V1.0.
 
 ## Milestone summary
