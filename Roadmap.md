@@ -21,6 +21,7 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 - Order: **V0.4 → V0.6 → V0.7 → V0.8 → V1.0**.
 - **V0.7.x** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
+- **V0.5 is intentionally skipped.** The v0.5.x semver line (v0.5.0 – v0.5.3) shipped the V0.4 — Journal Reliability work plus parallel V0.7.x polish, before the milestone-to-semver alignment policy was adopted. Going forward, semver minors are aligned to milestone numbers — see [Changelog](Changelog) for the v0.5.x history.
 - [#125](https://github.com/ssandy33/regress/issues/125) must resolve before [#74](https://github.com/ssandy33/regress/issues/74) can be implemented. The Schwab Trader API permission scope is a silent blocker for any auto-sync work — without that, transactions return empty regardless of how the sync is built.
 
 ---
