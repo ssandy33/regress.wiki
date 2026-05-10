@@ -4,15 +4,16 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.1**](#051--2026-05-09) — 2026-05-09 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.1) · [Compare to v0.5.0](https://github.com/ssandy33/regress/compare/v0.5.0...v0.5.1)
+> **Latest release:** [**v0.5.2**](#052--2026-05-09) — 2026-05-09 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.2) · [Compare to v0.5.1](https://github.com/ssandy33/regress/compare/v0.5.1...v0.5.2)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0 and v0.5.1 both require a one-shot reconcile.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0 and v0.5.1 both require a one-shot reconcile (now also available from Settings → Reconcile Journal as of v0.5.2).
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.2](#052--2026-05-09) | 2026-05-09 | Reconcile Journal action in Settings (UI surface for existing CLI) | — |
 | [0.5.1](#051--2026-05-09) | 2026-05-09 | Persist `Trade.closed_at` on consumed legs (zombie-leg fix) | Reconcile |
 | [0.5.0](#050--2026-05-09) | 2026-05-09 | CSV import, position lifecycle, data-management UI, derived labels | Reconcile |
 | [0.4.2](#042--2026-05-06--schwab-import-fix) | 2026-05-06 | Schwab Import Fix (P0: 0-trade imports) | — |
@@ -45,6 +46,32 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.2] — 2026-05-09
+
+### Highlights
+
+- **Reconcile Journal action in Settings** ([#140](https://github.com/ssandy33/regress/pull/140), closes [#139](https://github.com/ssandy33/regress/issues/139)). The position-lifecycle reconcile that was previously CLI-only (`backend/scripts/reconcile_positions.py`) is now exposed as a non-destructive UI surface in Settings, above the Danger Zone. Operators can preview the diff and explicitly Apply — same Preview/Apply pattern as Sync. Fixes the workflow where users with stale `Trade.closed_at` values (e.g. the zombie legs structurally fixed in [#136](https://github.com/ssandy33/regress/pull/136)) had to SSH or run a local script to clean up their journal.
+
+### Added
+
+- New endpoint `POST /api/journal/reconcile` to perform the reconcile transactionally. The existing `GET /api/journal/reconcile/preview` is unchanged.
+- New Settings UI section "Reconcile Journal" above the Danger Zone, with Preview and Apply controls.
+
+### Changed
+
+- `backend/scripts/reconcile_positions.py` is now a thin wrapper around the shared `reconcile` service so UI and CLI behavior stay in lockstep.
+
+> **No migration required.** Pure addition: new endpoint, new UI section, no schema changes, no breaking changes. Users still carrying legs with `NULL` `closed_at` from before [#136](https://github.com/ssandy33/regress/pull/136) can now run Settings → Reconcile Journal (Preview, then Apply) instead of SSH-ing to run `make reconcile-positions`.
+
+### Known issues
+
+- [#125](https://github.com/ssandy33/regress/issues/125) — Schwab Trader API returns 0 transactions despite real account activity. Blocked on Schwab-side permission/scope investigation. CSV import ([#126](https://github.com/ssandy33/regress/pull/126)) is the workaround.
+- [#133](https://github.com/ssandy33/regress/issues/133) — Dashboard notional value can show a small (~$24, ~0.4%) discrepancy vs Schwab's reported market value. Cosmetic; under investigation.
+
+[Full release notes][rn-052] · [Compare][cmp-052]
 
 ---
 
@@ -265,6 +292,7 @@ When a new release is cut:
 When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
 
 <!-- Reference-style links: keep at bottom for clean diffs. -->
+[rn-052]: https://github.com/ssandy33/regress/releases/tag/v0.5.2
 [rn-051]: https://github.com/ssandy33/regress/releases/tag/v0.5.1
 [rn-050]: https://github.com/ssandy33/regress/releases/tag/v0.5.0
 [rn-042]: https://github.com/ssandy33/regress/releases/tag/v0.4.2
@@ -276,6 +304,7 @@ When a PR merges to `main` between releases, append a one-line entry under the a
 [rn-020]: https://github.com/ssandy33/regress/releases/tag/v0.2.0
 [rn-011]: https://github.com/ssandy33/regress/releases/tag/v0.1.1
 
+[cmp-052]: https://github.com/ssandy33/regress/compare/v0.5.1...v0.5.2
 [cmp-051]: https://github.com/ssandy33/regress/compare/v0.5.0...v0.5.1
 [cmp-050]: https://github.com/ssandy33/regress/compare/v0.4.2...v0.5.0
 [cmp-042]: https://github.com/ssandy33/regress/compare/v0.4.1...v0.4.2
