@@ -15,7 +15,7 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 | **V0.7 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. | [#74](https://github.com/ssandy33/regress/issues/74) (P1), [#52](https://github.com/ssandy33/regress/issues/52) (P1), [#78](https://github.com/ssandy33/regress/issues/78), [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker) |
 | **V0.7.x — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#141](https://github.com/ssandy33/regress/issues/141), [#142](https://github.com/ssandy33/regress/issues/142), [#143](https://github.com/ssandy33/regress/issues/143), [#144](https://github.com/ssandy33/regress/issues/144), [#145](https://github.com/ssandy33/regress/issues/145) |
 | **V0.8 — Security Hardening** | Production-ready security posture. | [#33](https://github.com/ssandy33/regress/issues/33) (P2), [#85](https://github.com/ssandy33/regress/issues/85) (P2) |
-| **V1.0 — Production Polish & Docs** | Capstone release. Operator can deploy this from cold. | [#22](https://github.com/ssandy33/regress/issues/22), [#23](https://github.com/ssandy33/regress/issues/23), [#24](https://github.com/ssandy33/regress/issues/24), [#31](https://github.com/ssandy33/regress/issues/31), [#67](https://github.com/ssandy33/regress/issues/67), [#86](https://github.com/ssandy33/regress/issues/86) |
+| **V1.0 — Production Polish & Docs** | [North Star](Strategy#north-star--regress-10): a personal wheel-strategy cockpit. Capstone release — wrap up docs, observability, and deployment so an operator can deploy from cold. | [#22](https://github.com/ssandy33/regress/issues/22), [#23](https://github.com/ssandy33/regress/issues/23), [#24](https://github.com/ssandy33/regress/issues/24), [#31](https://github.com/ssandy33/regress/issues/31), [#67](https://github.com/ssandy33/regress/issues/67), [#86](https://github.com/ssandy33/regress/issues/86) |
 
 ## Sequencing
 
@@ -149,7 +149,7 @@ Broker trade execution; fully automated trading; predictive AI buy/sell recommen
 
 ## V1.0 — Production Polish & Docs
 
-**Goal:** Capstone release. Operator can deploy this from cold.
+**Goal:** Hit the [North Star](Strategy#north-star--regress-10): "Regress 1.0 is a personal wheel-strategy cockpit that helps me consistently find, manage, and learn from trades using configurable rules, portfolio-aware alerts, and cycle-level performance tracking." — wrap up docs, observability, and deployment so an operator can deploy this from cold.
 
 **Sequencing:** Final milestone. Pulls together docs, observability, and deployment requirements.
 

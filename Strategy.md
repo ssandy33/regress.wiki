@@ -1,5 +1,13 @@
 # Strategy
 
+## North Star — Regress 1.0
+
+> Regress 1.0 is a personal wheel-strategy cockpit that helps me consistently find, manage, and learn from trades using configurable rules, portfolio-aware alerts, and cycle-level performance tracking.
+
+This is the V1.0 destination. Every milestone (V0.4 → V0.6 → V0.7 → V0.8 → V1.0) earns its place by moving toward this statement: **find** trades that fit configurable rules, **manage** them with portfolio-aware alerts, and **learn** from them via cycle-level performance tracking.
+
+---
+
 _This page captures the longer-form strategic narrative for the project — vision, themes, and exploratory directions. For the concrete near-term execution plan, see [Roadmap](Roadmap)._
 
 _Lifted from the previous Roadmap.md on 2026-05-09._

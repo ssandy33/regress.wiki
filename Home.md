@@ -1,5 +1,7 @@
 # Regress Wiki
 
+> **North Star (V1.0):** Regress 1.0 is a personal wheel-strategy cockpit that helps me consistently find, manage, and learn from trades using configurable rules, portfolio-aware alerts, and cycle-level performance tracking.
+
 **Regress** is a self-hosted retail-trading research workbench that combines regression analysis, a wheel-strategy options scanner, and a trade journal in one product surface.
 
 The strongest product idea is the fusion of macro/statistical analysis with practical wheel-trading workflows — most retail tools separate research, option screening, and journaling into different products. Regress brings them into a single feedback loop.
