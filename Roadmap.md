@@ -12,10 +12,10 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 |---|---|---|
 | **V0.4 — Journal Reliability** | Close the loop on data integrity from the position-lifecycle work (#127–#137). Make the journal trustworthy before adding new features on top. | [#138](https://github.com/ssandy33/regress/issues/138) (P1) |
 | **V0.6 — Decision Dashboard + Trading OKRs** | Evolve the dashboard from status overview into a trading operating system. Decision dashboard refactor plus a configurable trading-OKR layer (scorecard, KR exceptions in Next Actions, rule-compliance signals). | [#146](https://github.com/ssandy33/regress/issues/146) (P0), [#147](https://github.com/ssandy33/regress/issues/147) (P0), [#148](https://github.com/ssandy33/regress/issues/148) (P1), [#149](https://github.com/ssandy33/regress/issues/149) (P1), [#150](https://github.com/ssandy33/regress/issues/150) (P1), [#151](https://github.com/ssandy33/regress/issues/151) (P1), [#152](https://github.com/ssandy33/regress/issues/152) (P0), [#153](https://github.com/ssandy33/regress/issues/153) (P2), [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1) |
-| **V0.7 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. | [#74](https://github.com/ssandy33/regress/issues/74) (P1), [#52](https://github.com/ssandy33/regress/issues/52) (P1), [#78](https://github.com/ssandy33/regress/issues/78), [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker) |
-| **V0.7.x — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#141](https://github.com/ssandy33/regress/issues/141), [#142](https://github.com/ssandy33/regress/issues/142), [#143](https://github.com/ssandy33/regress/issues/143), [#144](https://github.com/ssandy33/regress/issues/144), [#145](https://github.com/ssandy33/regress/issues/145) |
-| **V0.8 — Security Hardening** | Production-ready security posture. | [#33](https://github.com/ssandy33/regress/issues/33) (P2), [#85](https://github.com/ssandy33/regress/issues/85) (P2) |
-| **V1.0 — Production Polish & Docs** | [North Star](Strategy#north-star--regress-10): a personal wheel-strategy cockpit. Capstone release — wrap up docs, observability, and deployment so an operator can deploy from cold. | [#22](https://github.com/ssandy33/regress/issues/22), [#23](https://github.com/ssandy33/regress/issues/23), [#24](https://github.com/ssandy33/regress/issues/24), [#31](https://github.com/ssandy33/regress/issues/31), [#67](https://github.com/ssandy33/regress/issues/67), [#86](https://github.com/ssandy33/regress/issues/86) |
+| **V0.7 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. Pillar 3 (cycle-level performance tracking) lands here. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade), [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker, gates Schwab API path only) |
+| **V0.7.x — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#144](https://github.com/ssandy33/regress/issues/144), [#145](https://github.com/ssandy33/regress/issues/145), [#86](https://github.com/ssandy33/regress/issues/86) (test backfill) |
+| **V0.8 — Security Hardening** | Production-ready security posture and ops observability. | [#33](https://github.com/ssandy33/regress/issues/33) (P2), [#85](https://github.com/ssandy33/regress/issues/85) (P2), [#67](https://github.com/ssandy33/regress/issues/67) (P2 ops, scoped to /metrics) |
+| **V1.0 — Capstone: cockpit completion + ship-ready** | [North Star](Strategy#north-star--regress-10): a personal wheel-strategy cockpit. Capstone — manage/learn pillars complete, docs and deployment ready for cold-start. Find pillar [deferred to v1.1+](#beyond-v10--v11). | [#22](https://github.com/ssandy33/regress/issues/22), [#23](https://github.com/ssandy33/regress/issues/23), [#24](https://github.com/ssandy33/regress/issues/24), [#31](https://github.com/ssandy33/regress/issues/31) |
 
 ## Sequencing
 
@@ -147,9 +147,11 @@ Broker trade execution; fully automated trading; predictive AI buy/sell recommen
 
 ---
 
-## V1.0 — Production Polish & Docs
+## V1.0 — Capstone: cockpit completion + ship-ready
 
-**Goal:** Hit the [North Star](Strategy#north-star--regress-10): "Regress 1.0 is a personal wheel-strategy cockpit that helps me consistently find, manage, and learn from trades using configurable rules, portfolio-aware alerts, and cycle-level performance tracking." — wrap up docs, observability, and deployment so an operator can deploy this from cold.
+**Goal:** Hit the [North Star](Strategy#north-star--regress-10) for the manage/learn half of the verb triplet: "Regress 1.0 is a personal wheel-strategy cockpit that helps me consistently find, manage, and learn from trades using configurable rules, portfolio-aware alerts, and cycle-level performance tracking." Find pillar is [deferred to v1.1+](#beyond-v10--v11). Wrap up docs and deployment so an operator can deploy this from cold.
+
+**Sequencing:** Final milestone. Pulls together docs and deployment requirements after V0.6, V0.7, and V0.8 land. Test backfill (#86) and full Prometheus/Grafana observability (#67) moved out — see V0.7.x and V0.8 respectively.
 
 **Sequencing:** Final milestone. Pulls together docs, observability, and deployment requirements.
 
@@ -167,3 +169,13 @@ Broker trade execution; fully automated trading; predictive AI buy/sell recommen
 This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milestones). The **source of truth is the issue tracker** — if a milestone, priority, or issue scope changes there, this page is updated to match. Treat any drift between this page and GitHub as a wiki bug, not a planning bug.
 
 See [[Project-Overview]] for current state and positioning context.
+
+---
+
+## Beyond V1.0 — v1.1+
+
+**Find pillar (deferred from V1.0).** The North Star verb triplet is **find / manage / learn**. V1.0 ships the manage/learn cockpit (configurable rules + portfolio-aware alerts + cycle-level performance). The find half — watchlists, IV-rank-driven idea funnel, scanner-output persistence — slips to v1.1+ to keep V1.0 scope honest.
+
+Tracker: [#154](https://github.com/ssandy33/regress/issues/154) (Watchlist / Opportunities section). Currently icebox / unmilestoned — promote and split into UI shell + data plumbing when v1.1 planning starts.
+
+Other v1.1+ candidates that fall out of the audit: alternative brokerage data sources (resilience for the Schwab API gate); push/email alerting beyond dashboard surfaces; tax-lot accounting if it ever becomes ask-driven.

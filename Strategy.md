@@ -34,6 +34,12 @@ When a new issue is filed or a scope change is proposed, ask:
 
 If a pillar's "Done when" criteria can't be met by the current milestone scope, raise it before adding more issues — the answer is usually to extend the milestone, not to invent a new one.
 
+### Find pillar — deferred to v1.1+
+
+The North Star verb triplet is **find / manage / learn**. V1.0 ships **manage** and **learn** via the three pillars above. The **find** half — watchlist / opportunities scanner with IV rank, persisted scanner output, and per-ticker regression signals — is **deferred to v1.1+** to keep V1.0 scope honest.
+
+Tracker: [#154](https://github.com/ssandy33/regress/issues/154). Currently icebox; promote and split into UI shell + data plumbing when v1.1 planning starts.
+
 ---
 
 ---
