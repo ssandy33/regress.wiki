@@ -1,121 +1,93 @@
 # Roadmap
 
-The recommended sequence moves Regress from "five tools sharing a header" to a daily decision-support cockpit. Near-term work establishes the missing trading context and lifecycle. Medium-term work makes the product position-aware. Longer-term work layers AI on top of grounded data.
+_Last updated: 2026-05-09_
 
-## Near term
+This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones) for Regress. The plan below was just applied to the issue tracker and reflects the agreed sequencing through V1.0.
 
-### Add a dashboard
+## Milestone summary
 
-Make the app open on portfolio state, open option legs, upcoming expirations, data-source readiness, and top alerts. This should be the **default route** because it answers what the user should pay attention to today — instead of opening into a research page before any portfolio context is established.
-
-### Unify onboarding
-
-Merge FRED and Schwab setup into one **readiness flow** with a skip path and a clear explanation of what each integration unlocks. Add a demo/sample-data mode so the product can show its value before credentials are connected.
-
-Today, FRED setup appears as a first-run flow while Schwab OAuth lives under Settings — that creates hidden friction because the options scanner and import workflows are materially constrained until brokerage access is configured.
-
-### Add wheel-cycle tracking
-
-Introduce **cycle-level entities** in the journal that link a cash-secured put, assignment, covered call, roll, and call-away into one lifecycle. Calculate:
-
-- Realized return per cycle
-- Effective entry price
-- Premium kept vs. assigned
-- Days in trade
-- Assignment events
-- Rule adherence (e.g., 10% rule)
-
-This converts journal entries from a ledger into strategy-level performance.
-
-### Improve navigation
-
-Replace the thin header with a persistent left rail (or stronger top nav) showing active states, recent sessions, saved views, and portfolio context. The current navigation makes Analysis, Options, Journal, Settings, and Help feel like five tools in a row rather than one workflow.
-
----
-
-## Medium term
-
-### Build position-aware actions
-
-Let a user select an open position and generate **close, roll, hold, or new-leg alternatives**. Show the math, assumptions, DTE, strike distance, IV, risk, and trade-offs.
-
-This extends the scanner from "what could I open?" to "what should I do with what I already have?" — which is more valuable for active wheel traders.
-
-### Create watchlists and screeners
-
-Add persistent watchlists that combine:
-
-- Price and IV rank
-- Earnings proximity
-- Regression signals
-- Wheel eligibility
-- User-defined tags
-
-Watchlists become the persistent idea funnel between research and trading decisions.
-
-### Add alerts
-
-Use the existing notifier foundation for:
-
-- Expiration windows
-- Profit targets
-- Assignment risk
-- IV spikes
-- Earnings proximity
-- Stale-data events
-- Regression-threshold changes
-
-This turns passive analysis into an operating system that pages the user when action is warranted.
-
-### Enhance option analytics
-
-Add:
-
-- Probability of profit (POP)
-- Expected value (EV)
-- Breakeven display
-- IV rank and IV percentile
-- P/L-at-expiration visuals
-
-These add option-quality context beyond raw premium and delta.
-
----
-
-## Longer term
-
-### Layer in AI copilots
-
-Start with use cases that are **grounded in existing data**, not predictive. Safer and more valuable than raw buy/sell prediction:
-
-| AI feature | What it does | Guardrails |
+| Milestone | Goal | Issues |
 |---|---|---|
-| Trade-cycle post-mortem summarizer | Converts journal history into lessons: premium kept, assignment context, effective entry, mistakes, rule adherence | Ground in journal + market data only; no forward-looking claims |
-| Natural-language scanner | "Find CSPs under $50 with high IV, 30–45 DTE, no earnings, 1.5% monthly return" | Translate to deterministic filters; show the generated filter set before results |
-| Position-aware roll explainer | Ranks close/roll/hold/do-nothing with trade-offs | Show metrics, assumptions, alternatives; never auto-execute |
-| Regression explainer | Explains R², p-values, stationarity, differencing, VIF, spurious-correlation risk in plain English | Ground in model output; show uncertainty prominently |
-| Regression feature suggester | Suggests candidate independent variables for a target ticker | Keep provenance for each factor; compare against baseline |
-| Earnings/news summarizer | Summarizes what changed for held/watched tickers; maps to open risk | Cite underlying news; separate facts from interpretation |
-| Macro-regime classifier | Tags sessions and trades by rate, volatility, inflation, market regime | Transparent rules first, AI narration second |
-| Data-quality narrator | Explains stale, resampled, missing, aligned-data warnings in one paragraph | Always surface the raw warning next to the AI explanation |
+| **V0.4 — Journal Reliability** | Close the loop on data integrity from the position-lifecycle work (#127–#137). Make the journal trustworthy before adding new features on top. | [#138](https://github.com/ssandy33/regress/issues/138) (P1), [#139](https://github.com/ssandy33/regress/issues/139) (P1), [#133](https://github.com/ssandy33/regress/issues/133) (P3) |
+| **V0.5 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. | [#74](https://github.com/ssandy33/regress/issues/74) (P1), [#52](https://github.com/ssandy33/regress/issues/52) (P1), [#78](https://github.com/ssandy33/regress/issues/78), [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker) |
+| **V0.5.x — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4) |
+| **V0.6 — Security Hardening** | Production-ready security posture. | [#33](https://github.com/ssandy33/regress/issues/33) (P2), [#85](https://github.com/ssandy33/regress/issues/85) (P2) |
+| **V1.0 — Production Polish & Docs** | Capstone release. Operator can deploy this from cold. | [#22](https://github.com/ssandy33/regress/issues/22), [#23](https://github.com/ssandy33/regress/issues/23), [#24](https://github.com/ssandy33/regress/issues/24), [#31](https://github.com/ssandy33/regress/issues/31), [#67](https://github.com/ssandy33/regress/issues/67), [#86](https://github.com/ssandy33/regress/issues/86) |
 
-### Personalize from trade history
+## Sequencing
 
-Use the journal to identify patterns: poor exits, concentration risk, earnings exposure, over-rolling, strategies with weak realized return.
-
-### Create thesis memory
-
-Attach every trade to a thesis, evidence, and outcome — so Regress becomes a personal trading knowledge base over time.
-
-### Prepare for multi-user or hosted mode
-
-If the product moves beyond a personal tool: account isolation, permissions, audit logs, and harder-edged secure data handling.
+- Order: **V0.4 → V0.5 → V0.6 → V1.0**.
+- **V0.5.x** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
+- [#125](https://github.com/ssandy33/regress/issues/125) must resolve before [#74](https://github.com/ssandy33/regress/issues/74) can be implemented. The Schwab Trader API permission scope is a silent blocker for any auto-sync work — without that, transactions return empty regardless of how the sync is built.
 
 ---
 
-## Product loop the roadmap is building toward
+## V0.4 — Journal Reliability
 
-> Monitor dashboard → find candidates → inspect research → open or manage a position → journal the action → receive alerts → close or roll → learn from the post-mortem.
+**Goal:** Close the loop on data integrity from the position-lifecycle work (#127–#137). Make the journal trustworthy before adding new features on top.
 
-Each loop creates more structured data for the next loop. That's the flywheel AI can amplify — not by predicting price direction, but by making the existing regression, scanner, and journal data easier to act on.
+**Sequencing:** First milestone. Blocks V0.5 because trade sync and analytics rest on a reliable journal.
+
+- [#138](https://github.com/ssandy33/regress/issues/138) (P1) — recompute_position_state: synthetic closed_at blocks later real resolution from overwriting
+- [#139](https://github.com/ssandy33/regress/issues/139) (P1) — Add 'Reconcile journal' action to Settings (non-destructive UI for recompute)
+- [#133](https://github.com/ssandy33/regress/issues/133) (P3) — Dashboard notional ~$24 off vs Schwab market value — investigate post-reconciliation
+
+---
+
+## V0.5 — Trade Sync & Analytics
+
+**Goal:** Make the journal stay current automatically and surface wheel-strategy performance.
+
+**Sequencing:** Follows V0.4. Internal blocker: [#125](https://github.com/ssandy33/regress/issues/125) must land before [#74](https://github.com/ssandy33/regress/issues/74).
+
+- [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker) — Schwab Trader API returns 0 transactions despite real account activity — likely app-permission scope issue
+- [#74](https://github.com/ssandy33/regress/issues/74) (P1) — Add automatic background sync for Schwab transactions
+- [#52](https://github.com/ssandy33/regress/issues/52) (P1) — Win/Loss Tracking — Measure Strategy Performance by Trade
+- [#78](https://github.com/ssandy33/regress/issues/78) — Improve navigation UX by implementing sidebar layout
+
+---
+
+## V0.5.x — UX polish & PR review follow-ups
+
+**Goal:** Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items.
+
+**Sequencing:** Runs in parallel with V0.4/V0.5/V0.6 as fill-in work.
+
+- [#115](https://github.com/ssandy33/regress/issues/115) (P3) — Consolidate inline Card/StatCard/StatusPill/EmptyState usages into shared components
+- [#121](https://github.com/ssandy33/regress/issues/121) (P3) — Schwab import: "Look back 365 days" button stays visible after a second empty preview
+- [#122](https://github.com/ssandy33/regress/issues/122) (P4) — Promote db_session fixture in test_schwab_import.py to conftest.py
+- [#123](https://github.com/ssandy33/regress/issues/123) (P4) — Skipped manual Schwab import e2e test has empty body — flipping .skip would silently pass
+
+---
+
+## V0.6 — Security Hardening
+
+**Goal:** Production-ready security posture.
+
+**Sequencing:** Follows V0.5. Hardens the surface area before docs/ops capstone in V1.0.
+
+- [#33](https://github.com/ssandy33/regress/issues/33) (P2) — Implement nonce-based CSP instead of unsafe-inline for script-src
+- [#85](https://github.com/ssandy33/regress/issues/85) (P2) — Add tests for config credential retrieval and main.py security checks
+
+---
+
+## V1.0 — Production Polish & Docs
+
+**Goal:** Capstone release. Operator can deploy this from cold.
+
+**Sequencing:** Final milestone. Pulls together docs, observability, and deployment requirements.
+
+- [#22](https://github.com/ssandy33/regress/issues/22) — Document DB file permissions and service account requirements
+- [#23](https://github.com/ssandy33/regress/issues/23) — Document non-root user requirement for production deployment
+- [#24](https://github.com/ssandy33/regress/issues/24) — Document reverse proxy as a security requirement
+- [#31](https://github.com/ssandy33/regress/issues/31) — Add C4 architecture diagrams
+- [#67](https://github.com/ssandy33/regress/issues/67) — Add Prometheus + Grafana for metrics and alerting
+- [#86](https://github.com/ssandy33/regress/issues/86) — Add tests for Zillow/FRED data fetcher paths and /help page E2E
+
+---
+
+## How this list is maintained
+
+This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milestones). The **source of truth is the issue tracker** — if a milestone, priority, or issue scope changes there, this page is updated to match. Treat any drift between this page and GitHub as a wiki bug, not a planning bug.
 
 See [[Project-Overview]] for current state and positioning context.
