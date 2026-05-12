@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.3**](#053--2026-05-09) — 2026-05-09 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.3) · [Compare to v0.5.2](https://github.com/ssandy33/regress/compare/v0.5.2...v0.5.3)
+> **Latest release:** [**v0.5.4**](#054--2026-05-12--decision-dashboard) — 2026-05-12 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.4) · [Compare to v0.5.3](https://github.com/ssandy33/regress/compare/v0.5.3...v0.5.4)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`).
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.4 requires no migration.
 >
-> v0.5.3 closes the **V0.4 — Journal Reliability** milestone.
+> v0.5.4 closes the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.4](#054--2026-05-12--decision-dashboard) | 2026-05-12 | Decision Dashboard — Next Actions, 7-tile KPI row, Data Readiness Banner, card upgrades (closes V0.5.4 milestone) | — |
 | [0.5.3](#053--2026-05-09) | 2026-05-09 | Real resolution overwrites synthetic calendar stamp (closes V0.4 milestone) | Reconcile |
 | [0.5.2](#052--2026-05-09) | 2026-05-09 | Reconcile Journal action in Settings (UI surface for existing CLI) | — |
 | [0.5.1](#051--2026-05-09) | 2026-05-09 | Persist `Trade.closed_at` on consumed legs (zombie-leg fix) | Reconcile |
@@ -50,6 +51,36 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.4] — 2026-05-12 — Decision Dashboard
+
+### Highlights
+
+- **Dashboard now answers "what should I do next?"** The dashboard transforms from a passive overview into a ranked, action-oriented decision surface. A new Next Actions section surfaces the highest-priority work, the KPI row expands from 4 to 7 tiles, every card was upgraded with richer detail, and a new Data Readiness Banner makes data-quality gaps visible before they cause bad calls.
+- **Closes the V0.5.4 — Decision Dashboard milestone** (8 issues, 6 PRs).
+
+### Added
+
+- Backend foundation — action engine, KPI extensions, and signal fields on `/api/dashboard` ([#163](https://github.com/ssandy33/regress/pull/163), closes [#146](https://github.com/ssandy33/regress/issues/146)).
+- Data Readiness Banner with severity ranking and session dismiss ([#167](https://github.com/ssandy33/regress/pull/167), closes [#147](https://github.com/ssandy33/regress/issues/147)).
+- Next Actions section with priority-ranked cards (up to 5 actions) ([#168](https://github.com/ssandy33/regress/pull/168), closes [#152](https://github.com/ssandy33/regress/issues/152)).
+
+### Changed
+
+- KPI row extended from 4 to 7 tiles — adds `largest_risk`, `premium_collected`, `realized_pl`, `largest_loser`; Upcoming Expirations card upgraded with earnings, premium-remaining, and suggested-window lines; Open Legs card upgraded with %-captured, risk, and action columns ([#169](https://github.com/ssandy33/regress/pull/169), closes [#148](https://github.com/ssandy33/regress/issues/148), [#149](https://github.com/ssandy33/regress/issues/149), [#150](https://github.com/ssandy33/regress/issues/150)).
+- Positions card refactored into a triage table with cost-basis dual-line, %P/L, status, and next-action columns ([#174](https://github.com/ssandy33/regress/pull/174), closes [#151](https://github.com/ssandy33/regress/issues/151)).
+- Recent Activity card refactored with filter chips and ticker search, repositioned lower on the page to make room for action-oriented surfaces ([#178](https://github.com/ssandy33/regress/pull/178), closes [#153](https://github.com/ssandy33/regress/issues/153)).
+
+> **No migration required.** Frontend-only changes except the additive backend foundation in [#163](https://github.com/ssandy33/regress/pull/163) — no schema changes, no new env vars, no breaking API changes.
+
+### Known issues
+
+- [#125](https://github.com/ssandy33/regress/issues/125) — Schwab Trader API returns 0 transactions despite real account activity. Blocked on Schwab-side permission/scope investigation. CSV import is the workaround.
+- [#133](https://github.com/ssandy33/regress/issues/133) — Dashboard notional value can show a small (~$24, ~0.4%) discrepancy vs Schwab's reported market value. Cosmetic; under investigation.
+
+[Full release notes][rn-054] · [Compare][cmp-054]
 
 ---
 
@@ -318,6 +349,7 @@ When a new release is cut:
 When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
 
 <!-- Reference-style links: keep at bottom for clean diffs. -->
+[rn-054]: https://github.com/ssandy33/regress/releases/tag/v0.5.4
 [rn-053]: https://github.com/ssandy33/regress/releases/tag/v0.5.3
 [rn-052]: https://github.com/ssandy33/regress/releases/tag/v0.5.2
 [rn-051]: https://github.com/ssandy33/regress/releases/tag/v0.5.1
@@ -331,6 +363,7 @@ When a PR merges to `main` between releases, append a one-line entry under the a
 [rn-020]: https://github.com/ssandy33/regress/releases/tag/v0.2.0
 [rn-011]: https://github.com/ssandy33/regress/releases/tag/v0.1.1
 
+[cmp-054]: https://github.com/ssandy33/regress/compare/v0.5.3...v0.5.4
 [cmp-053]: https://github.com/ssandy33/regress/compare/v0.5.2...v0.5.3
 [cmp-052]: https://github.com/ssandy33/regress/compare/v0.5.1...v0.5.2
 [cmp-051]: https://github.com/ssandy33/regress/compare/v0.5.0...v0.5.1
