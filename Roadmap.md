@@ -1,6 +1,6 @@
 # Roadmap
 
-_Last updated: 2026-05-10_
+_Last updated: 2026-05-11_
 
 _See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](Strategy#north-star--regress-10), and the [Pillar → Milestone Mapping](Strategy#pillar--milestone-mapping)._
 
@@ -11,7 +11,8 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 | Milestone | Goal | Issues |
 |---|---|---|
 | **V0.4 — Journal Reliability** | Close the loop on data integrity from the position-lifecycle work (#127–#137). Make the journal trustworthy before adding new features on top. | [#138](https://github.com/ssandy33/regress/issues/138) (P1) |
-| **V0.6 — Decision Dashboard + Trading OKRs** | Evolve the dashboard from status overview into a trading operating system. Decision dashboard refactor plus a configurable trading-OKR layer (scorecard, KR exceptions in Next Actions, rule-compliance signals). | [#146](https://github.com/ssandy33/regress/issues/146) (P0), [#147](https://github.com/ssandy33/regress/issues/147) (P0), [#148](https://github.com/ssandy33/regress/issues/148) (P1), [#149](https://github.com/ssandy33/regress/issues/149) (P1), [#150](https://github.com/ssandy33/regress/issues/150) (P1), [#151](https://github.com/ssandy33/regress/issues/151) (P1), [#152](https://github.com/ssandy33/regress/issues/152) (P0), [#153](https://github.com/ssandy33/regress/issues/153) (P2), [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1) |
+| **V0.5.4 — Decision Dashboard** | Upgrade the dashboard to answer "what should I do next?" — backend action engine, 7-tile KPI row, upgraded Positions/Legs/Expirations cards, Next Actions section, and Data Readiness Banner. | [#146](https://github.com/ssandy33/regress/issues/146) (P0), [#147](https://github.com/ssandy33/regress/issues/147) (P0), [#148](https://github.com/ssandy33/regress/issues/148) (P1), [#149](https://github.com/ssandy33/regress/issues/149) (P1), [#150](https://github.com/ssandy33/regress/issues/150) (P1), [#151](https://github.com/ssandy33/regress/issues/151) (P1), [#152](https://github.com/ssandy33/regress/issues/152) (P0), [#153](https://github.com/ssandy33/regress/issues/153) (P2) |
+| **V0.6 — OKR Foundation + Scorecard** | Configurable trading-OKR layer: OKR config persistence, computation engine, Settings page, and 6-KR scorecard tiles above the KPI row. Requires V0.5.4 dashboard foundation. | [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1) |
 | **V0.7 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. Pillar 3 (cycle-level performance tracking) lands here. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade), [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker, gates Schwab API path only) |
 | **V0.7.x — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#144](https://github.com/ssandy33/regress/issues/144), [#145](https://github.com/ssandy33/regress/issues/145), [#86](https://github.com/ssandy33/regress/issues/86) (test backfill) |
 | **V0.8 — Security Hardening** | Production-ready security posture and ops observability. | [#33](https://github.com/ssandy33/regress/issues/33) (P2), [#85](https://github.com/ssandy33/regress/issues/85) (P2), [#67](https://github.com/ssandy33/regress/issues/67) (P2 ops, scoped to /metrics) |
@@ -19,9 +20,10 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 ## Sequencing
 
-- Order: **V0.4 → V0.6 → V0.7 → V0.8 → V1.0**.
+- Order: **V0.4 → V0.5.4 → V0.6 → V0.7 → V0.8 → V1.0**.
 - **V0.7.x** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
-- **V0.5 is intentionally skipped.** The v0.5.x semver line (v0.5.0 – v0.5.3) shipped the V0.4 — Journal Reliability work plus parallel V0.7.x polish, before the milestone-to-semver alignment policy was adopted. Going forward, semver minors are aligned to milestone numbers — see [Changelog](Changelog) for the v0.5.x history.
+- **V0.5.4 split from V0.6.** The original "V0.6 — Decision Dashboard + Trading OKRs" milestone was split so the dashboard foundation can ship first as V0.5.4. The OKR layer (V0.6) consumes the V0.5.4 dashboard surfaces — Next Actions, Positions triage table, KPI row — rather than building them in parallel.
+- **V0.5.0 – V0.5.3 are intentionally skipped.** That semver line shipped the V0.4 — Journal Reliability work plus parallel V0.7.x polish, before the milestone-to-semver alignment policy was adopted. V0.5.4 picks up the alignment going forward — see [Changelog](Changelog) for the v0.5.x history.
 - [#125](https://github.com/ssandy33/regress/issues/125) must resolve before [#74](https://github.com/ssandy33/regress/issues/74) can be implemented. The Schwab Trader API permission scope is a silent blocker for any auto-sync work — without that, transactions return empty regardless of how the sync is built.
 
 ---
@@ -36,20 +38,54 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 ---
 
-## V0.6 — Decision Dashboard + Trading OKRs
+## V0.5.4 — Decision Dashboard
 
-**Linked PRD:** [`.claude/prds/v06-decision-dashboard-okrs.md`](https://github.com/ssandy33/regress/blob/main/.claude/prds/v06-decision-dashboard-okrs.md)
+**Linked PRD:** [`.claude/prds/v06-decision-dashboard-okrs.md`](https://github.com/ssandy33/regress/blob/main/.claude/prds/v06-decision-dashboard-okrs.md) (dashboard half; OKR half lands in V0.6)
 
-**Goal:** Turn the dashboard into a **trading operating system** that tracks progress toward user-defined trading goals and surfaces the next best actions. Combines the original Decision Dashboard refactor (Next Actions, Data Readiness Banner, signal-rich cards, extended KPI row) with a new configurable **trading-OKR layer**: monthly premium income, capital deployment, ticker concentration, loss review, entry-rule compliance, and management discipline — each with on-track / at-risk / off-track status and exception-driven Next Actions.
+**Goal:** Upgrade the dashboard from a status overview into a tool that answers *"what should I do next?"* — backend action engine, 7-tile KPI row, upgraded Positions/Legs/Expirations cards, a prioritized Next Actions section, and a Data Readiness Banner. This is the foundation the V0.6 OKR scorecard sits on top of.
 
-**Why this combination:** The Decision Dashboard answers "what is happening?" The OKR layer answers "is my system working?" Without OKRs, Regress is a passive journal; with them, it becomes a rules-enforcement tool that supports the core trading objective — *"a consistent, rules-based wheel trading process that generates income without taking oversized single-stock risk."*
+**Why first:** The OKR layer (V0.6) consumes Next Actions, the Positions triage table, and the extended KPI row. Shipping the dashboard surfaces independently de-risks V0.6 and gets decision-support value to the journal sooner — even without OKRs configured.
 
 **Sequencing:** Follows V0.4. Internal dependency chain:
-1. Backend foundations land first — `#146` (action engine + signal fields) and `#156` (OKR config persistence).
-2. `#157` (OKR computation engine) consumes #156 and extends #146's action ranking.
-3. Frontend OKR work — `#159` (Scorecard) and `#158` (Settings page) — consumes #157.
-4. Existing dashboard frontend issues (`#147`, `#148`, `#149`, `#150`, `#151`, `#152`, `#153`) extend with OKR-derived fields per their attached extension comments.
-5. `#160` (per-trade entry-rule compliance) lights up KR-5; can ship in parallel and KR-5 reads `unknown` until then.
+1. Backend lands first — `#146` (action engine + signal fields). Unblocks all frontend cards.
+2. Page-level signal — `#147` (Data Readiness Banner) and `#152` (Next Actions section) consume #146.
+3. Per-section enrichment — `#148` KPI row, `#149` Expirations, `#150` Legs, `#151` Positions triage table — consume #146's signal fields.
+4. `#153` (Recent Activity refactor) is polish and can ship last.
+
+### Issues
+
+**Foundation (P0)**
+- [#146](https://github.com/ssandy33/regress/issues/146) (P0) — Backend foundation: extend `/api/dashboard` with action engine, KPI extensions, and signal fields
+
+**Page-level signal (P0)**
+- [#147](https://github.com/ssandy33/regress/issues/147) (P0) — Data Readiness Banner: severity-ranked, single-line page-level signal
+- [#152](https://github.com/ssandy33/regress/issues/152) (P0) — Next Actions section with up to 5 prioritized action cards
+
+**Per-section enrichment (P1)**
+- [#148](https://github.com/ssandy33/regress/issues/148) (P1) — Extend KPI row to 7 tiles — add largest_risk, premium_collected, realized_pl, largest_loser
+- [#149](https://github.com/ssandy33/regress/issues/149) (P1) — Upgrade Upcoming Expirations card with earnings, premium-remaining, and suggested-window lines
+- [#150](https://github.com/ssandy33/regress/issues/150) (P1) — Upgrade Open Option Legs card with %-captured, risk, and action columns
+- [#151](https://github.com/ssandy33/regress/issues/151) (P1) — Upgrade Positions card to triage table with cost-basis dual-line, %P/L, status, and next-action columns
+
+**Polish (P2)**
+- [#153](https://github.com/ssandy33/regress/issues/153) (P2) — Refactor Recent Activity card with filter chips, ticker search, summary, and demoted placement
+
+---
+
+## V0.6 — OKR Foundation + Scorecard
+
+**Linked PRD:** [`.claude/prds/v06-decision-dashboard-okrs.md`](https://github.com/ssandy33/regress/blob/main/.claude/prds/v06-decision-dashboard-okrs.md) (OKR half; dashboard half ships in V0.5.4)
+
+**Goal:** Add a configurable **trading-OKR layer** on top of the V0.5.4 dashboard: monthly premium income, capital deployment, ticker concentration, loss review, entry-rule compliance, and management discipline — each with on-track / at-risk / off-track status. Includes OKR config persistence, the computation engine, a Settings page, and a 6-KR scorecard row of tiles above the KPI row.
+
+**Why this matters:** The V0.5.4 dashboard answers "what is happening?" The OKR layer answers "is my system working?" Without OKRs, Regress is a passive journal; with them, it becomes a rules-enforcement tool that supports the core trading objective — *"a consistent, rules-based wheel trading process that generates income without taking oversized single-stock risk."*
+
+**Sequencing:** Follows V0.5.4. The V0.5.4 Next Actions section and Positions triage table are dependencies — V0.6 extends them with OKR-derived rows/cards rather than rebuilding.
+
+1. Backend: `#156` (OKR config persistence) lands first.
+2. `#157` (OKR computation engine + `/api/dashboard.okrs` + action-engine integration) consumes #156 and extends V0.5.4's action ranking.
+3. Frontend: `#159` (Scorecard) and `#158` (Settings page) consume #157.
+4. `#160` (per-trade entry-rule compliance) lights up KR-5; can ship in parallel and KR-5 reads `unknown` until then.
 
 ### User stories (summary, see PRD §4)
 
@@ -75,30 +111,18 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 ### Out of scope (V0.6)
 
-Broker trade execution; fully automated trading; predictive AI buy/sell recommendations; multi-user/team OKRs; complex portfolio optimization; tax-lot or wash-sale accounting; live options chain integration (carries from existing V0.6 scope — profit-target stays `—`).
+Broker trade execution; fully automated trading; predictive AI buy/sell recommendations; multi-user/team OKRs; complex portfolio optimization; tax-lot or wash-sale accounting; live options chain integration (profit-target stays `—`).
 
 ### Issues
 
 **Foundation (P0)**
-- [#146](https://github.com/ssandy33/regress/issues/146) (P0) — Backend foundation: extend `/api/dashboard` with action engine, KPI extensions, and signal fields *(extended to feed OKR exceptions into the action ranking)*
 - [#156](https://github.com/ssandy33/regress/issues/156) (P0) — OKR config persistence + CRUD API (`app_settings` JSON blob)
 - [#157](https://github.com/ssandy33/regress/issues/157) (P0) — OKR computation engine + `/api/dashboard.okrs` payload + action-engine integration
 
-**Scorecard + readiness (P0)**
-- [#147](https://github.com/ssandy33/regress/issues/147) (P0) — Data Readiness Banner: severity-ranked, single-line page-level signal
-- [#152](https://github.com/ssandy33/regress/issues/152) (P0) — Next Actions section with up to 5 prioritized action cards *(extended to render OKR-derived action cards)*
+**Scorecard + settings**
 - [#159](https://github.com/ssandy33/regress/issues/159) (P0) — OKR Scorecard section above KPI row — 6 KR tiles with status pills
-
-**Per-section enrichment (P1)**
-- [#148](https://github.com/ssandy33/regress/issues/148) (P1) — Extend KPI row to 7 tiles *(extended with `Premium vs target` tile when configured)*
-- [#149](https://github.com/ssandy33/regress/issues/149) (P1) — Upgrade Upcoming Expirations card *(extended with management-trigger inline badges)*
-- [#150](https://github.com/ssandy33/regress/issues/150) (P1) — Upgrade Open Option Legs card *(extended with rule-status + management-review badges)*
-- [#151](https://github.com/ssandy33/regress/issues/151) (P1) — Upgrade Positions card to triage table *(extended with concentration % and KR-3/KR-4 row flags)*
 - [#158](https://github.com/ssandy33/regress/issues/158) (P1) — Frontend OKR Settings page — configure all trading-OKR thresholds
 - [#160](https://github.com/ssandy33/regress/issues/160) (P1) — Per-trade entry-rule compliance tagging (powers KR-5)
-
-**Polish (P2)**
-- [#153](https://github.com/ssandy33/regress/issues/153) (P2) — Refactor Recent Activity card *(extended with OKR-impact one-liner per event)*
 
 **Backlog tracker (not in V0.6):** [#154](https://github.com/ssandy33/regress/issues/154) — Watchlist / Opportunities section, deferred until IV rank, persisted scanner output, and per-ticker regression signals exist.
 
@@ -108,7 +132,7 @@ Broker trade execution; fully automated trading; predictive AI buy/sell recommen
 
 **Goal:** Make the journal stay current automatically and surface wheel-strategy performance.
 
-**Sequencing:** Follows V0.6. Internal blocker: [#125](https://github.com/ssandy33/regress/issues/125) must land before [#74](https://github.com/ssandy33/regress/issues/74).
+**Sequencing:** Follows V0.5.4 → V0.6. Internal blocker: [#125](https://github.com/ssandy33/regress/issues/125) must land before [#74](https://github.com/ssandy33/regress/issues/74).
 
 - [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker) — Schwab Trader API returns 0 transactions despite real account activity — likely app-permission scope issue
 - [#74](https://github.com/ssandy33/regress/issues/74) (P1) — Add automatic background sync for Schwab transactions
@@ -151,7 +175,7 @@ Broker trade execution; fully automated trading; predictive AI buy/sell recommen
 
 **Goal:** Hit the [North Star](Strategy#north-star--regress-10) for the manage/learn half of the verb triplet: "Regress 1.0 is a personal wheel-strategy cockpit that helps me consistently find, manage, and learn from trades using configurable rules, portfolio-aware alerts, and cycle-level performance tracking." Find pillar is [deferred to v1.1+](#beyond-v10--v11). Wrap up docs and deployment so an operator can deploy this from cold.
 
-**Sequencing:** Final milestone. Pulls together docs and deployment requirements after V0.6, V0.7, and V0.8 land. Test backfill (#86) and full Prometheus/Grafana observability (#67) moved out — see V0.7.x and V0.8 respectively.
+**Sequencing:** Final milestone. Pulls together docs and deployment requirements after V0.5.4, V0.6, V0.7, and V0.8 land. Test backfill (#86) and full Prometheus/Grafana observability (#67) moved out — see V0.7.x and V0.8 respectively.
 
 **Sequencing:** Final milestone. Pulls together docs, observability, and deployment requirements.
 
