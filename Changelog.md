@@ -4,18 +4,21 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.6**](#056--2026-05-13--cost-basis-accuracy) — 2026-05-13 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.6) · [Compare to v0.5.4](https://github.com/ssandy33/regress/compare/v0.5.4...v0.5.6)
+> **Latest release:** [**v0.5.6.2**](#0562--2026-05-13--cost-basis-rounding-hotfix) — 2026-05-13 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.6.2) · [Compare to v0.5.6](https://github.com/ssandy33/regress/compare/v0.5.6...v0.5.6.2)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1 and v0.5.6.2 are pure forward-compat hotfixes and require no user action.
 >
-> v0.5.6 closes the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v0.5.6.2 closes the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.6.2](#0562--2026-05-13--cost-basis-rounding-hotfix) | 2026-05-13 | Cost basis rounding hotfix — per-share `cost_basis` URL param rounded to 4 decimals (closes V0.5.6.2 milestone) | — |
+| [0.5.6.1](#0561--2026-05-13--cost-basis-pre-fill-hotfix) | 2026-05-13 | Cost basis pre-fill hotfix — `cc_candidate` href emits per-share basis (closes V0.5.6.1 milestone) | — |
 | [0.5.6](#056--2026-05-13--cost-basis-accuracy) | 2026-05-13 | Cost basis accuracy — net assignment premium, preserve gross premium on Schwab import (closes V0.5.6 milestone) | Reconcile (+ re-import) |
+| [0.5.5](#055--2026-05-13--options-scanner-url-pre-fill) | 2026-05-13 | Options Scanner URL pre-fill — ticker/strategy/sharesHeld/costBasis from query params (retroactively tagged from commit `46fb675`) | — |
 | [0.5.4](#054--2026-05-12--decision-dashboard) | 2026-05-12 | Decision Dashboard — Next Actions, 7-tile KPI row, Data Readiness Banner, card upgrades (closes V0.5.4 milestone) | — |
 | [0.5.3](#053--2026-05-09) | 2026-05-09 | Real resolution overwrites synthetic calendar stamp (closes V0.4 milestone) | Reconcile |
 | [0.5.2](#052--2026-05-09) | 2026-05-09 | Reconcile Journal action in Settings (UI surface for existing CLI) | — |
@@ -52,6 +55,60 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.6.2] — 2026-05-13 — Cost basis rounding hotfix
+
+Quick follow-on to v0.5.6.1 to clean up IEEE 754 float-noise in the scanner pre-fill.
+
+### Fixed
+
+- **Per-share cost basis URL param no longer leaks float noise** ([#188](https://github.com/ssandy33/regress/issues/188)). `broker_cost_basis / shares_int` for non-round divisors produced values like `13.206600000000002` for F (100 shares × $1,320.66 total). Now rounded to 4 decimals before stringifying, matching the precision convention used elsewhere in `recompute_position_state`. Scanner Cost Basis field shows a clean `13.2066`.
+
+> **No migration required.** Pure forward-compat hotfix.
+
+[Full release notes][rn-0562] · [Compare][cmp-0562]
+
+---
+
+## [0.5.6.1] — 2026-05-13 — Cost basis pre-fill hotfix
+
+Hotfix for a P1 regression introduced in v0.5.5 ([#179](https://github.com/ssandy33/regress/issues/179)): the Next Actions → Options Scanner pre-fill emitted total cost basis instead of per-share, causing the scanner's 10% rule to reject every realistic strike.
+
+### Fixed
+
+- **Action engine emits per-share cost basis to the scanner** ([#186](https://github.com/ssandy33/regress/issues/186)). `_cc_candidate_actions` now divides `broker_cost_basis` by `shares` before adding `cost_basis` to the CTA href. F (100 shares, $1,320.66 total basis) now correctly pre-fills `cost_basis=13.2066` per-share; pre-fix it sent `1320.66` which the scanner treated as a per-share floor and rejected every strike with `fails_10pct_rule: strike -99.6% above basis`.
+
+### Why this slipped past v0.5.5/v0.5.6
+
+The original #179 e2e test asserted the input field rendered the raw URL value but never wired through to a scan response — the unit mismatch was invisible until a real position with multi-dollar share price hit it. Regression test (`test_cc_candidate_href_emits_per_share_basis_canonical_f_case`) now locks the canonical F case at the action-engine level.
+
+### Operator note
+
+No data migration needed. Refresh the dashboard and clicking *Scan F →* (or any `position.cc_candidate` CTA) on a multi-dollar wheel position should now return non-rejected strikes.
+
+[Full release notes][rn-0561] · [Compare][cmp-0561]
+
+---
+
+## [0.5.5] — 2026-05-13 — Options Scanner URL pre-fill
+
+Retroactively tagged from commit `46fb675` (merge of PR [#180](https://github.com/ssandy33/regress/pull/180)) to keep release history accurate. This release was deployed but never tagged at the time.
+
+### Added
+
+- **Options Scanner pre-fills from URL query params** ([#179](https://github.com/ssandy33/regress/issues/179)). Clicking the "Scan F →" CTA on a `position.cc_candidate` Next Actions card now lands on a pre-filled scanner: `ticker`, `strategy`, `sharesHeld`, and `costBasis` all populate from URL params. Strategy is whitelisted (`cash_secured_put` / `covered_call`); shares parses as a positive whole integer (else default 100); cost_basis parses as numeric (else empty). URL params apply once on mount via lazy initializers — subsequent edits aren't clobbered.
+
+### Action engine
+
+- `position.cc_candidate` action href now emits `/options?ticker={t}&strategy=covered_call&shares={n}&cost_basis={cb}` (was: ticker only). `cost_basis` is omitted when the position has no `broker_cost_basis`.
+
+### Tests
+
+- New Playwright spec `frontend/e2e/options-prefill-from-url.spec.js` covering ticker/strategy/shares/cost_basis pre-fill, validation fallbacks, normalization, default state, post-prefill editability, and a deterministic no-auto-scan-on-mount assertion.
+
+[Full release notes][rn-055] · [Compare][cmp-055]
 
 ---
 
@@ -365,6 +422,9 @@ When a new release is cut:
 When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
 
 <!-- Reference-style links: keep at bottom for clean diffs. -->
+[rn-0562]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.2
+[rn-0561]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.1
+[rn-055]: https://github.com/ssandy33/regress/releases/tag/v0.5.5
 [rn-054]: https://github.com/ssandy33/regress/releases/tag/v0.5.4
 [rn-053]: https://github.com/ssandy33/regress/releases/tag/v0.5.3
 [rn-052]: https://github.com/ssandy33/regress/releases/tag/v0.5.2
@@ -379,6 +439,9 @@ When a PR merges to `main` between releases, append a one-line entry under the a
 [rn-020]: https://github.com/ssandy33/regress/releases/tag/v0.2.0
 [rn-011]: https://github.com/ssandy33/regress/releases/tag/v0.1.1
 
+[cmp-0562]: https://github.com/ssandy33/regress/compare/v0.5.6.1...v0.5.6.2
+[cmp-0561]: https://github.com/ssandy33/regress/compare/v0.5.6...v0.5.6.1
+[cmp-055]: https://github.com/ssandy33/regress/compare/v0.5.4...v0.5.5
 [cmp-054]: https://github.com/ssandy33/regress/compare/v0.5.3...v0.5.4
 [cmp-053]: https://github.com/ssandy33/regress/compare/v0.5.2...v0.5.3
 [cmp-052]: https://github.com/ssandy33/regress/compare/v0.5.1...v0.5.2
