@@ -4,7 +4,7 @@ _Last updated: 2026-05-13_
 
 _See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](Strategy#north-star--regress-10), and the [Pillar → Milestone Mapping](Strategy#pillar--milestone-mapping)._
 
-> **Currently shipped:** [**v0.5.6.2**](https://github.com/ssandy33/regress/releases/tag/v0.5.6.2) — 2026-05-13 · closes the **V0.5.6.2** milestone · [Full changelog](Changelog)
+> **Currently shipped:** [**v0.5.6.3**](https://github.com/ssandy33/regress/releases/tag/v0.5.6.3) — 2026-05-13 · closes the **V0.5.6.3** milestone (dev-tooling only — Storybook + design artifacts) · [Full changelog](Changelog)
 >
 > **Next up:** **V0.5.7 — Options Scanner education layer** ([#190](https://github.com/ssandy33/regress/issues/190)) — ready to plan, unblocked.
 
@@ -22,6 +22,7 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 | ✅ **V0.5.6 — Cost basis accuracy** (shipped) | `broker_cost_basis` matches Schwab/IRS basis on assigned positions (net assignment premium); Schwab import preserves gross premium. | [#183](https://github.com/ssandy33/regress/issues/183) (P1), [#184](https://github.com/ssandy33/regress/issues/184) (P2) |
 | ✅ **V0.5.6.1 — Cost basis pre-fill hotfix** (shipped) | Action engine emits per-share cost basis to the scanner (was: total basis, broke 10% rule on every realistic strike). | [#186](https://github.com/ssandy33/regress/issues/186) |
 | ✅ **V0.5.6.2 — Cost basis rounding hotfix** (shipped) | Per-share `cost_basis` URL param no longer leaks IEEE 754 float noise — rounded to 4 decimals. | [#188](https://github.com/ssandy33/regress/issues/188) |
+| ✅ **V0.5.6.3 — Dev tooling: Storybook + design artifacts** (shipped) | Dev-only release: Storybook 10 infrastructure + Phase 1.5 design spec & 17 mocks for V0.5.7 scanner education. No end-user behavior change. | [#196](https://github.com/ssandy33/regress/issues/196) |
 | 🔵 **V0.5.7 — Options Scanner education layer** | Phase A: turn the Scanner results table into a learning surface — strategy primer, column tooltips, per-row trade explanation, backend rejected-reason mapper. | [#190](https://github.com/ssandy33/regress/issues/190) |
 | **V0.5.8 — Recovery Plan engine** | Deterministic recovery-plan engine for underwater positions (no AI). Design spec exists; 5 design forks pending user decisions before implementation begins. | [#182](https://github.com/ssandy33/regress/issues/182) |
 | **V0.6 — OKR Foundation + Scorecard** | Configurable trading-OKR layer: OKR config persistence, computation engine, Settings page, 6-KR scorecard tiles above the KPI row, plus the Recovery Plan AI narration layer. Requires V0.5.4 dashboard foundation. | [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) |
@@ -32,7 +33,7 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 ## Sequencing
 
-- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.7 → V0.5.8 → V0.6 → V0.7 → V0.8 → V1.0**.
+- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.8 → V0.6 → V0.7 → V0.8 → V1.0**.
 - **V0.7.x** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V0.5.4 split from V0.6.** The original "V0.6 — Decision Dashboard + Trading OKRs" milestone was split so the dashboard foundation can ship first as V0.5.4. The OKR layer (V0.6) consumes the V0.5.4 dashboard surfaces — Next Actions, Positions triage table, KPI row — rather than building them in parallel.
 - **V0.5.0 – V0.5.3 are intentionally skipped.** That semver line shipped the V0.4 — Journal Reliability work plus parallel V0.7.x polish, before the milestone-to-semver alignment policy was adopted. V0.5.4 picks up the alignment going forward — see [Changelog](Changelog) for the v0.5.x history.
@@ -124,6 +125,19 @@ No data migration required — forward-compat hotfix.
 - [#188](https://github.com/ssandy33/regress/issues/188) — Per-share `cost_basis` URL param rounded to 4 decimals before stringifying, eliminating IEEE 754 float noise (e.g. `13.206600000000002` → `13.2066`).
 
 No data migration required — forward-compat hotfix.
+
+---
+
+## V0.5.6.3 — Dev tooling: Storybook + design artifacts *(shipped)*
+
+**Status:** Shipped 2026-05-13 — see [Changelog](Changelog#0563--2026-05-13--dev-tooling-storybook--design-artifacts).
+
+**Dev-only release.** No end-user behavior changed. Tagged to mark the Storybook infrastructure and Phase 1.5 design artifacts that landed after v0.5.6.2.
+
+- [#196](https://github.com/ssandy33/regress/issues/196) — Storybook 10 infrastructure for the designer agent. `npm run storybook` on port 6006, dark-mode toolbar toggle, colocated `*.stories.jsx` pattern, one validating story (`StatCard`).
+- PR [#199](https://github.com/ssandy33/regress/pull/199) (refs [#190](https://github.com/ssandy33/regress/issues/190)) — Design artifacts for V0.5.7 scanner education: canonical design spec at `frontend/design-specs/scanner-education-v0.5.7.md` plus 17 Storybook variants across 4 placeholder components for strategy primer, column tooltips, per-row expansion, and humanized rejected strikes. [#190](https://github.com/ssandy33/regress/issues/190) remains open in V0.5.7 awaiting implementation.
+
+No data migration, no new env vars, no production behavior change.
 
 ---
 

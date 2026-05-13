@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.6.2**](#0562--2026-05-13--cost-basis-rounding-hotfix) — 2026-05-13 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.6.2) · [Compare to v0.5.6](https://github.com/ssandy33/regress/compare/v0.5.6...v0.5.6.2)
+> **Latest release:** [**v0.5.6.3**](#0563--2026-05-13--dev-tooling-storybook--design-artifacts) — 2026-05-13 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.6.3) · [Compare to v0.5.6.2](https://github.com/ssandy33/regress/compare/v0.5.6.2...v0.5.6.3)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1 and v0.5.6.2 are pure forward-compat hotfixes and require no user action.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, and v0.5.6.3 are pure forward-compat releases and require no user action — v0.5.6.3 is dev-tooling only (Storybook + design artifacts) with no end-user behavior change.
 >
-> v0.5.6.2 closes the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v0.5.6.3 closes the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.6.3](#0563--2026-05-13--dev-tooling-storybook--design-artifacts) | 2026-05-13 | Dev-tooling only — Storybook 10 infrastructure + Phase 1.5 design artifacts for V0.5.7 scanner education (closes V0.5.6.3 milestone) | — |
 | [0.5.6.2](#0562--2026-05-13--cost-basis-rounding-hotfix) | 2026-05-13 | Cost basis rounding hotfix — per-share `cost_basis` URL param rounded to 4 decimals (closes V0.5.6.2 milestone) | — |
 | [0.5.6.1](#0561--2026-05-13--cost-basis-pre-fill-hotfix) | 2026-05-13 | Cost basis pre-fill hotfix — `cc_candidate` href emits per-share basis (closes V0.5.6.1 milestone) | — |
 | [0.5.6](#056--2026-05-13--cost-basis-accuracy) | 2026-05-13 | Cost basis accuracy — net assignment premium, preserve gross premium on Schwab import (closes V0.5.6 milestone) | Reconcile (+ re-import) |
@@ -55,6 +56,24 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.6.3] — 2026-05-13 — Dev tooling: Storybook + design artifacts
+
+**Dev-only release.** No end-user behavior changed. Tagged to mark the Storybook infrastructure and Phase 1.5 design artifacts that landed after v0.5.6.2. Closes the **V0.5.6.3** milestone (1 issue: [#196](https://github.com/ssandy33/regress/issues/196)).
+
+### Added (dev tooling)
+
+- **Storybook 10 infrastructure** ([#196](https://github.com/ssandy33/regress/issues/196), PR [#197](https://github.com/ssandy33/regress/pull/197)). New `npm run storybook` boots a local component-mock server on port 6006 with dark-mode toolbar toggle and one example story (`StatCard`) validating the setup. Stories live colocated next to their components as `*.stories.jsx`.
+- **Design artifacts for V0.5.7 scanner education** (PR [#199](https://github.com/ssandy33/regress/pull/199), refs [#190](https://github.com/ssandy33/regress/issues/190)). Adds the canonical design spec at `frontend/design-specs/scanner-education-v0.5.7.md` plus 17 Storybook variants across 4 placeholder components for the four scanner-education affordances (strategy primer, column tooltips, per-row expansion, humanized rejected strikes). Placeholders are marked for Phase 3 replacement. [#190](https://github.com/ssandy33/regress/issues/190) itself remains open until implementation lands in V0.5.7.
+
+### Operator notes
+
+- No data migration. No new env vars. No production behavior change.
+- To view the design mocks: `cd frontend && npm install && npm run storybook` → navigate to `Options/Scanner*` in the sidebar.
+
+[Full release notes][rn-0563] · [Compare][cmp-0563]
 
 ---
 
@@ -422,6 +441,7 @@ When a new release is cut:
 When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
 
 <!-- Reference-style links: keep at bottom for clean diffs. -->
+[rn-0563]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.3
 [rn-0562]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.2
 [rn-0561]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.1
 [rn-055]: https://github.com/ssandy33/regress/releases/tag/v0.5.5
@@ -439,6 +459,7 @@ When a PR merges to `main` between releases, append a one-line entry under the a
 [rn-020]: https://github.com/ssandy33/regress/releases/tag/v0.2.0
 [rn-011]: https://github.com/ssandy33/regress/releases/tag/v0.1.1
 
+[cmp-0563]: https://github.com/ssandy33/regress/compare/v0.5.6.2...v0.5.6.3
 [cmp-0562]: https://github.com/ssandy33/regress/compare/v0.5.6.1...v0.5.6.2
 [cmp-0561]: https://github.com/ssandy33/regress/compare/v0.5.6...v0.5.6.1
 [cmp-055]: https://github.com/ssandy33/regress/compare/v0.5.4...v0.5.5
