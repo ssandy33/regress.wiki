@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.4**](#054--2026-05-12--decision-dashboard) — 2026-05-12 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.4) · [Compare to v0.5.3](https://github.com/ssandy33/regress/compare/v0.5.3...v0.5.4)
+> **Latest release:** [**v0.5.6**](#056--2026-05-13--cost-basis-accuracy) — 2026-05-13 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.6) · [Compare to v0.5.4](https://github.com/ssandy33/regress/compare/v0.5.4...v0.5.6)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.4 requires no migration.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions.
 >
-> v0.5.4 closes the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v0.5.6 closes the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.6](#056--2026-05-13--cost-basis-accuracy) | 2026-05-13 | Cost basis accuracy — net assignment premium, preserve gross premium on Schwab import (closes V0.5.6 milestone) | Reconcile (+ re-import) |
 | [0.5.4](#054--2026-05-12--decision-dashboard) | 2026-05-12 | Decision Dashboard — Next Actions, 7-tile KPI row, Data Readiness Banner, card upgrades (closes V0.5.4 milestone) | — |
 | [0.5.3](#053--2026-05-09) | 2026-05-09 | Real resolution overwrites synthetic calendar stamp (closes V0.4 milestone) | Reconcile |
 | [0.5.2](#052--2026-05-09) | 2026-05-09 | Reconcile Journal action in Settings (UI surface for existing CLI) | — |
@@ -51,6 +52,21 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.6] — 2026-05-13 — Cost basis accuracy
+
+### Fixed
+- **broker_cost_basis now matches Schwab/IRS basis on assigned positions** ([#183](https://github.com/ssandy33/regress/issues/183)). When a Sell Put gets assigned, the originating put's net premium is now subtracted from the cost basis of the resulting shares. Canonical case: F at 100 shares from a $13.50 assignment with $0.30/share + $0.66 fees now correctly reports $1,320.66 (was $1,350.00).
+- **Schwab import preserves gross premium** ([#184](https://github.com/ssandy33/regress/issues/184)). Prior import path divided netAmount (post-fee) by qty*100, understating per-share premium by `fees / (qty*100)`. New import prefers `transferItem.price` when present and gross-ups the netAmount fallback. Display now shows the actual fill price.
+
+### Operator notes
+- **After deploy**, run Settings → Reconcile journal → Apply to retroactively correct `broker_cost_basis` on existing assigned-from-put positions. The first reconcile preview will show a `basis_corrections` count — that's the retroactive fix surfacing.
+- **For full precision**, also re-import Schwab transactions on affected positions — stored premium values in old trade rows still reflect the pre-fix rounding (off by `fees / (qty*100)` per share, typically $0.01). Reconcile alone gets within ~$1 of Schwab; re-import + reconcile gets exact.
+- Realized P/L magnitudes on previously-closed assigned-from-put positions will shift slightly — that's the bug being corrected.
+
+Release notes: <https://github.com/ssandy33/regress/releases/tag/v0.5.6>
 
 ---
 
