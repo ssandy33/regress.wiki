@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.7.1**](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) — 2026-05-14 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.7.1) · [Compare to v0.5.7](https://github.com/ssandy33/regress/compare/v0.5.7...v0.5.7.1)
+> **Latest release:** [**v0.5.7.2**](#0572--2026-05-14--schwab-token-expiring-threshold-fix) — 2026-05-14 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.7.2) · [Compare to v0.5.7.1](https://github.com/ssandy33/regress/compare/v0.5.7.1...v0.5.7.2)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, and v0.5.7 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, and v0.5.7.2 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v0.5.7.1 closes the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v0.5.7.2 closes the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.7.2](#0572--2026-05-14--schwab-token-expiring-threshold-fix) | 2026-05-14 | Schwab token-expiring threshold fix — banner + P1 card no longer fire for fresh 7-day tokens (closes V0.5.7.2 milestone) | — |
 | [0.5.7.1](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) | 2026-05-14 | Schwab OAuth scope=readonly hotfix — restores `/transactions` import after week-long P0 outage (closes V0.5.7.1 milestone) | Re-authorize Schwab |
 | [0.5.7](#057--2026-05-14--options-scanner-education-layer) | 2026-05-14 | Options Scanner education layer (Phase A) — strategy primer, column tooltips, expandable strike row, humanized rejected strikes (closes V0.5.7 milestone) | — |
 | [0.5.6.3](#0563--2026-05-13--dev-tooling-storybook--design-artifacts) | 2026-05-13 | Dev-tooling only — Storybook 10 infrastructure + Phase 1.5 design artifacts for V0.5.7 scanner education (closes V0.5.6.3 milestone) | — |
@@ -59,6 +60,28 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.7.2] — 2026-05-14 — Schwab token-expiring threshold fix
+
+Patch on top of v0.5.7.1 that resolves a P2 false-positive on the Decision Dashboard introduced with the v0.5 dashboard work. Both `TOKEN_EXPIRING_DAYS` constants were set to **7 days** — equal to the Schwab refresh-token lifetime — so the yellow Data Readiness banner and the P1 "Renew Schwab token" Next Action card fired immediately after every Schwab re-auth and never cleared during the token's lifetime. Surfaced live by the v0.5.7.1 deploy earlier today: after the OAuth scope hotfix, users re-authorized, then immediately saw the false-urgency warning surfaces. Closes the **V0.5.7.2** milestone (1 issue: [#204](https://github.com/ssandy33/regress/issues/204)).
+
+> No migration required. The banner will go silent for all users on deploy and only re-appears within 48 hours of actual token expiry.
+
+### Fixed
+
+- **Lower Schwab token-expiring threshold below the token lifetime** (PR [#205](https://github.com/ssandy33/regress/pull/205), closes [#204](https://github.com/ssandy33/regress/issues/204)).
+  - `backend/app/services/action_engine.py`: `TOKEN_EXPIRING_DAYS` lowered from `7` to `2`, matching the existing 48-hour log threshold in `schwab_auth._refresh_tokens`. Threshold check converted from `delta.days > N` to `delta.total_seconds() > N * 86400` to avoid `timedelta.days` floor truncation at the boundary.
+  - `frontend/components/dashboard/DataReadinessBanner.jsx`: `TOKEN_EXPIRING_DAYS` lowered from `7` to `2`; JSDoc + inline comments updated.
+  - `backend/tests/test_action_engine.py`: renamed misleading `within_seven_days` tests to reflect the new 2-day semantics; added regression `test_does_not_emit_immediately_after_fresh_seven_day_grant` proving the P1 card stays suppressed for a fresh 7-day grant.
+  - `frontend/e2e/dashboard-readiness-banner.spec.js`: adjusted an existing 2-day-delta test and added regression `warn banner is hidden for a fresh 7-day Schwab token`.
+
+### Notes
+
+- No migrations, no new env vars, no user action required.
+- Follow-up consideration captured in [#204](https://github.com/ssandy33/regress/issues/204): the "in N days" rendering still uses `delta.days` floor truncation, so a 47h-remaining token reads "in 1 day." Not blocking this fix; could be addressed later via rounded/ceil-based display.
+- [Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.7.2) · [Compare to v0.5.7.1](https://github.com/ssandy33/regress/compare/v0.5.7.1...v0.5.7.2)
 
 ---
 

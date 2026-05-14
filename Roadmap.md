@@ -4,7 +4,7 @@ _Last updated: 2026-05-14_
 
 _See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](Strategy#north-star--regress-10), and the [Pillar → Milestone Mapping](Strategy#pillar--milestone-mapping)._
 
-> **Currently shipped:** [**v0.5.7.1**](https://github.com/ssandy33/regress/releases/tag/v0.5.7.1) — 2026-05-14 · closes the **V0.5.7.1** milestone (Schwab OAuth `scope=readonly` hotfix — restores `/transactions` import; existing users must re-authorize once) · [Full changelog](Changelog)
+> **Currently shipped:** [**v0.5.7.2**](https://github.com/ssandy33/regress/releases/tag/v0.5.7.2) — 2026-05-14 · closes the **V0.5.7.2** milestone (Schwab token-expiring threshold fix — banner + P1 card no longer fire for fresh 7-day tokens) · [Full changelog](Changelog)
 >
 > **Next up:** **V0.5.8 — Recovery Plan engine** ([#182](https://github.com/ssandy33/regress/issues/182)) — gated on user design-fork decisions (severity bands, premium-blended basis, breakeven, output cardinality, prior-loss treatment).
 
@@ -165,6 +165,18 @@ Hotfix on top of v0.5.7 closing the week-long P0 outage where Schwab's `/trader/
 **Migration required:** Existing Schwab-connected users must re-authorize once (Settings → Schwab) so the new token carries the `readonly` scope. Pre-existing tokens continue returning empty.
 
 This also unblocks the Schwab API path of [#74](https://github.com/ssandy33/regress/issues/74) in **V0.7 — Trade Sync & Analytics**.
+
+---
+
+## V0.5.7.2 — Schwab token-expiring threshold fix *(shipped)*
+
+**Status:** Shipped 2026-05-14 — see [Changelog](Changelog#0572--2026-05-14--schwab-token-expiring-threshold-fix).
+
+Patch on top of v0.5.7.1 fixing a P2 false-positive on the Decision Dashboard surfaced live by the v0.5.7.1 deploy. Both `TOKEN_EXPIRING_DAYS` constants (backend action engine + frontend banner) were set to **7 days** — equal to the Schwab refresh-token lifetime — so the yellow Data Readiness banner and the P1 "Renew Schwab token" Next Action card fired immediately after every Schwab re-auth and never cleared. Lowered both constants to **2 days**, matching the existing 48-hour log threshold in `schwab_auth._refresh_tokens`. Backend threshold check moved from `delta.days > N` to `delta.total_seconds() > N * 86400` to avoid floor-truncation at the boundary.
+
+- ✅ [#204](https://github.com/ssandy33/regress/issues/204) (P2) — Schwab token-expiring warning fires immediately after re-auth (threshold = token lifetime).
+
+No migration required, no new env vars. Banner goes silent for all users on deploy; only re-appears within 48 hours of actual token expiry.
 
 ---
 
