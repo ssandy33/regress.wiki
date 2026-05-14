@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.7**](#057--2026-05-14--options-scanner-education-layer) — 2026-05-14 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.7) · [Compare to v0.5.6.3](https://github.com/ssandy33/regress/compare/v0.5.6.3...v0.5.7)
+> **Latest release:** [**v0.5.7.1**](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) — 2026-05-14 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.7.1) · [Compare to v0.5.7](https://github.com/ssandy33/regress/compare/v0.5.7...v0.5.7.1)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, and v0.5.7 are pure forward-compat releases and require no user action — v0.5.6.3 is dev-tooling only (Storybook + design artifacts) with no end-user behavior change, and v0.5.7 ships the Phase A scanner education layer with no data or schema migration.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, and v0.5.7 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v0.5.7 closes the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v0.5.7.1 closes the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.7.1](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) | 2026-05-14 | Schwab OAuth scope=readonly hotfix — restores `/transactions` import after week-long P0 outage (closes V0.5.7.1 milestone) | Re-authorize Schwab |
 | [0.5.7](#057--2026-05-14--options-scanner-education-layer) | 2026-05-14 | Options Scanner education layer (Phase A) — strategy primer, column tooltips, expandable strike row, humanized rejected strikes (closes V0.5.7 milestone) | — |
 | [0.5.6.3](#0563--2026-05-13--dev-tooling-storybook--design-artifacts) | 2026-05-13 | Dev-tooling only — Storybook 10 infrastructure + Phase 1.5 design artifacts for V0.5.7 scanner education (closes V0.5.6.3 milestone) | — |
 | [0.5.6.2](#0562--2026-05-13--cost-basis-rounding-hotfix) | 2026-05-13 | Cost basis rounding hotfix — per-share `cost_basis` URL param rounded to 4 decimals (closes V0.5.6.2 milestone) | — |
@@ -37,6 +38,7 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 
 ### Migration required
 
+- [**v0.5.7.1**](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) — existing Schwab-connected users must **re-authorize once** so the new token carries the `readonly` scope. Tokens minted before this release will continue to return empty `/transactions` responses. Re-authorize from Settings → Schwab.
 - [**v0.5.3**](#053--2026-05-09) — run `make reconcile-positions ARGS=--apply` (or Settings → Reconcile Journal) to refresh any leg whose synthetic calendar `closed_at` was masking a real resolving trade. No-op if you've already reconciled after [#136](https://github.com/ssandy33/regress/pull/136) / [#137](https://github.com/ssandy33/regress/pull/137) and have no stuck synthetic stamps.
 - [**v0.5.1**](#051--2026-05-09) — run `make reconcile-positions ARGS=--apply` to re-stamp `Trade.closed_at` on legs closed before this fix.
 - [**v0.5.0**](#050--2026-05-09) — run `make reconcile-positions ARGS=--apply` to re-derive position labels and recompute lifecycle state.
@@ -57,6 +59,31 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.7.1] — 2026-05-14 — Schwab OAuth scope=readonly hotfix
+
+Hotfix on top of v0.5.7 that restores Schwab transaction import after a week-long P0 outage where `/trader/v1/accounts/{hash}/transactions` returned `200 OK` with `[]` for accounts that had verified trade activity in the Schwab web UI. The OAuth grant issued by our authorize URL was lacking transaction-read permission because no `scope` parameter was being requested; Schwab silently downgraded the token's access tier. Closes the **V0.5.7.1** milestone (1 issue: [#125](https://github.com/ssandy33/regress/issues/125)).
+
+> **Migration required.** Existing Schwab-connected users must re-authorize once (Settings → Schwab) so the new token carries the `readonly` scope. Tokens minted before this release will continue to return empty `/transactions` responses.
+
+### Fixed
+
+- **Add `scope=readonly` to Schwab OAuth authorize URL** (PR [#203](https://github.com/ssandy33/regress/pull/203), closes [#125](https://github.com/ssandy33/regress/issues/125)).
+  - `backend/app/services/schwab_auth.py`: new `SCHWAB_OAUTH_SCOPE = "readonly"` constant; scope is logged during token refresh.
+  - `backend/app/cli.py`: CLI authorize URL appends `&scope=readonly`; granted scope printed after exchange.
+  - `backend/app/routers/settings.py`: Settings UI auth-url appends `&scope=readonly`; granted scope logged in callback.
+  - `backend/tests/test_schwab_settings_auth.py`: regression test asserting `scope=readonly` is present in the auth-url response.
+
+### Notes
+
+- No DB migrations.
+- No new environment variables.
+- 4 files changed, +25/-1.
+- Issue [#125](https://github.com/ssandy33/regress/issues/125) was filed against the **V0.7 — Trade Sync & Analytics** milestone (broader sync-reliability initiative). This hotfix patches the current 0.5.7 line; the rest of V0.7 follows.
+
+[Release notes][rn-0571] · [Compare][cmp-0571]
 
 ---
 
@@ -487,6 +514,7 @@ When a new release is cut:
 When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
 
 <!-- Reference-style links: keep at bottom for clean diffs. -->
+[rn-0571]: https://github.com/ssandy33/regress/releases/tag/v0.5.7.1
 [rn-057]: https://github.com/ssandy33/regress/releases/tag/v0.5.7
 [rn-0563]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.3
 [rn-0562]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.2
@@ -506,6 +534,7 @@ When a PR merges to `main` between releases, append a one-line entry under the a
 [rn-020]: https://github.com/ssandy33/regress/releases/tag/v0.2.0
 [rn-011]: https://github.com/ssandy33/regress/releases/tag/v0.1.1
 
+[cmp-0571]: https://github.com/ssandy33/regress/compare/v0.5.7...v0.5.7.1
 [cmp-057]: https://github.com/ssandy33/regress/compare/v0.5.6.3...v0.5.7
 [cmp-0563]: https://github.com/ssandy33/regress/compare/v0.5.6.2...v0.5.6.3
 [cmp-0562]: https://github.com/ssandy33/regress/compare/v0.5.6.1...v0.5.6.2
