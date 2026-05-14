@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.6.3**](#0563--2026-05-13--dev-tooling-storybook--design-artifacts) — 2026-05-13 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.6.3) · [Compare to v0.5.6.2](https://github.com/ssandy33/regress/compare/v0.5.6.2...v0.5.6.3)
+> **Latest release:** [**v0.5.7**](#057--2026-05-14--options-scanner-education-layer) — 2026-05-14 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.7) · [Compare to v0.5.6.3](https://github.com/ssandy33/regress/compare/v0.5.6.3...v0.5.7)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, and v0.5.6.3 are pure forward-compat releases and require no user action — v0.5.6.3 is dev-tooling only (Storybook + design artifacts) with no end-user behavior change.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, and v0.5.7 are pure forward-compat releases and require no user action — v0.5.6.3 is dev-tooling only (Storybook + design artifacts) with no end-user behavior change, and v0.5.7 ships the Phase A scanner education layer with no data or schema migration.
 >
-> v0.5.6.3 closes the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v0.5.7 closes the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.7](#057--2026-05-14--options-scanner-education-layer) | 2026-05-14 | Options Scanner education layer (Phase A) — strategy primer, column tooltips, expandable strike row, humanized rejected strikes (closes V0.5.7 milestone) | — |
 | [0.5.6.3](#0563--2026-05-13--dev-tooling-storybook--design-artifacts) | 2026-05-13 | Dev-tooling only — Storybook 10 infrastructure + Phase 1.5 design artifacts for V0.5.7 scanner education (closes V0.5.6.3 milestone) | — |
 | [0.5.6.2](#0562--2026-05-13--cost-basis-rounding-hotfix) | 2026-05-13 | Cost basis rounding hotfix — per-share `cost_basis` URL param rounded to 4 decimals (closes V0.5.6.2 milestone) | — |
 | [0.5.6.1](#0561--2026-05-13--cost-basis-pre-fill-hotfix) | 2026-05-13 | Cost basis pre-fill hotfix — `cc_candidate` href emits per-share basis (closes V0.5.6.1 milestone) | — |
@@ -56,6 +57,51 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.7] — 2026-05-14 — Options Scanner education layer
+
+Phase A of the Options Scanner education layer. The scanner results table now teaches the wheel-strategy mental model alongside the numbers — strategy primer, per-column glossary, plain-English row commitment, and humanized rejected-strike reasons. Closes the **V0.5.7** milestone (1 issue: [#190](https://github.com/ssandy33/regress/issues/190)).
+
+### Added
+
+- **Strategy primer card** (top of scanner). Collapsible per-strategy explainer — what a covered call or cash-secured put obligates, what "good" looks like for the strategy, what can go wrong. Collapse state persists per-strategy in localStorage (`scanner-primer-collapsed-cc`, `scanner-primer-collapsed-csp`). Defaults to collapsed on first visit.
+- **Column tooltips** on 9 scanner columns. Strike, DTE, Delta, OI, Bid/Ask, Premium, Return%, Annualized%, Distance% — each column header now has a dedicated `ⓘ` button revealing a 3-part tooltip: definition / good range / why it matters. The `ⓘ` button is keyboard-reachable and the tooltip closes on outside click or Escape.
+- **Expandable strike row** ([`ScannerStrikeRowExpansion`](https://github.com/ssandy33/regress/blob/main/frontend/components/options/ScannerStrikeRowExpansion.jsx)). Click any row to expand the trade in plain English — the obligation, the premium you collect, the breakeven, and three outcome scenarios (called away / expired worthless / closed early).
+- **Humanized rejected strikes drawer.** The rejected-strikes section now shows operator-readable reasons (e.g. "Strike $13 is below 10% above your $14.30 cost basis") sourced from a new backend mapper. The drawer wires the reason list to the rejected count via `aria-describedby` for screen readers.
+- **Backend rejected-reason mapper** ([`rejection_messages.py`](https://github.com/ssandy33/regress/blob/main/backend/app/services/rejection_messages.py)). 7 reason codes — 10% rule, DTE bounds, delta band, earnings buffer, OI floor, missing price data, premium too low. Populates a new `human_reasons: list[str]` field on `RejectedStrike` at all 3 construction sites in `options_scanner.py`.
+
+### Changed
+
+- 4 production frontend components replace the Phase 1.5 mocks shipped in v0.5.6.3: `ScannerStrategyPrimer`, `ScannerColumnHeader`, `ScannerStrikeRowExpansion`, `ScannerRejectedStrikes`. The Storybook stories for these components were updated to reflect production APIs.
+- Column tooltip copy lives in a shared module ([`scannerColumnTooltips.js`](https://github.com/ssandy33/regress/blob/main/frontend/components/options/scannerColumnTooltips.js)) so future copy edits are single-source.
+
+### Fixed
+
+- **`ScannerColumnHeader` no longer renders a dead button when no sort handler is provided.** The `BidAskHeader` adapter is a real non-sortable caller; the header now renders a `<span>` for non-sortable columns instead of a focusable no-op button. Addressed during PR review.
+
+### Operator notes
+
+- **No data migration.** No new env vars. No breaking changes.
+- New localStorage keys (`scanner-primer-collapsed-cc`, `scanner-primer-collapsed-csp`) are harmless if absent.
+
+### Tests
+
+- Backend pytest: **847 passed, 8 skipped** (21 new tests in `test_rejection_messages.py`, `test_options_scanner.py` updated for `human_reasons` propagation).
+- Playwright full suite: **191 passed** (7 new cases in `frontend/e2e/scanner-education.spec.js` covering primer collapse persistence, tooltip toggle, row expansion, rejected-strikes drawer).
+- Lint: green (1 pre-existing `<img>` warning untouched). Storybook build: green.
+
+### Known follow-ups (V0.7.x)
+
+Minor spec/scope drift items intentionally deferred from this release:
+
+1. `earnings_in_window` rendering path is currently unreachable — backend filters earnings-window expirations before scoring. Either re-add the signal or remove the dead branch.
+2. Per-block test IDs on the row expansion (spec §7) consolidated under `scanner-strike-row-commitment`. Either backfill granular IDs or update the spec.
+3. `Contracts` and `Max Income` columns (capital-aware mode) don't yet get tooltips per spec §3.3.
+4. Spec §3.3 said `Strike` wouldn't get a tooltip; implementation added one.
+
+[Full release notes][rn-057] · [Compare][cmp-057]
 
 ---
 
@@ -441,6 +487,7 @@ When a new release is cut:
 When a PR merges to `main` between releases, append a one-line entry under the appropriate **Unreleased** subsection with the PR number.
 
 <!-- Reference-style links: keep at bottom for clean diffs. -->
+[rn-057]: https://github.com/ssandy33/regress/releases/tag/v0.5.7
 [rn-0563]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.3
 [rn-0562]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.2
 [rn-0561]: https://github.com/ssandy33/regress/releases/tag/v0.5.6.1
@@ -459,6 +506,7 @@ When a PR merges to `main` between releases, append a one-line entry under the a
 [rn-020]: https://github.com/ssandy33/regress/releases/tag/v0.2.0
 [rn-011]: https://github.com/ssandy33/regress/releases/tag/v0.1.1
 
+[cmp-057]: https://github.com/ssandy33/regress/compare/v0.5.6.3...v0.5.7
 [cmp-0563]: https://github.com/ssandy33/regress/compare/v0.5.6.2...v0.5.6.3
 [cmp-0562]: https://github.com/ssandy33/regress/compare/v0.5.6.1...v0.5.6.2
 [cmp-0561]: https://github.com/ssandy33/regress/compare/v0.5.6...v0.5.6.1

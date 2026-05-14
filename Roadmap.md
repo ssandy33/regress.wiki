@@ -1,12 +1,12 @@
 # Roadmap
 
-_Last updated: 2026-05-13_
+_Last updated: 2026-05-14_
 
 _See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](Strategy#north-star--regress-10), and the [Pillar → Milestone Mapping](Strategy#pillar--milestone-mapping)._
 
-> **Currently shipped:** [**v0.5.6.3**](https://github.com/ssandy33/regress/releases/tag/v0.5.6.3) — 2026-05-13 · closes the **V0.5.6.3** milestone (dev-tooling only — Storybook + design artifacts) · [Full changelog](Changelog)
+> **Currently shipped:** [**v0.5.7**](https://github.com/ssandy33/regress/releases/tag/v0.5.7) — 2026-05-14 · closes the **V0.5.7** milestone (Options Scanner education layer — strategy primer, column tooltips, expandable strike row, humanized rejected strikes) · [Full changelog](Changelog)
 >
-> **Next up:** **V0.5.7 — Options Scanner education layer** ([#190](https://github.com/ssandy33/regress/issues/190)) — ready to plan, unblocked.
+> **Next up:** **V0.5.8 — Recovery Plan engine** ([#182](https://github.com/ssandy33/regress/issues/182)) — gated on user design-fork decisions (severity bands, premium-blended basis, breakeven, output cardinality, prior-loss treatment).
 
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones) for Regress. The plan below reflects the agreed sequencing through V1.0.
 
@@ -23,7 +23,7 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 | ✅ **V0.5.6.1 — Cost basis pre-fill hotfix** (shipped) | Action engine emits per-share cost basis to the scanner (was: total basis, broke 10% rule on every realistic strike). | [#186](https://github.com/ssandy33/regress/issues/186) |
 | ✅ **V0.5.6.2 — Cost basis rounding hotfix** (shipped) | Per-share `cost_basis` URL param no longer leaks IEEE 754 float noise — rounded to 4 decimals. | [#188](https://github.com/ssandy33/regress/issues/188) |
 | ✅ **V0.5.6.3 — Dev tooling: Storybook + design artifacts** (shipped) | Dev-only release: Storybook 10 infrastructure + Phase 1.5 design spec & 17 mocks for V0.5.7 scanner education. No end-user behavior change. | [#196](https://github.com/ssandy33/regress/issues/196) |
-| 🔵 **V0.5.7 — Options Scanner education layer** | Phase A: turn the Scanner results table into a learning surface — strategy primer, column tooltips, per-row trade explanation, backend rejected-reason mapper. | [#190](https://github.com/ssandy33/regress/issues/190) |
+| ✅ **V0.5.7 — Options Scanner education layer** (shipped) | Phase A: turn the Scanner results table into a learning surface — strategy primer, column tooltips, per-row trade explanation, backend rejected-reason mapper. | [#190](https://github.com/ssandy33/regress/issues/190) |
 | **V0.5.8 — Recovery Plan engine** | Deterministic recovery-plan engine for underwater positions (no AI). Design spec exists; 5 design forks pending user decisions before implementation begins. | [#182](https://github.com/ssandy33/regress/issues/182) |
 | **V0.6 — OKR Foundation + Scorecard** | Configurable trading-OKR layer: OKR config persistence, computation engine, Settings page, 6-KR scorecard tiles above the KPI row, plus the Recovery Plan AI narration layer. Requires V0.5.4 dashboard foundation. | [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) |
 | **V0.7 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. Pillar 3 (cycle-level performance tracking) lands here. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade), [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker, gates Schwab API path only) |
@@ -33,12 +33,12 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 ## Sequencing
 
-- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.8 → V0.6 → V0.7 → V0.8 → V1.0**.
+- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.8 → V0.6 → V0.7 → V0.8 → V1.0**. (Shipped through **V0.5.7**.)
 - **V0.7.x** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V0.5.4 split from V0.6.** The original "V0.6 — Decision Dashboard + Trading OKRs" milestone was split so the dashboard foundation can ship first as V0.5.4. The OKR layer (V0.6) consumes the V0.5.4 dashboard surfaces — Next Actions, Positions triage table, KPI row — rather than building them in parallel.
 - **V0.5.0 – V0.5.3 are intentionally skipped.** That semver line shipped the V0.4 — Journal Reliability work plus parallel V0.7.x polish, before the milestone-to-semver alignment policy was adopted. V0.5.4 picks up the alignment going forward — see [Changelog](Changelog) for the v0.5.x history.
 - **V0.5.5 was retroactively tagged** from commit `46fb675` after the fact — the work shipped to main as part of PR #180 but wasn't tagged at the time. The tag was created later to keep the release history accurate before v0.5.6 cut.
-- **V0.5.8 is gated on user design decisions.** The Recovery Plan engine design spec is written, but five forks (severity bands, premium-blended cost-basis rule, breakeven assumptions, output cardinality, prior-loss treatment) need user calls before implementation can begin. V0.5.7 can ship independently in the meantime.
+- **V0.5.8 is gated on user design decisions.** The Recovery Plan engine design spec is written, but five forks (severity bands, premium-blended cost-basis rule, breakeven assumptions, output cardinality, prior-loss treatment) need user calls before implementation can begin. V0.5.7 shipped independently in the meantime.
 - [#125](https://github.com/ssandy33/regress/issues/125) must resolve before [#74](https://github.com/ssandy33/regress/issues/74) can be implemented. The Schwab Trader API permission scope is a silent blocker for any auto-sync work — without that, transactions return empty regardless of how the sync is built.
 
 ---
@@ -141,22 +141,15 @@ No data migration, no new env vars, no production behavior change.
 
 ---
 
-## V0.5.7 — Options Scanner education layer
+## V0.5.7 — Options Scanner education layer *(shipped)*
 
-**Goal:** Turn the Options Scanner results table from a raw signal grid into a learning surface — explain what each row *means* and why a row was rejected, so the operator understands the trade before clicking through.
+**Status:** Shipped 2026-05-14 — see [Changelog](Changelog#057--2026-05-14--options-scanner-education-layer).
 
-**Sequencing:** Follows the V0.5.5 → V0.5.6.x cost-basis chain. Can ship independently of V0.5.8 (Recovery Plan engine) and V0.6 (OKRs).
-
-### Phase A scope
-
-- **Strategy primer** — short inline explainer at the top of the Scanner that frames the cash-secured-put / covered-call mental model (entry rules, what "good" looks like, what the columns mean for that strategy).
-- **Column tooltips** — hover/focus help on each scanner column (delta, DTE, premium, monthly return, 10% rule, etc.) so the user doesn't have to context-switch to docs.
-- **Per-row trade explanation** — expandable row detail that narrates the candidate trade in plain English ("Sell the $13 put expiring in 28 days for $0.18 / share — collect $18 if it expires worthless, or assigned at an effective basis of $12.82").
-- **Backend rejected-reason mapper** — when a candidate is filtered out (10% rule, DTE bounds, delta band, earnings buffer, etc.), surface the structured rejection reason so the UI can show *why* a strike doesn't appear, instead of a silent omission.
-
-### Issues
+Phase A turned the Scanner results table into a learning surface — strategy primer (collapsible per-strategy), 9-column tooltip glossary, expandable strike row with plain-English commitment/breakeven/outcome panel, and a backend rejected-reason mapper feeding a humanized rejected-strikes drawer.
 
 - [#190](https://github.com/ssandy33/regress/issues/190) — Options Scanner: turn results table into a learning surface (Phase A)
+
+No data migration. New localStorage keys (`scanner-primer-collapsed-cc`, `scanner-primer-collapsed-csp`) are harmless if absent.
 
 ---
 
