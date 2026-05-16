@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.7.2**](#0572--2026-05-14--schwab-token-expiring-threshold-fix) — 2026-05-14 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.7.2) · [Compare to v0.5.7.1](https://github.com/ssandy33/regress/compare/v0.5.7.1...v0.5.7.2)
+> **Latest release:** [**v0.5.8**](#058--2026-05-16--recovery-plan-engine) — 2026-05-16 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.8) · [Compare to v0.5.7.2](https://github.com/ssandy33/regress/compare/v0.5.7.2...v0.5.8)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, and v0.5.7.2 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, and v0.5.8 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v0.5.7.2 closes the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v0.5.8 closes the **V0.5.8** milestone. v0.5.7.2 closes the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [0.5.8](#058--2026-05-16--recovery-plan-engine) | 2026-05-16 | Recovery Plan engine — deterministic 4-path comparison + rules-based "best fit" recommendation for underwater positions (closes V0.5.8 milestone) | — |
 | [0.5.7.2](#0572--2026-05-14--schwab-token-expiring-threshold-fix) | 2026-05-14 | Schwab token-expiring threshold fix — banner + P1 card no longer fire for fresh 7-day tokens (closes V0.5.7.2 milestone) | — |
 | [0.5.7.1](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) | 2026-05-14 | Schwab OAuth scope=readonly hotfix — restores `/transactions` import after week-long P0 outage (closes V0.5.7.1 milestone) | Re-authorize Schwab |
 | [0.5.7](#057--2026-05-14--options-scanner-education-layer) | 2026-05-14 | Options Scanner education layer (Phase A) — strategy primer, column tooltips, expandable strike row, humanized rejected strikes (closes V0.5.7 milestone) | — |
@@ -60,6 +61,33 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [0.5.8] — 2026-05-16 — Recovery Plan engine
+
+The Recovery Plan engine. Gives every underwater position a deterministic, side-by-side comparison of four ways out — and a rules-based "best fit" recommendation. No LLM anywhere in the request path; every number is a unit-tested computation. Closes the **V0.5.8** milestone (1 issue: [#182](https://github.com/ssandy33/regress/issues/182)).
+
+> No data migration, no new env vars, no breaking changes.
+
+### Added
+
+- **Recovery Plan engine + recommendation layer** (PR [#206](https://github.com/ssandy33/regress/pull/206), closes [#182](https://github.com/ssandy33/regress/issues/182)).
+  - **Recovery Plan panel** at `/positions/[id]/recovery` — a suggested-fit banner, a 4-up comparison grid, a collapsible full scoring matrix, an assumptions audit panel, and a persistent disclaimer.
+  - **Four recovery paths**, each fully computed: sell & redeploy, wheel covered calls, average down, hold & monitor. The recommended path is emphasized; suppressed paths are de-emphasized with the reason shown inline.
+  - **Rules-based recommendation.** A "best fit" path is ranked against configured OKR preferences with templated "Why this fits" reasons. Degrades gracefully to "No clear best fit" on ties and "No eligible path" when everything is suppressed.
+  - **Next-Actions CTA flip.** The largest-loser dashboard CTA now routes to the new Recovery Plan panel.
+  - New backend services: `recovery_engine.py` (the deterministic 4-path engine) and `recovery_scoring.py` (rules-based scoring with frozen template snapshots).
+  - New endpoint `POST /api/positions/{id}/recovery-plan`.
+  - 7 new recovery frontend components plus a `useRecoveryPlan` fetch hook and API client call.
+  - Backend pytest coverage for the path engine, scoring engine, router, and snapshot-frozen templates; Playwright e2e for the panel, banner, matrix expansion, suppressed cards, disclaimer, and the no-clear-best-fit degradation state.
+
+### Notes
+
+- No data migration, no new env vars, no breaking changes.
+- No LLM in the request path — every recovery number is a deterministic, unit-tested computation. The AI narration layer ([#181](https://github.com/ssandy33/regress/issues/181)) is separate and lands in V0.6 on top of this deterministic engine.
+- Test results: backend pytest 913 passed / 8 skipped; Playwright full suite 200 passed (1 pre-existing flaky toast-timing test, unrelated); lint green, no new warnings.
+- [Full release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.8) · [Compare to v0.5.7.2](https://github.com/ssandy33/regress/compare/v0.5.7.2...v0.5.8)
 
 ---
 

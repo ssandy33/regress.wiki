@@ -1,12 +1,12 @@
 # Roadmap
 
-_Last updated: 2026-05-14_
+_Last updated: 2026-05-16_
 
 _See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](Strategy#north-star--regress-10), and the [Pillar → Milestone Mapping](Strategy#pillar--milestone-mapping)._
 
-> **Currently shipped:** [**v0.5.7.2**](https://github.com/ssandy33/regress/releases/tag/v0.5.7.2) — 2026-05-14 · closes the **V0.5.7.2** milestone (Schwab token-expiring threshold fix — banner + P1 card no longer fire for fresh 7-day tokens) · [Full changelog](Changelog)
+> **Currently shipped:** [**v0.5.8**](https://github.com/ssandy33/regress/releases/tag/v0.5.8) — 2026-05-16 · closes the **V0.5.8** milestone (Recovery Plan engine — deterministic 4-path comparison + rules-based recommendation for underwater positions) · [Full changelog](Changelog)
 >
-> **Next up:** **V0.5.8 — Recovery Plan engine** ([#182](https://github.com/ssandy33/regress/issues/182)) — gated on user design-fork decisions (severity bands, premium-blended basis, breakeven, output cardinality, prior-loss treatment).
+> **Next up:** **V0.6 — OKR Foundation + Scorecard** ([#156](https://github.com/ssandy33/regress/issues/156), [#157](https://github.com/ssandy33/regress/issues/157), [#158](https://github.com/ssandy33/regress/issues/158), [#159](https://github.com/ssandy33/regress/issues/159), [#160](https://github.com/ssandy33/regress/issues/160), [#181](https://github.com/ssandy33/regress/issues/181)) — configurable trading-OKR layer plus the Recovery Plan AI narration layer on top of V0.5.8's deterministic engine.
 
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones) for Regress. The plan below reflects the agreed sequencing through V1.0.
 
@@ -25,7 +25,7 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 | ✅ **V0.5.6.3 — Dev tooling: Storybook + design artifacts** (shipped) | Dev-only release: Storybook 10 infrastructure + Phase 1.5 design spec & 17 mocks for V0.5.7 scanner education. No end-user behavior change. | [#196](https://github.com/ssandy33/regress/issues/196) |
 | ✅ **V0.5.7 — Options Scanner education layer** (shipped) | Phase A: turn the Scanner results table into a learning surface — strategy primer, column tooltips, per-row trade explanation, backend rejected-reason mapper. | [#190](https://github.com/ssandy33/regress/issues/190) |
 | ✅ **V0.5.7.1 — Schwab OAuth scope=readonly hotfix** (shipped) | Restores Schwab `/transactions` import after week-long P0 outage. Adds `scope=readonly` to authorize URL so newly-minted tokens carry transaction-read. Existing users must re-authorize. | [#125](https://github.com/ssandy33/regress/issues/125) (P0) |
-| **V0.5.8 — Recovery Plan engine** | Deterministic recovery-plan engine for underwater positions (no AI). Design spec exists; 5 design forks pending user decisions before implementation begins. | [#182](https://github.com/ssandy33/regress/issues/182) |
+| ✅ **V0.5.8 — Recovery Plan engine** (shipped) | Deterministic recovery-plan engine for underwater positions (no AI). 4-path comparison (sell & redeploy, wheel covered calls, average down, hold & monitor) plus a rules-based "best fit" recommendation. | [#182](https://github.com/ssandy33/regress/issues/182) |
 | **V0.6 — OKR Foundation + Scorecard** | Configurable trading-OKR layer: OKR config persistence, computation engine, Settings page, 6-KR scorecard tiles above the KPI row, plus the Recovery Plan AI narration layer. Requires V0.5.4 dashboard foundation. | [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) |
 | **V0.7 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. Pillar 3 (cycle-level performance tracking) lands here. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade) · _Note: the original [#125](https://github.com/ssandy33/regress/issues/125) ops blocker was resolved in v0.5.7.1 and the Schwab API path is now unblocked._ |
 | **V0.7.x — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#144](https://github.com/ssandy33/regress/issues/144), [#145](https://github.com/ssandy33/regress/issues/145), [#86](https://github.com/ssandy33/regress/issues/86) (test backfill) |
@@ -34,12 +34,12 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 ## Sequencing
 
-- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.7.1 → V0.5.8 → V0.6 → V0.7 → V0.8 → V1.0**. (Shipped through **V0.5.7.1**.)
+- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.7.1 → V0.5.7.2 → V0.5.8 → V0.6 → V0.7 → V0.8 → V1.0**. (Shipped through **V0.5.8**.)
 - **V0.7.x** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V0.5.4 split from V0.6.** The original "V0.6 — Decision Dashboard + Trading OKRs" milestone was split so the dashboard foundation can ship first as V0.5.4. The OKR layer (V0.6) consumes the V0.5.4 dashboard surfaces — Next Actions, Positions triage table, KPI row — rather than building them in parallel.
 - **V0.5.0 – V0.5.3 are intentionally skipped.** That semver line shipped the V0.4 — Journal Reliability work plus parallel V0.7.x polish, before the milestone-to-semver alignment policy was adopted. V0.5.4 picks up the alignment going forward — see [Changelog](Changelog) for the v0.5.x history.
 - **V0.5.5 was retroactively tagged** from commit `46fb675` after the fact — the work shipped to main as part of PR #180 but wasn't tagged at the time. The tag was created later to keep the release history accurate before v0.5.6 cut.
-- **V0.5.8 is gated on user design decisions.** The Recovery Plan engine design spec is written, but five forks (severity bands, premium-blended cost-basis rule, breakeven assumptions, output cardinality, prior-loss treatment) need user calls before implementation can begin. V0.5.7 shipped independently in the meantime.
+- ~~**V0.5.8 is gated on user design decisions.** The Recovery Plan engine design spec is written, but five forks (severity bands, premium-blended cost-basis rule, breakeven assumptions, output cardinality, prior-loss treatment) need user calls before implementation can begin. V0.5.7 shipped independently in the meantime.~~ **Resolved** — the five design forks were settled and V0.5.8 shipped 2026-05-16 (PR [#206](https://github.com/ssandy33/regress/pull/206)).
 - ~~[#125](https://github.com/ssandy33/regress/issues/125) must resolve before [#74](https://github.com/ssandy33/regress/issues/74) can be implemented. The Schwab Trader API permission scope is a silent blocker for any auto-sync work — without that, transactions return empty regardless of how the sync is built.~~ **Resolved in v0.5.7.1** (PR [#203](https://github.com/ssandy33/regress/pull/203)) — Schwab `/transactions` import is restored; the Schwab API path of [#74](https://github.com/ssandy33/regress/issues/74) is now unblocked.
 
 ---
@@ -180,22 +180,19 @@ No migration required, no new env vars. Banner goes silent for all users on depl
 
 ---
 
-## V0.5.8 — Recovery Plan engine
+## V0.5.8 — Recovery Plan engine *(shipped)*
 
-**Goal:** Deterministic recovery-plan engine for underwater positions — no AI. Given a long-stock or assigned-into-stock position trading below cost basis, generate a plan (covered-call ladder, breakeven horizon, premium-blended basis trajectory) the user can execute against.
+**Status:** Shipped 2026-05-16 — see [Changelog](Changelog#058--2026-05-16--recovery-plan-engine).
 
-**Status:** **Gated on user design decisions.** The design spec exists and has been reviewed. Five design forks need explicit user calls before implementation can begin:
-1. Severity band thresholds (how far underwater triggers which plan archetype).
-2. Premium-blended cost-basis rule (does collected premium reduce *displayed* basis, *effective* basis, or both?).
-3. Breakeven assumption (flat, drift, or scenario band).
-4. Output cardinality (one plan, top-N variants, or full ladder).
-5. Treatment of prior realized losses on the same ticker (counted toward recovery or excluded?).
+Deterministic recovery-plan engine for underwater positions — no AI anywhere in the request path. Every underwater position gets a side-by-side comparison of four ways out (sell & redeploy, wheel covered calls, average down, hold & monitor), each fully computed, plus a rules-based "best fit" recommendation ranked against configured OKR preferences. The Recovery Plan panel at `/positions/[id]/recovery` surfaces a suggested-fit banner, a 4-up comparison grid, a collapsible full scoring matrix, an assumptions audit panel, and a persistent disclaimer. The largest-loser dashboard CTA now routes here.
 
 The AI narration layer for the plan ([#181](https://github.com/ssandy33/regress/issues/181)) lives in V0.6 — it consumes V0.5.8's deterministic output.
 
 ### Issues
 
-- [#182](https://github.com/ssandy33/regress/issues/182) — Recovery Plan engine for underwater positions (deterministic, no AI)
+- ✅ [#182](https://github.com/ssandy33/regress/issues/182) — Recovery Plan engine for underwater positions (deterministic, no AI)
+
+No data migration, no new env vars, no breaking changes.
 
 ---
 
