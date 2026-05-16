@@ -6,11 +6,16 @@ _See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](St
 
 > **Currently shipped:** [**v0.5.8**](https://github.com/ssandy33/regress/releases/tag/v0.5.8) — 2026-05-16 · closes the **V0.5.8** milestone (Recovery Plan engine — deterministic 4-path comparison + rules-based recommendation for underwater positions) · [Full changelog](Changelog)
 >
-> **Next up:** **V1.0 — Trading Rules Layer** ([#156](https://github.com/ssandy33/regress/issues/156), [#157](https://github.com/ssandy33/regress/issues/157), [#158](https://github.com/ssandy33/regress/issues/158), [#211](https://github.com/ssandy33/regress/issues/211)) — make the trader's system explicit: one configurable `rules_config` every engine reads from, replacing hard-coded constants scattered across four service files. The **OKR Scorecard** that reads this layer ships next as **V1.1**.
+> **Next up:** **V1.0 — Trading Rules Layer + Ship-Ready Hardening** — the first release intended to run in production. V1.0 = the configurable Trading Rules Layer ([#156](https://github.com/ssandy33/regress/issues/156), [#157](https://github.com/ssandy33/regress/issues/157), [#158](https://github.com/ssandy33/regress/issues/158), [#211](https://github.com/ssandy33/regress/issues/211)) **plus** the genuine security hardening needed to deploy 1.0 safely ([#33](https://github.com/ssandy33/regress/issues/33), [#22](https://github.com/ssandy33/regress/issues/22), [#23](https://github.com/ssandy33/regress/issues/23), [#24](https://github.com/ssandy33/regress/issues/24), [#85](https://github.com/ssandy33/regress/issues/85)). The **OKR Scorecard** that reads the rules layer ships next as **V1.1**.
 
-This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones) for Regress. The plan below reflects the agreed sequencing through V1.1.
+This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones) for Regress. The plan below reflects the agreed sequencing through V1.4.
 
-> **2026-05-16 — milestone renumber.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the **Trading Rules Layer** is the base layer and the **OKR Scorecard** reads it — never the reverse. The milestones now mirror that dependency: the rules layer becomes **V1.0** (the natural capstone host — its North Star already says "configurable rules") and the OKR scorecard becomes **V1.1**. V0.7 and V0.8 keep their numbers and ship *before* V1.0 — semver tracks release order, and renumbering them post-1.0 would falsely imply they ship after the capstone. The old "V0.6 — OKR Foundation" milestone was not deleted; it was renamed in place to V1.1, with the rules/foundational issues (#156–#158, #211) moved out to V1.0.
+> **2026-05-16 — V1.0 redefinition + renumber to ship order.** Two decisions landed today:
+>
+> 1. **V1.0 means "ship-ready," not just "the rules feature is done."** V1.0 is now the **Trading Rules Layer + the genuine security hardening** required to deploy 1.0 safely. The real security work from the former "V0.8 — Security Hardening" milestone — nonce-based CSP (#33), deployment hardening docs (#22/#23/#24), and security-check tests (#85) — folds into V1.0. Work in that milestone that is *not* security (Prometheus/Grafana #67, C4 diagrams #31) does not.
+> 2. **Version order now equals ship order.** A milestone numbered 0.7 or 0.8 that ships *after* the 1.0 capstone is wrong, so everything post-1.0 is renumbered monotonically: **V0.7 — Trade Sync → V1.2**, the repurposed **V0.8 shell → V1.3 — Platform**, and **V0.7.x — UX polish → V1.4**. V1.1 — OKR Scorecard keeps its number.
+>
+> The former "V0.8 — Security Hardening" milestone was **not deleted** — once its real security work moved to V1.0 it held only observability (#67) and architecture-docs (#31) work, so it was **repurposed in place** as **V1.3 — Platform: Observability & Architecture Docs**. (This supersedes the prior 2026-05-16 renumber note, which kept V0.7/V0.8 pre-1.0.)
 
 ## Milestone summary
 
@@ -28,18 +33,20 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 | ✅ **V0.5.7 — Options Scanner education layer** (shipped) | Phase A: turn the Scanner results table into a learning surface — strategy primer, column tooltips, per-row trade explanation, backend rejected-reason mapper. | [#190](https://github.com/ssandy33/regress/issues/190) |
 | ✅ **V0.5.7.1 — Schwab OAuth scope=readonly hotfix** (shipped) | Restores Schwab `/transactions` import after week-long P0 outage. Adds `scope=readonly` to authorize URL so newly-minted tokens carry transaction-read. Existing users must re-authorize. | [#125](https://github.com/ssandy33/regress/issues/125) (P0) |
 | ✅ **V0.5.8 — Recovery Plan engine** (shipped) | Deterministic recovery-plan engine for underwater positions (no AI). 4-path comparison (sell & redeploy, wheel covered calls, average down, hold & monitor) plus a rules-based "best fit" recommendation. | [#182](https://github.com/ssandy33/regress/issues/182) |
-| **V0.7 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. Pillar 3 (cycle-level performance tracking) lands here. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade) · _Note: the original [#125](https://github.com/ssandy33/regress/issues/125) ops blocker was resolved in v0.5.7.1 and the Schwab API path is now unblocked._ |
-| **V0.7.x — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#144](https://github.com/ssandy33/regress/issues/144), [#145](https://github.com/ssandy33/regress/issues/145), [#86](https://github.com/ssandy33/regress/issues/86) (test backfill) |
-| **V0.8 — Security Hardening** | Production-ready security posture, ops observability, and deployment documentation. | [#33](https://github.com/ssandy33/regress/issues/33) (P2), [#85](https://github.com/ssandy33/regress/issues/85) (P2), [#67](https://github.com/ssandy33/regress/issues/67) (P2 ops, scoped to /metrics), [#22](https://github.com/ssandy33/regress/issues/22) (P2 docs), [#23](https://github.com/ssandy33/regress/issues/23) (P2 docs), [#24](https://github.com/ssandy33/regress/issues/24) (P2 docs), [#31](https://github.com/ssandy33/regress/issues/31) (P2 C4 diagrams) |
-| **V1.0 — Trading Rules Layer** | [North Star](Strategy#north-star--regress-10) capstone. Make the trader's system explicit: one configurable `rules_config` every engine reads from — entry rules, position/risk rules, management triggers — replacing hard-coded constants scattered across four service files. Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the base layer the OKR scorecard reads. | [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#211](https://github.com/ssandy33/regress/issues/211) (P2) |
+| **V1.0 — Trading Rules Layer + Ship-Ready Hardening** | [North Star](Strategy#north-star--regress-10) capstone and the first production-ready release. (1) Rules layer: one configurable `rules_config` every engine reads from — entry rules, position/risk rules, management triggers — replacing hard-coded constants across four service files. Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the base layer the OKR scorecard reads. (2) Ship-ready hardening: the genuine security work required to deploy 1.0 safely. | [#156](https://github.com/ssandy33/regress/issues/156) (P0), [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#158](https://github.com/ssandy33/regress/issues/158) (P1), [#211](https://github.com/ssandy33/regress/issues/211) (P2), [#33](https://github.com/ssandy33/regress/issues/33) (P2 CSP), [#22](https://github.com/ssandy33/regress/issues/22) (P2 docs), [#23](https://github.com/ssandy33/regress/issues/23) (P2 docs), [#24](https://github.com/ssandy33/regress/issues/24) (P2 docs), [#85](https://github.com/ssandy33/regress/issues/85) (P2 tests) |
 | **V1.1 — OKR Scorecard** | The period-scoped OKR layer on top of V1.0's rules: 6-KR dashboard scorecard above the KPI row, per-trade entry-rule compliance tagging (KR-5), plus the Recovery Plan AI narration layer. Per ADR-001, OKRs read rules — never the reverse. | [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) (P1) |
+| **V1.2 — Trade Sync & Analytics** | Make the journal stay current automatically and surface wheel-strategy performance. Independent of V1.0; ships after it. Renumbered from V0.7. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade) · _Note: the original [#125](https://github.com/ssandy33/regress/issues/125) ops blocker was resolved in v0.5.7.1 and the Schwab API path is now unblocked._ |
+| **V1.3 — Platform: Observability & Architecture Docs** | Repurposed from the former "V0.8 — Security Hardening" shell. Holds the work that was *not* security: Prometheus + Grafana observability (Phase 3 of epic [#64](https://github.com/ssandy33/regress/issues/64)) and C4 architecture documentation. | [#67](https://github.com/ssandy33/regress/issues/67) (P2 observability), [#31](https://github.com/ssandy33/regress/issues/31) (P2 C4 diagrams) |
+| **V1.4 — UX polish & PR review follow-ups** | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items. Renumbered from V0.7.x. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#122](https://github.com/ssandy33/regress/issues/122) (P4), [#123](https://github.com/ssandy33/regress/issues/123) (P4), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#144](https://github.com/ssandy33/regress/issues/144), [#145](https://github.com/ssandy33/regress/issues/145), [#86](https://github.com/ssandy33/regress/issues/86) (test backfill), + 17 more |
 
 ## Sequencing
 
-- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.7.1 → V0.5.7.2 → V0.5.8 → V0.5.8.1 → V0.7 → V0.8 → V1.0 → V1.1**. (Shipped through **V0.5.8**.)
-- **V0.7.x** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
-- **V1.0 / V1.1 renumber (2026-05-16).** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it. The milestones now mirror that dependency — the **Trading Rules Layer is V1.0**, the **OKR Scorecard is V1.1**. The old "V0.6 — OKR Foundation + Scorecard" milestone was the *same issues* (#156–#160 were re-scoped in place via ADR-001); it was not deleted but renamed to V1.1, with the rules/foundational issues split out to V1.0.
-- **V0.7 and V0.8 keep their numbers and ship before V1.0.** Semver tracks release order, not feature grandeur — the sequence stays monotonic. Renumbering them to V1.2/V1.3 would falsely imply they ship after the V1.0 capstone; they ship before it. V1.0 is the capstone because the rules layer is the V1.0-defining feature (its North Star already reads "configurable rules").
+- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.7.1 → V0.5.7.2 → V0.5.8 → V0.5.8.1 → V1.0 → V1.1 → V1.2 → V1.3 → V1.4**. (Shipped through **V0.5.8**.)
+- **V1.4** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
+- **V1.0 redefined as "ship-ready" (2026-05-16).** V1.0 is the first release intended to run in production, so it is not just the rules feature — it is the **Trading Rules Layer + the genuine security hardening** required to deploy 1.0 safely. The real security work from the former "V0.8 — Security Hardening" milestone folded into V1.0: nonce-based CSP (#33, a real XSS-hardening code fix), the deployment hardening docs (#22 DB permissions / #23 non-root user / #24 reverse-proxy requirement), and the security-check test coverage (#85).
+- **V1.0 / V1.1 rules-vs-OKR seam.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it. The milestones mirror that dependency — the **Trading Rules Layer is V1.0**, the **OKR Scorecard is V1.1**. The old "V0.6 — OKR Foundation + Scorecard" milestone was the *same issues* (#156–#160 re-scoped in place via ADR-001); it was not deleted but renamed to V1.1, with the rules/foundational issues split out to V1.0.
+- **Renumber to ship order (2026-05-16).** Version order must equal ship order. **V0.7 — Trade Sync** is independent of V1.0 and ships *after* the 1.0 capstone, so it is renumbered **V1.2**. **V0.7.x — UX polish** trails the numbered releases as a cleanup bundle, renumbered **V1.4**. A milestone numbered 0.7 shipping after 1.0 would falsely imply it predates the capstone.
+- **The "V0.8 — Security Hardening" shell was repurposed, not deleted.** Once #33/#22/#23/#24/#85 moved to V1.0, the only issues left in it were Prometheus + Grafana (#67) and C4 architecture diagrams (#31) — neither of which is security. #67 is *observability* (Phase 3 of the Observability Stack epic #64; Phases 1–2 shipped in V0.3) and #31 is architecture *documentation*. Both are post-1.0 platform concerns, so the milestone was renamed in place to **V1.3 — Platform: Observability & Architecture Docs**.
 - **V0.5.4 split from the original V0.6.** The original "V0.6 — Decision Dashboard + Trading OKRs" milestone was split so the dashboard foundation could ship first as V0.5.4. The OKR/rules layer (now V1.0/V1.1) consumes the V0.5.4 dashboard surfaces — Next Actions, Positions triage table, KPI row — rather than building them in parallel.
 - **V0.5.0 – V0.5.3 are intentionally skipped.** That semver line shipped the V0.4 — Journal Reliability work plus parallel V0.7.x polish, before the milestone-to-semver alignment policy was adopted. V0.5.4 picks up the alignment going forward — see [Changelog](Changelog) for the v0.5.x history.
 - **V0.5.5 was retroactively tagged** from commit `46fb675` after the fact — the work shipped to main as part of PR #180 but wasn't tagged at the time. The tag was created later to keep the release history accurate before v0.5.6 cut.
@@ -168,7 +175,7 @@ Hotfix on top of v0.5.7 closing the week-long P0 outage where Schwab's `/trader/
 
 **Migration required:** Existing Schwab-connected users must re-authorize once (Settings → Schwab) so the new token carries the `readonly` scope. Pre-existing tokens continue returning empty.
 
-This also unblocks the Schwab API path of [#74](https://github.com/ssandy33/regress/issues/74) in **V0.7 — Trade Sync & Analytics**.
+This also unblocks the Schwab API path of [#74](https://github.com/ssandy33/regress/issues/74) in **V1.2 — Trade Sync & Analytics**.
 
 ---
 
@@ -204,28 +211,35 @@ No data migration, no new env vars, no breaking changes.
 
 **Goal:** Minimal V0.5.8 patch — fix the Recovery Plan suppression CTAs that dead-end because the Settings page has no `#okrs` anchor or inputs for target yield / sizing cap.
 
-**Sequencing:** A targeted stopgap shipping between V0.5.8 and V0.7. Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), #207 is the **first slice of the Trading Rules layer** — its two settings split into `rules_config` (sizing cap) and `okr_config` (target yield). The full typed configs in V1.0 (#156/#158) supersede this patch and fold its flat keys in.
+**Sequencing:** A targeted stopgap. Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), #207 is the **first slice of the Trading Rules layer** — its two settings split into `rules_config` (sizing cap) and `okr_config` (target yield). The full typed configs in V1.0 (#156/#158) supersede this patch and fold its flat keys in.
+
+> **⚠ Under review (2026-05-16).** #207 builds a throwaway `#trading-rules` Settings section that V1.0's #158 immediately replaces. Recommendation pending the user's decision: drop the standalone V0.5.8.1 release and fold #207's dead-CTA fix into V1.0's #158, retiring this milestone. This page will be updated once that call is confirmed — until then V0.5.8.1 stands as scoped.
 
 - [#207](https://github.com/ssandy33/regress/issues/207) (P1) — Recovery Plan suppression CTAs dead-end — no settings UI for target yield / sizing cap
 
 ---
 
-## V1.0 — Trading Rules Layer
+## V1.0 — Trading Rules Layer + Ship-Ready Hardening
 
 **Linked PRD:** [PRD — Trading Rules Layer](https://github.com/ssandy33/regress/discussions/209) · **ADR:** [ADR-001 — Separate Trading Rules from OKRs](https://github.com/ssandy33/regress/discussions/210)
 
-**Goal:** Make the trader's system an explicit, single, configurable object. Today the trading rules — entry filters in the options scanner, management triggers in the action engine, sizing/yield guardrails in the recovery engine — live as **hard-coded constants scattered across four service files**, none user-configurable, and they disagree with each other (scanner DTE `25–50` vs the catalog's `21–45`). V1.0 introduces one `rules_config` that every engine reads from: entry rules, position rules, risk rules, management triggers.
+**Goal:** Ship a production-ready 1.0. V1.0 has two halves:
 
-**Why this matters:** A wheel-strategy trader's edge is a *consistent, rules-based process*. Regress positions itself as a tool that supports that discipline — but it cannot, while the trader can't encode *their* system and the rules silently drift. V1.0 is the capstone that makes the "rules-based discipline tool" positioning real — its North Star already reads "...using configurable rules." Per ADR-001, this is the **base layer**: the OKR scorecard (V1.1) reads it, never the reverse.
+1. **Trading Rules Layer.** Make the trader's system an explicit, single, configurable object. Today the trading rules — entry filters in the options scanner, management triggers in the action engine, sizing/yield guardrails in the recovery engine — live as **hard-coded constants scattered across four service files**, none user-configurable, and they disagree with each other (scanner DTE `25–50` vs the catalog's `21–45`). V1.0 introduces one `rules_config` that every engine reads from: entry rules, position rules, risk rules, management triggers.
+2. **Ship-ready hardening.** V1.0 is the first release intended to run in production, so it bundles the genuine security work needed to deploy it safely — not as a separate later milestone. Shipping a 1.0 with a known-weak CSP, no deployment-hardening guidance, and untested security checks would mean shipping unsafe.
 
-**Sequencing:** Follows V0.7 → V0.8. Internal dependency chain:
+**Why this matters:** A wheel-strategy trader's edge is a *consistent, rules-based process*. Regress positions itself as a tool that supports that discipline — but it cannot, while the trader can't encode *their* system and the rules silently drift. V1.0 is the capstone that makes the "rules-based discipline tool" positioning real — its North Star already reads "...using configurable rules." "1.0" also signals *ship-ready*: bundling the hardening means the version number tells the truth. Per ADR-001, the rules layer is the **base layer**: the OKR scorecard (V1.1) reads it, never the reverse.
+
+**Sequencing:** Ships next as the capstone. Internal dependency chain for the rules-layer half:
 
 1. Backend: `#156` defines the two typed configs (`rules_config` + `okr_config`) and their CRUD — lands first.
 2. `#157` (computation engine) consumes #156.
 3. `#158` (Settings page — Trading Rules section + OKRs section) consumes #156's CRUD.
 4. `#211` (scanner + recovery engine read `rules_config`) reconciles the hard-coded threshold drift; consumes #156.
 
-### Issues
+The hardening half (#33/#22/#23/#24/#85) is independent of the rules-layer chain and can land in parallel.
+
+### Issues — Rules layer
 
 **Foundation (P0)**
 - [#156](https://github.com/ssandy33/regress/issues/156) (P0) — OKR + Rules config persistence + CRUD API (two `app_settings` JSON blobs)
@@ -234,6 +248,16 @@ No data migration, no new env vars, no breaking changes.
 **Settings + reconciliation**
 - [#158](https://github.com/ssandy33/regress/issues/158) (P1) — Frontend Settings page — Trading Rules section + OKRs section
 - [#211](https://github.com/ssandy33/regress/issues/211) (P2) — Scanner + recovery engine read `rules_config` (reconcile hard-coded thresholds)
+
+### Issues — Ship-ready hardening
+
+Folded in from the former "V0.8 — Security Hardening" milestone — this is the work that is *genuinely* security:
+
+- [#33](https://github.com/ssandy33/regress/issues/33) (P2) — Implement nonce-based CSP instead of `unsafe-inline` for `script-src` (a real XSS-hardening code fix)
+- [#22](https://github.com/ssandy33/regress/issues/22) (P2) — Document DB file permissions and service account requirements
+- [#23](https://github.com/ssandy33/regress/issues/23) (P2) — Document non-root user requirement for production deployment
+- [#24](https://github.com/ssandy33/regress/issues/24) (P2) — Document reverse proxy as a security requirement
+- [#85](https://github.com/ssandy33/regress/issues/85) (P2) — Add tests for config credential retrieval and `main.py` security checks
 
 > **Note on #156 / #158:** both touch *both* config layers (`rules_config` and `okr_config`). They ship whole in V1.0 — the shared `app_settings` schema and Settings page are single units; splitting them across V1.0/V1.1 would force V1.1 to reopen a merged file. Their *bodies* still describe the old single-blob design — the authoritative scope is each issue's 2026-05-16 architecture-update comment. A planner pass is recommended to rewrite #156/#157/#158 bodies before implementation.
 
@@ -270,51 +294,45 @@ Broker trade execution; fully automated trading; predictive AI buy/sell recommen
 
 ---
 
-## V0.7 — Trade Sync & Analytics
+## V1.2 — Trade Sync & Analytics
 
 **Goal:** Make the journal stay current automatically and surface wheel-strategy performance.
 
-**Sequencing:** Follows V0.5.8. The original Schwab-API blocker ([#125](https://github.com/ssandy33/regress/issues/125)) was resolved in v0.5.7.1; the auto-sync work in [#74](https://github.com/ssandy33/regress/issues/74) is now unblocked.
+**Sequencing:** Follows V1.1. Renumbered from V0.7 — this work is independent of the V1.0 capstone and ships after it, so version order now equals ship order. The original Schwab-API blocker ([#125](https://github.com/ssandy33/regress/issues/125)) was resolved in v0.5.7.1; the auto-sync work in [#74](https://github.com/ssandy33/regress/issues/74) is now unblocked.
 
 - ✅ [#125](https://github.com/ssandy33/regress/issues/125) (P0 ops blocker) — Schwab Trader API returned 0 transactions despite real account activity. **Resolved in v0.5.7.1** (PR [#203](https://github.com/ssandy33/regress/pull/203)) — root cause was the missing `scope=readonly` on the OAuth authorize URL, not an app-tier permission issue.
+- [#161](https://github.com/ssandy33/regress/issues/161) (P0) — Wheel-cycle rollup: realized return + premium kept + days-in-trade per closed cycle
 - [#74](https://github.com/ssandy33/regress/issues/74) (P1) — Add automatic background sync for Schwab transactions
 - [#52](https://github.com/ssandy33/regress/issues/52) (P1) — Win/Loss Tracking — Measure Strategy Performance by Trade
-- [#78](https://github.com/ssandy33/regress/issues/78) — Improve navigation UX by implementing sidebar layout
 
 ---
 
-## V0.7.x — UX polish & PR review follow-ups
+## V1.3 — Platform: Observability & Architecture Docs
+
+**Goal:** Land the post-1.0 platform work that is *not* security hardening — the observability stack's final phase and the architecture documentation.
+
+**Sequencing:** Repurposed in place from the former "V0.8 — Security Hardening" milestone. When the genuine security work (#33/#22/#23/#24/#85) folded into V1.0, the only issues left in the shell were #67 and #31 — neither of which is security. Rather than delete the milestone, it was renamed to reflect what actually remained. Ships after V1.2.
+
+- [#67](https://github.com/ssandy33/regress/issues/67) (P2) — Add Prometheus + Grafana for metrics and alerting. **Observability, not security** — explicitly Phase 3 of the Observability Stack epic [#64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2, #65/#66, shipped in V0.3). Epic #64 is closed; this milestone is its coherent post-1.0 home.
+- [#31](https://github.com/ssandy33/regress/issues/31) (P2) — Add C4 architecture diagrams. Architecture **documentation**, not security hardening.
+
+---
+
+## V1.4 — UX polish & PR review follow-ups
 
 **Goal:** Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items.
 
-**Sequencing:** Runs in parallel with the main milestone track (V0.7/V0.8/V1.0/V1.1) as fill-in work.
+**Sequencing:** Renumbered from V0.7.x. Runs in parallel with the main milestone track as fill-in work; trails the numbered feature releases. Holds 25 open items — selected below; see the [GitHub milestone](https://github.com/ssandy33/regress/milestone/8) for the full list.
 
 - [#115](https://github.com/ssandy33/regress/issues/115) (P3) — Consolidate inline Card/StatCard/StatusPill/EmptyState usages into shared components
 - [#121](https://github.com/ssandy33/regress/issues/121) (P3) — Schwab import: "Look back 365 days" button stays visible after a second empty preview
 - [#122](https://github.com/ssandy33/regress/issues/122) (P4) — Promote db_session fixture in test_schwab_import.py to conftest.py
 - [#123](https://github.com/ssandy33/regress/issues/123) (P4) — Skipped manual Schwab import e2e test has empty body — flipping .skip would silently pass
 - [#133](https://github.com/ssandy33/regress/issues/133) (P3) — Dashboard notional ~$24 off vs Schwab market value — investigate post-reconciliation
-- [#141](https://github.com/ssandy33/regress/issues/141) — Async / background-job reconciliation for large journals
-- [#142](https://github.com/ssandy33/regress/issues/142) — Per-position selective reconcile
-- [#143](https://github.com/ssandy33/regress/issues/143) — Audit log of reconcile runs
 - [#144](https://github.com/ssandy33/regress/issues/144) — Per-trade detail in Reconcile preview
 - [#145](https://github.com/ssandy33/regress/issues/145) — PR #140 follow-up nits: flicker, no-op commit, loose e2e selector, errors UX gap
-
----
-
-## V0.8 — Security Hardening
-
-**Goal:** Production-ready security posture, ops observability, and the deployment documentation an operator needs to deploy from cold.
-
-**Sequencing:** Follows V0.7. Hardens the surface area and lands the deployment/ops docs before the V1.0 rules-layer capstone. The deployment-doc chores (#22/#23/#24) and the C4 architecture diagrams (#31) moved here from the old V1.0-capstone milestone — they are security/ops documentation, not rules-layer work, and belong with the hardening pass that produces the posture they describe.
-
-- [#33](https://github.com/ssandy33/regress/issues/33) (P2) — Implement nonce-based CSP instead of unsafe-inline for script-src
-- [#85](https://github.com/ssandy33/regress/issues/85) (P2) — Add tests for config credential retrieval and main.py security checks
-- [#67](https://github.com/ssandy33/regress/issues/67) (P2) — Add Prometheus + Grafana for metrics and alerting (scoped to /metrics)
-- [#22](https://github.com/ssandy33/regress/issues/22) (P2) — Document DB file permissions and service account requirements
-- [#23](https://github.com/ssandy33/regress/issues/23) (P2) — Document non-root user requirement for production deployment
-- [#24](https://github.com/ssandy33/regress/issues/24) (P2) — Document reverse proxy as a security requirement
-- [#31](https://github.com/ssandy33/regress/issues/31) (P2) — Add C4 architecture diagrams
+- [#86](https://github.com/ssandy33/regress/issues/86) (P3) — Add tests for Zillow/FRED data fetcher paths and /help page E2E
+- _…plus 17 more PR-review and scanner-education follow-up items._
 
 ---
 
@@ -326,10 +344,10 @@ See [[Project-Overview]] for current state and positioning context.
 
 ---
 
-## Beyond V1.1 — v1.2+
+## Beyond V1.4 — unmilestoned
 
-**Find pillar (deferred).** The North Star verb triplet is **find / manage / learn**. The V1.0 rules layer + V1.1 OKR scorecard complete the manage/learn cockpit; cycle-level performance lands earlier in V0.7. The find half — watchlists, IV-rank-driven idea funnel, scanner-output persistence — slips to v1.2+ to keep the V1.0/V1.1 scope honest.
+**Find pillar (deferred).** The North Star verb triplet is **find / manage / learn**. The V1.0 rules layer + V1.1 OKR scorecard complete the manage/learn cockpit; cycle-level performance lands in V1.2. The find half — watchlists, IV-rank-driven idea funnel, scanner-output persistence — stays deferred to keep the numbered milestones' scope honest.
 
-Tracker: [#154](https://github.com/ssandy33/regress/issues/154) (Watchlist / Opportunities section). Currently icebox / unmilestoned — promote and split into UI shell + data plumbing when v1.2 planning starts.
+Tracker: [#154](https://github.com/ssandy33/regress/issues/154) (Watchlist / Opportunities section). Currently icebox / unmilestoned — promote and split into UI shell + data plumbing when post-V1.4 planning starts.
 
-Other v1.2+ candidates that fall out of the audit: alternative brokerage data sources (resilience for the Schwab API gate); push/email alerting beyond dashboard surfaces; tax-lot accounting if it ever becomes ask-driven.
+Other unmilestoned candidates that fall out of the audit: alternative brokerage data sources (resilience for the Schwab API gate); push/email alerting beyond dashboard surfaces; tax-lot accounting if it ever becomes ask-driven.
