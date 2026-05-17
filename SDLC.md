@@ -31,6 +31,8 @@ Both live **only as GitHub Discussions** — PRDs in the **PRD** category, ADRs 
 
 The PRD/ADR is broken into focused GitHub issues. Every issue gets a **priority** (P0–P4) with a comment explaining the rationale, plus labels and a milestone.
 
+**Create issues just-in-time, not speculatively.** Derive an issue from the PRD when it is about to be planned and built — not weeks ahead. Pre-created issues drift: the PRD and ADRs keep moving, and an issue filed early ends up describing a design that no longer exists. A milestone is a **release**, anchored to its PRD(s) — it starts near-empty and fills as issues are derived just-in-time; its definition of done is the linked PRD's acceptance criteria. A milestone and a PRD are linked, not the same thing: a release can also carry release-necessary work that has no PRD (hardening, fixes).
+
 ### Phase 1.5 — Design
 
 Any issue that touches rendered UI gets a **design spec** from the designer before code is written. Skipped only for pure-backend work or trivial display-bug hotfixes. Specs live in `frontend/design-specs/`.
