@@ -232,9 +232,9 @@ No data migration, no new env vars, no breaking changes.
 
 **Sequencing:** Ships next as the capstone. Internal dependency chain for the rules-layer half:
 
-1. Backend: `#156` defines the two typed configs (`rules_config` + `okr_config`) and their CRUD — lands first.
+1. Backend: `#156` defines the `rules_config` schema + shared reader (and CRUD) — the keystone; lands first.
 2. `#157` (computation engine) consumes #156.
-3. `#158` (Settings page — Trading Rules section + OKRs section) consumes #156's CRUD.
+3. `#158` (Settings page) consumes #156's CRUD.
 4. `#211` (scanner + recovery engine read `rules_config`) reconciles the hard-coded threshold drift; consumes #156.
 
 The hardening half (#33/#22/#23/#24/#85) is independent of the rules-layer chain and can land in parallel.
@@ -242,7 +242,7 @@ The hardening half (#33/#22/#23/#24/#85) is independent of the rules-layer chain
 ### Issues — Rules layer
 
 **Foundation (P0)**
-- [#156](https://github.com/ssandy33/regress/issues/156) (P0) — OKR + Rules config persistence + CRUD API (two `app_settings` JSON blobs)
+- [#156](https://github.com/ssandy33/regress/issues/156) (P0) — `rules_config` persistence + shared reader — the Trading Rules Layer keystone (one `app_settings` JSON blob)
 - [#157](https://github.com/ssandy33/regress/issues/157) (P0) — Computation engine + `/api/dashboard.okrs` payload + action-engine integration
 
 **Settings + reconciliation**
@@ -259,7 +259,7 @@ Folded in from the former "V0.8 — Security Hardening" milestone — this is th
 - [#24](https://github.com/ssandy33/regress/issues/24) (P2) — Document reverse proxy as a security requirement
 - [#85](https://github.com/ssandy33/regress/issues/85) (P2) — Add tests for config credential retrieval and `main.py` security checks
 
-> **Note on #156 / #158:** both touch *both* config layers (`rules_config` and `okr_config`). They ship whole in V1.0 — the shared `app_settings` schema and Settings page are single units; splitting them across V1.0/V1.1 would force V1.1 to reopen a merged file. Their *bodies* still describe the old single-blob design — the authoritative scope is each issue's 2026-05-16 architecture-update comment. A planner pass is recommended to rewrite #156/#157/#158 bodies before implementation.
+> **Note on the rules-layer issues:** #156 has been re-synced to [ADR-002](https://github.com/ssandy33/regress/discussions/216) — it builds the `rules_config` layer only (schema + shared reader; one `app_settings` JSON blob). `okr_config` is **V1.1 scope** — created from the OKR PRD ([#215](https://github.com/ssandy33/regress/discussions/215)) when V1.1 is planned, not part of V1.0. #157 and #158 still carry stale, pre-split bodies; each needs the same planner re-sync before implementation, which confirms its exact V1.0 scope.
 
 ---
 
