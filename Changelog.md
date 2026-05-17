@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v0.5.8**](#058--2026-05-16--recovery-plan-engine) — 2026-05-16 · [Release notes](https://github.com/ssandy33/regress/releases/tag/v0.5.8) · [Compare to v0.5.7.2](https://github.com/ssandy33/regress/compare/v0.5.7.2...v0.5.8)
+> **Latest release:** [**v1.0.0**](#100--2026-05-17--trading-rules-layer--ship-ready-hardening) — 2026-05-17 · the project's first release intended to run in production · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.0) · [Compare to v0.5.8](https://github.com/ssandy33/regress/compare/v0.5.8...v1.0.0)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, and v0.5.8 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, and v1.0.0 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v0.5.8 closes the **V0.5.8** milestone. v0.5.7.2 closes the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [1.0.0](#100--2026-05-17--trading-rules-layer--ship-ready-hardening) | 2026-05-17 | **First production-intended release.** Trading Rules Layer — one configurable `rules_config` every engine reads from — plus ship-ready hardening (nonce CSP, deployment docs, security tests) (closes V1.0 milestone) | — |
 | [0.5.8](#058--2026-05-16--recovery-plan-engine) | 2026-05-16 | Recovery Plan engine — deterministic 4-path comparison + rules-based "best fit" recommendation for underwater positions (closes V0.5.8 milestone) | — |
 | [0.5.7.2](#0572--2026-05-14--schwab-token-expiring-threshold-fix) | 2026-05-14 | Schwab token-expiring threshold fix — banner + P1 card no longer fire for fresh 7-day tokens (closes V0.5.7.2 milestone) | — |
 | [0.5.7.1](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) | 2026-05-14 | Schwab OAuth scope=readonly hotfix — restores `/transactions` import after week-long P0 outage (closes V0.5.7.1 milestone) | Re-authorize Schwab |
@@ -61,6 +62,44 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [1.0.0] — 2026-05-17 — Trading Rules Layer + Ship-Ready Hardening
+
+**The project's first release intended to run in production.** v1.0.0 lands the **Trading Rules Layer** — a single, user-editable `rules_config` that the analysis engines now read from instead of hard-coded constants scattered across service files — and a round of **Ship-Ready Hardening** covering content-security policy, deployment posture, and security test coverage. Closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone.
+
+> No data migration, no new env vars, no breaking changes.
+
+### Added
+
+- **`rules_config` persistence + shared reader** — the Trading Rules Layer keystone (PR [#224](https://github.com/ssandy33/regress/pull/224), closes [#156](https://github.com/ssandy33/regress/issues/156)). A typed `RulesConfig` model with `schema_version` stamping, persisted as stored overrides merged onto defaults via a shared `load_rules_config` reader — the single source of truth every downstream engine reads from.
+- **Settings → Trading Rules section** (PR [#228](https://github.com/ssandy33/regress/pull/228), closes [#158](https://github.com/ssandy33/regress/issues/158)). A dedicated, tabbed Trading Rules panel in Settings: typed numeric/select fields with inline validation mirroring the backend Pydantic validators, optional-field clear support, min/max range pairs, reset-to-defaults, and a typed `GET`/`PUT /api/settings/rules` endpoint. No JSON editing required.
+- **PRD & ADR discussion category templates** (PRs [#212](https://github.com/ssandy33/regress/pull/212), [#214](https://github.com/ssandy33/regress/pull/214)) — GitHub Discussion form templates for product requirement docs and architecture decision records.
+
+### Changed
+
+- **Scanner + recovery engine read `rules_config`** (closes [#211](https://github.com/ssandy33/regress/issues/211)). The Options Scanner and the Recovery Plan engine no longer carry hard-coded thresholds — they resolve their parameters through the shared rules reader, so a change in Settings propagates everywhere and the prior scanner-vs-catalog threshold drift is reconciled.
+- **PRD reconciliation** (closes [#217](https://github.com/ssandy33/regress/issues/217)) — the Trading Rules Layer PRD was re-synced to remove stale milestone/file references and a cost-basis rule inaccuracy.
+
+### Fixed
+
+- **`Settings` model now ignores unknown environment variables** — `extra="ignore"` on `model_config` (PR [#226](https://github.com/ssandy33/regress/pull/226), closes [#222](https://github.com/ssandy33/regress/issues/222)). Previously, extra env vars broke pytest collection when run from `backend/` and risked printing `GITHUB_SECRET` into tracebacks.
+
+### Security
+
+- **Nonce-based CSP for `script-src`** (PR [#223](https://github.com/ssandy33/regress/pull/223), closes [#33](https://github.com/ssandy33/regress/issues/33)) — replaces `unsafe-inline` with a per-request nonce, closing the inline-script injection surface.
+- **Deployment hardening documentation** (PR [#218](https://github.com/ssandy33/regress/pull/218), closes [#22](https://github.com/ssandy33/regress/issues/22), [#23](https://github.com/ssandy33/regress/issues/23), [#24](https://github.com/ssandy33/regress/issues/24)) — documents the production deployment requirements: DB file permissions and service-account model, non-root container user, and the reverse proxy as a security requirement.
+- **Security & credential test coverage** (PR [#219](https://github.com/ssandy33/regress/pull/219), closes [#85](https://github.com/ssandy33/regress/issues/85)) — automated tests for config credential retrieval and `main.py` security checks.
+
+### Notes
+
+- **First production-intended release.** v1.0 means *ship-ready*: it bundles the Trading Rules Layer with the genuine security hardening needed to deploy 1.0 safely, so the version number tells the truth.
+- No data migration required — `rules_config` persists as overrides merged onto defaults; an absent or partial config is valid and falls back to defaults.
+- No new environment variables — the `Settings extra="ignore"` change makes the app tolerant of *additional* env vars rather than requiring any.
+- The CSP nonce is generated per request server-side; no operator action needed. If you front the app with a reverse proxy, confirm it does not strip or rewrite the `Content-Security-Policy` header. Production deployment should follow the new hardening docs ([#218](https://github.com/ssandy33/regress/pull/218)): non-root user, restricted DB file permissions, reverse proxy in front.
+- The OKR computation engine ([#157](https://github.com/ssandy33/regress/issues/157)) and the OKR Scorecard were re-scoped to **V1.1** per the ADR-002 rules/OKR seam — V1.0 shipped the rules-layer half only. OKRs read the rules layer, never the reverse.
+- [Full release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.0) · [Compare to v0.5.8](https://github.com/ssandy33/regress/compare/v0.5.8...v1.0.0)
 
 ---
 
