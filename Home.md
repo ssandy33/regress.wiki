@@ -11,6 +11,7 @@ The strongest product idea is the fusion of macro/statistical analysis with prac
 - [Getting Started](Getting-Started) — orientation, first-run path, where to find things
 - [Project Overview](Project-Overview) — what Regress is, who it's for, current capabilities
 - [Roadmap](Roadmap) — near/medium/longer-term direction
+- [SDLC](SDLC) — how a change moves from idea to shipped code
 - [Changelog](Changelog) — versioned history of releases and unreleased work
 
 ## At a glance
