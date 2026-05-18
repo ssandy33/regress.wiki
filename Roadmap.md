@@ -8,7 +8,7 @@ _See also: [Changelog](Changelog) — everything already delivered, release by r
 
 > **Currently shipped:** [**v1.0.2**](https://github.com/ssandy33/regress/releases/tag/v1.0.2) — 2026-05-18. The v1.0 line is the first release intended to run in production and is live. Full release history → [Changelog](Changelog).
 >
-> **Next up:** **v1.0.3 — Per-position sizing cap as % of capital** ([#234](https://github.com/ssandy33/regress/issues/234)) — point release on the 1.0 line. Then **V1.1 — OKR Scorecard**.
+> **Next up:** **v1.0.3 — Recovery Plan bug fixes** ([#207](https://github.com/ssandy33/regress/issues/207), [#237](https://github.com/ssandy33/regress/issues/237)) — two production defects on the recovery page. Then **v1.0.4 — Per-position sizing cap** ([#234](https://github.com/ssandy33/regress/issues/234)), then **V1.1 — OKR Scorecard**.
 
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones). The **source of truth is the issue tracker** — if a milestone, priority, or issue scope changes there, this page is updated to match. Treat any drift as a wiki bug, not a planning bug.
 
@@ -18,7 +18,8 @@ Each release is tagged with the [product pillar](Strategy#product-pillars) it ad
 
 | Release | Product pillar | Goal | Issues |
 |---|---|---|---|
-| **v1.0.3 — Per-position sizing cap (% of capital)** | [Configurable trading system](Strategy#configurable-trading-system) | Point release on the 1.0 line. Replace the absolute-dollar per-position sizing cap with a percentage of total trading capital, resolved against the connected Schwab account's net-liquidation value. Closes the [V1.0.3 milestone](https://github.com/ssandy33/regress/milestone/20). | [#234](https://github.com/ssandy33/regress/issues/234) (P2) |
+| **v1.0.3 — Recovery Plan bug fixes** | [Portfolio-aware decision cockpit](Strategy#portfolio-aware-decision-cockpit) | Point release on the 1.0 line. Two recovery-page defects found on production: the "Set target yield →" CTA dead-ends with no way to set a target yield, and the average-down path's months-to-breakeven projection was never implemented. Closes the [V1.0.3 milestone](https://github.com/ssandy33/regress/milestone/20). | [#207](https://github.com/ssandy33/regress/issues/207) (P1), [#237](https://github.com/ssandy33/regress/issues/237) (P2) |
+| **v1.0.4 — Per-position sizing cap (% of capital)** | [Configurable trading system](Strategy#configurable-trading-system) | Point release on the 1.0 line. Replace the absolute-dollar per-position sizing cap with a percentage of total trading capital, resolved against the connected Schwab account's net-liquidation value. Closes the [V1.0.4 milestone](https://github.com/ssandy33/regress/milestone/22). | [#234](https://github.com/ssandy33/regress/issues/234) (P2) |
 | **V1.1 — OKR Scorecard** | [Configurable trading system](Strategy#configurable-trading-system) · [Portfolio-aware cockpit](Strategy#portfolio-aware-decision-cockpit) | The period-scoped OKR layer on top of V1.0's rules: 6-KR dashboard scorecard above the KPI row, per-trade entry-rule compliance tagging (KR-5), plus the Recovery Plan AI narration layer. Per ADR-001, OKRs read rules — never the reverse. | [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) (P1) |
 | **V1.2 — Trade Sync & Analytics** | [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) | Make the journal stay current automatically and surface wheel-strategy performance. Independent of V1.0; ships after it. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade) |
 | **V1.3 — Platform: Observability & Architecture Docs** | Platform foundation _(not a product pillar)_ | The post-1.0 platform work that is *not* security: Prometheus + Grafana observability (Phase 3 of epic [#64](https://github.com/ssandy33/regress/issues/64)) and C4 architecture documentation. | [#67](https://github.com/ssandy33/regress/issues/67) (P2 observability), [#31](https://github.com/ssandy33/regress/issues/31) (P2 C4 diagrams) |
@@ -28,15 +29,33 @@ _Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.
 
 ## Sequencing
 
-- Forward order: **v1.0.3 → V1.1 → V1.2 → V1.3 → V1.4**.
-- **v1.0.3 is a point release on the 1.0 line**, with its own milestone — [V1.0.3](https://github.com/ssandy33/regress/milestone/20) — anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) (Trading Rules Layer) §R4. It is a follow-on slice of V1.0's PRD, not part of the OKR Scorecard milestone. Per the [SDLC](SDLC) model, a PRD-anchored release is a milestone; milestone-less releases are only PRD-less hotfixes (e.g. v1.0.1). 1.0.x point releases ship between the numbered minors without consuming a minor number.
+- Forward order: **v1.0.3 → v1.0.4 → V1.1 → V1.2 → V1.3 → V1.4**.
+- **v1.0.3 and v1.0.4 are point releases on the 1.0 line.** v1.0.3 ([milestone V1.0.3](https://github.com/ssandy33/regress/milestone/20)) carries two production bug fixes (#207, #237) — release-carried fixes with no anchoring PRD. v1.0.4 ([milestone V1.0.4](https://github.com/ssandy33/regress/milestone/22)) is the per-position sizing-cap-% feature, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) (Trading Rules Layer) §R4. The bugs ship first — small and urgent — and the L-sized feature follows: version order is ship order. Per the [SDLC](SDLC) model, a release may carry PRD-less fixes; milestone-less releases are only PRD-less hotfixes (e.g. v1.0.1). 1.0.x point releases ship between the numbered minors without consuming a minor number.
 - **V1.0 / V1.1 rules-vs-OKR seam.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it — never the reverse. The Trading Rules Layer shipped in V1.0; the OKR Scorecard is V1.1. The milestones mirror that dependency.
 - **V1.4 runs in parallel** as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V1.2 depends on nothing in V1.1** — Trade Sync is independent of the OKR layer and is sequenced after it purely by priority. The original Schwab-API blocker ([#125](https://github.com/ssandy33/regress/issues/125)) was resolved in v0.5.7.1, so the auto-sync path of [#74](https://github.com/ssandy33/regress/issues/74) is unblocked.
 
 ---
 
-## v1.0.3 — Per-position sizing cap as % of capital
+## v1.0.3 — Recovery Plan bug fixes
+
+**Product pillar:** [Portfolio-aware decision cockpit](Strategy#portfolio-aware-decision-cockpit) — the recovery paths are how the cockpit answers "what are the deterministic alternatives when a position is underwater?" Two of those answers are currently broken on production.
+
+**Goal:** Fix two recovery-page defects the product owner found on production:
+
+- **#207** — the "Set target yield →" CTA dead-ends; there is no way to set a target yield, so the Sell & redeploy path is permanently suppressed for every position. v1.0.3 adds a minimal stopgap target-yield input (the full OKR settings surface remains V1.1 work).
+- **#237** — the average-down path's `months_to_breakeven` projection was never implemented (a design-time placeholder), so its best/expected/worst rows are always blank.
+
+**Why a point release:** Two small, urgent, PRD-less bug fixes — release-carried fixes per the [SDLC](SDLC) model. Deliberately split from the L-sized sizing-cap feature (v1.0.4) so the bugs ship fast instead of waiting on it.
+
+**Status:** Planned — next up on the 1.0 line; implementation not yet started.
+
+- [#207](https://github.com/ssandy33/regress/issues/207) (P1) — Recovery Plan "Set target yield →" CTA dead-ends — no way to set a target yield
+- [#237](https://github.com/ssandy33/regress/issues/237) (P2) — Average-down recovery path: months_to_breakeven always null — projection never implemented
+
+---
+
+## v1.0.4 — Per-position sizing cap as % of capital
 
 **Product pillar:** [Configurable trading system](Strategy#configurable-trading-system) — `rules_config` is the durable representation of the trader's system; this sharpens the position-sizing rule from an absolute dollar amount into a capital percentage that scales with account size.
 
@@ -44,15 +63,15 @@ _Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.
 
 **Goal:** Replace the per-position sizing cap from an absolute dollar amount (`PositionRules.sizing_cap_dollars`, default $5000) with a **percentage of total trading capital** (`sizing_cap_pct`). Total capital resolves against the connected Schwab account's net-liquidation value. An absolute dollar ceiling does not scale with account size; a percentage is the unit that actually expresses single-position concentration risk.
 
-**Why a point release:** A scoped, single-issue change on the 1.0 line — a follow-on slice of V1.0's PRD (#209 §R4), distinct from the V1.1 OKR Scorecard work. It has its own [V1.0.3 milestone](https://github.com/ssandy33/regress/milestone/20) anchored to that PRD section, consistent with the V0.5.x point-release precedent.
+**Why a point release:** A scoped, single-issue change on the 1.0 line — a follow-on slice of V1.0's PRD (#209 §R4), distinct from the V1.1 OKR Scorecard work. It has its own [V1.0.4 milestone](https://github.com/ssandy33/regress/milestone/22) anchored to that PRD section, consistent with the V0.5.x point-release precedent.
 
-**Status:** Planned — next up on the 1.0 line. Issue filed, UI design spec and implementation plan complete; implementation not yet started. Single PR, backend-led; estimate L (8 pts). The Schwab account-value fetch reuses the existing `SchwabClient.get_accounts()` and `readonly` OAuth scope — no new scope, no re-auth.
+**Status:** Planned — sequenced after v1.0.3. Issue filed, UI design spec and implementation plan complete; implementation not yet started. Single PR, backend-led; estimate L (8 pts). The Schwab account-value fetch reuses the existing `SchwabClient.get_accounts()` and `readonly` OAuth scope — no new scope, no re-auth.
 
 **Migration note:** persisted `rules_config` rows store the old dollar cap. There is no honest dollar→percentage conversion without knowing account size at migration time, so the migration **drops the old value and defaults to 10%** — anyone who customized a dollar cap re-sets it as a percentage. This belongs in the release notes.
 
 - [#234](https://github.com/ssandy33/regress/issues/234) (P2) — Trading Rules: per-position sizing cap as % of total capital (Schwab account value), replacing the absolute-dollar field
 
-**Out of scope:** wiring up `max_ticker_concentration_pct` (still inert — separate work); the multi-Schwab-account capital selector (v1.0.3 is single-account); broker execution or any write to the Schwab account (read-only balance fetch only).
+**Out of scope:** wiring up `max_ticker_concentration_pct` (still inert — separate work); the multi-Schwab-account capital selector (v1.0.4 is single-account); broker execution or any write to the Schwab account (read-only balance fetch only).
 
 ---
 
