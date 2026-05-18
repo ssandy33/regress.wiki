@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v1.0.1**](#101--2026-05-18--hotfix-force-dynamic-rendering-restores-production-dashboard) — 2026-05-18 · P0 hotfix restoring the production dashboard after v1.0.0's nonce CSP broke statically-prerendered routes · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.1) · [Compare to v1.0.0](https://github.com/ssandy33/regress/compare/v1.0.0...v1.0.1)
+> **Latest release:** [**v1.0.2**](#102--2026-05-18--recovery-page-honors-the-trading-rules-layer) — 2026-05-18 · Point release wiring the Recovery Plan page to `rules_config` — the flag gate now reads the configured loss-review threshold and the per-position sizing cap is attributed to Trading Rules · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.2) · [Compare to v1.0.1](https://github.com/ssandy33/regress/compare/v1.0.1...v1.0.2)
 >
 > Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, v1.0.0, and v1.0.1 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v1.0.2 is a point release on the v1.0 line and closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone (its only issue, [#235](https://github.com/ssandy33/regress/issues/235)). v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [1.0.2](#102--2026-05-18--recovery-page-honors-the-trading-rules-layer) | 2026-05-18 | **Point release.** Recovery Plan page now honors `rules_config` — flag gate reads `risk.loss_review_threshold_pct` instead of a hardcoded −5%, sizing cap re-attributed to Trading Rules (closes V1.0.2 milestone). **Behavior change: fewer positions show a recovery plan on default rules.** | — |
 | [1.0.1](#101--2026-05-18--hotfix-force-dynamic-rendering-restores-production-dashboard) | 2026-05-18 | **P0 hotfix.** Forces dynamic rendering so v1.0.0's nonce CSP reaches inline hydration scripts — restores the production dashboard, which never loaded after v1.0.0 | — |
 | [1.0.0](#100--2026-05-17--trading-rules-layer--ship-ready-hardening) | 2026-05-17 | **First production-intended release.** Trading Rules Layer — one configurable `rules_config` every engine reads from — plus ship-ready hardening (nonce CSP, deployment docs, security tests) (closes V1.0 milestone) | — |
 | [0.5.8](#058--2026-05-16--recovery-plan-engine) | 2026-05-16 | Recovery Plan engine — deterministic 4-path comparison + rules-based "best fit" recommendation for underwater positions (closes V0.5.8 milestone) | — |
@@ -63,6 +64,34 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [1.0.2] — 2026-05-18 — Recovery page honors the Trading Rules Layer
+
+**Point release on the v1.0 line.** A scoped, single-issue bug fix that completes V1.0's Trading Rules Layer PRD ([#209](https://github.com/ssandy33/regress/discussions/209) §R5) — it makes the configurable rules layer actually reach the Recovery Plan surface. Closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone ([#21](https://github.com/ssandy33/regress/milestone/21)), whose only issue was [#235](https://github.com/ssandy33/regress/issues/235).
+
+> **The gap.** V1.0 shipped the Trading Rules Layer — one configurable `rules_config` every engine reads from — but the Recovery Plan page only partially honored it. Its flag gate (whether a position gets a recovery plan at all) used a hardcoded −5% / −$1,000 threshold and ignored `risk.loss_review_threshold_pct`; the entire `RiskRules` group had no consumers. The one rule the page did read — the per-position sizing cap — was mislabeled to the user as an OKR and linked to a dead anchor.
+
+### Fixed
+
+- **Recovery Plan page now fully honors the V1.0 Trading Rules Layer** (PR [#236](https://github.com/ssandy33/regress/pull/236), closes [#235](https://github.com/ssandy33/regress/issues/235), P1).
+  - **Flag gate reads the configured threshold.** The recovery flag gate — and the dashboard's largest-loser card — now resolve the loss-review threshold from `rules_config.risk.loss_review_threshold_pct` instead of a hardcoded −5%.
+  - **Sizing cap correctly attributed.** The per-position sizing cap is now attributed to **Settings → Trading Rules**, not "OKRs". Its CTAs deep-link to `/settings?tab=rules` instead of the dead `/settings#okrs` anchor.
+
+### Changed
+
+- **Behavior change — which positions show a recovery plan.** Recovery plans now render based on the **configured** loss-review threshold rather than a hardcoded −5%.
+  - **Before v1.0.2:** any position down ≥5% showed a recovery plan.
+  - **After v1.0.2:** a recovery plan appears only when a position hits the configured loss-review threshold (**default −15%**) or **−$1,000 absolute**.
+  - For users on the default rules, **fewer positions will show a recovery plan**. This is the intended fix — the page now respects the threshold set in Settings → Trading Rules. To surface recovery plans on shallower losses, lower the loss-review threshold there.
+
+### Notes
+
+- No DB migrations. No new environment variables. No user action required.
+- 13 files changed, +535/−51.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.2) · [Compare to v1.0.1](https://github.com/ssandy33/regress/compare/v1.0.1...v1.0.2)
 
 ---
 
