@@ -1,10 +1,10 @@
 # Roadmap
 
-_Last updated: 2026-05-17_
+_Last updated: 2026-05-18_
 
 _See also: [Strategy](Strategy) — longer-form vision, the V1.0 [North Star](Strategy#north-star--regress-10), and the [Pillar → Milestone Mapping](Strategy#pillar--milestone-mapping)._
 
-> **Currently shipped:** [**v1.0.0**](https://github.com/ssandy33/regress/releases/tag/v1.0.0) — 2026-05-17 · closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone · the first release intended to run in production · [Full changelog](Changelog)
+> **Currently shipped:** [**v1.0.1**](https://github.com/ssandy33/regress/releases/tag/v1.0.1) — 2026-05-18 · P0 hotfix on the v1.0 line restoring the production dashboard after v1.0.0's nonce CSP broke statically-prerendered routes ([#229](https://github.com/ssandy33/regress/issues/229)) · the prior milestone release was [**v1.0.0**](https://github.com/ssandy33/regress/releases/tag/v1.0.0) — 2026-05-17, which closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone and is the first release intended to run in production · [Full changelog](Changelog)
 >
 > **Next up:** **V1.1 — OKR Scorecard** — the period-scoped OKR layer on top of V1.0's rules: the 6-KR dashboard scorecard, per-trade entry-rule compliance tagging (KR-5), and the Recovery Plan AI narration layer ([#159](https://github.com/ssandy33/regress/issues/159), [#157](https://github.com/ssandy33/regress/issues/157), [#160](https://github.com/ssandy33/regress/issues/160), [#181](https://github.com/ssandy33/regress/issues/181)). Per ADR-001, OKRs read the rules layer — never the reverse.
 
@@ -41,7 +41,7 @@ This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/reg
 
 ## Sequencing
 
-- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.7.1 → V0.5.7.2 → V0.5.8 → V0.5.8.1 → V1.0 → V1.1 → V1.2 → V1.3 → V1.4**. (Shipped through **V1.0** — the first production-intended release.)
+- Order: **V0.4 → V0.5.4 → V0.5.5 → V0.5.6 → V0.5.6.1 → V0.5.6.2 → V0.5.6.3 → V0.5.7 → V0.5.7.1 → V0.5.7.2 → V0.5.8 → V0.5.8.1 → V1.0 → V1.1 → V1.2 → V1.3 → V1.4**. (Shipped through **V1.0** — the first production-intended release; the v1.0 line was patched by the **v1.0.1** P0 hotfix on 2026-05-18, which closed no milestone.)
 - **V1.4** runs in parallel as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V1.0 redefined as "ship-ready" (2026-05-16).** V1.0 is the first release intended to run in production, so it is not just the rules feature — it is the **Trading Rules Layer + the genuine security hardening** required to deploy 1.0 safely. The real security work from the former "V0.8 — Security Hardening" milestone folded into V1.0: nonce-based CSP (#33, a real XSS-hardening code fix), the deployment hardening docs (#22 DB permissions / #23 non-root user / #24 reverse-proxy requirement), and the security-check test coverage (#85).
 - **V1.0 / V1.1 rules-vs-OKR seam.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it. The milestones mirror that dependency — the **Trading Rules Layer is V1.0**, the **OKR Scorecard is V1.1**. The old "V0.6 — OKR Foundation + Scorecard" milestone was the *same issues* (#156–#160 re-scoped in place via ADR-001); it was not deleted but renamed to V1.1, with the rules/foundational issues split out to V1.0.

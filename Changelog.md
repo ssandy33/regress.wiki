@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v1.0.0**](#100--2026-05-17--trading-rules-layer--ship-ready-hardening) — 2026-05-17 · the project's first release intended to run in production · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.0) · [Compare to v0.5.8](https://github.com/ssandy33/regress/compare/v0.5.8...v1.0.0)
+> **Latest release:** [**v1.0.1**](#101--2026-05-18--hotfix-force-dynamic-rendering-restores-production-dashboard) — 2026-05-18 · P0 hotfix restoring the production dashboard after v1.0.0's nonce CSP broke statically-prerendered routes · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.1) · [Compare to v1.0.0](https://github.com/ssandy33/regress/compare/v1.0.0...v1.0.1)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, and v1.0.0 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, v1.0.0, and v1.0.1 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [1.0.1](#101--2026-05-18--hotfix-force-dynamic-rendering-restores-production-dashboard) | 2026-05-18 | **P0 hotfix.** Forces dynamic rendering so v1.0.0's nonce CSP reaches inline hydration scripts — restores the production dashboard, which never loaded after v1.0.0 | — |
 | [1.0.0](#100--2026-05-17--trading-rules-layer--ship-ready-hardening) | 2026-05-17 | **First production-intended release.** Trading Rules Layer — one configurable `rules_config` every engine reads from — plus ship-ready hardening (nonce CSP, deployment docs, security tests) (closes V1.0 milestone) | — |
 | [0.5.8](#058--2026-05-16--recovery-plan-engine) | 2026-05-16 | Recovery Plan engine — deterministic 4-path comparison + rules-based "best fit" recommendation for underwater positions (closes V0.5.8 milestone) | — |
 | [0.5.7.2](#0572--2026-05-14--schwab-token-expiring-threshold-fix) | 2026-05-14 | Schwab token-expiring threshold fix — banner + P1 card no longer fire for fresh 7-day tokens (closes V0.5.7.2 milestone) | — |
@@ -62,6 +63,30 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [1.0.1] — 2026-05-18 — Hotfix: force-dynamic rendering restores production dashboard
+
+**P0 production hotfix.** Restores the production dashboard, which never loaded after v1.0.0. A patch on top of the v1.0 line — closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) was filed without one).
+
+> **The regression.** v1.0.0 introduced a nonce-based CSP for `script-src` ([#33](https://github.com/ssandy33/regress/issues/33)), replacing `unsafe-inline` with a per-request, server-generated nonce. But `/dashboard` was statically prerendered at build time, so its inline React hydration scripts were baked into static HTML with no nonce attribute. At runtime the browser's CSP enforcement blocked every inline script, the dashboard never hydrated, and https://regression.shawnjsandy.com/ was down.
+
+### Fixed
+
+- **Force-dynamic rendering so the nonce CSP reaches inline scripts** (PR [#230](https://github.com/ssandy33/regress/pull/230), closes [#229](https://github.com/ssandy33/regress/issues/229)).
+  - `frontend/app/layout.jsx`: `export const dynamic = 'force-dynamic'` on the root layout forces every route to be server-rendered per request, so inline hydration scripts receive the live per-request nonce the CSP header authorizes.
+  - `frontend/e2e/csp-nonce.prod.spec.js` + `frontend/playwright.prod.config.js`: new production-build regression suite, run via `npm run test:e2e:prod`. It builds the app in production mode and asserts inline scripts carry a CSP-valid nonce — a class of bug the standard dev-mode Playwright run cannot catch, since static prerendering only happens in a production build.
+
+### Notes
+
+- No DB migrations. No new environment variables.
+- 6 files changed, +229/-0.
+- Issue [#229](https://github.com/ssandy33/regress/issues/229) had no milestone — there was no milestone to close.
+- The new `test:e2e:prod` suite is **not** wired into CI — it is a manual pre-flight check. Run it before future CSP or rendering changes.
+- Follow-up [#231](https://github.com/ssandy33/regress/issues/231) was filed from code review (a docstring nit, corrected in this same PR).
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.1) · [Compare to v1.0.0](https://github.com/ssandy33/regress/compare/v1.0.0...v1.0.1)
 
 ---
 
