@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v1.0.3**](#103--2026-05-19--recovery-plan-bug-fixes) — 2026-05-19 · Point release fixing two production defects on the Recovery Plan page — the average-down path now shows a deterministic months-to-breakeven projection, and the "Set target yield →" CTA now resolves to a new Settings → Trading Objectives tab, un-suppressing the Sell & redeploy path · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.3) · [Compare to v1.0.2](https://github.com/ssandy33/regress/compare/v1.0.2...v1.0.3)
+> **Latest release:** [**v1.0.4**](#104--2026-05-19--dashboard-rule-monitoring) — 2026-05-19 · Point release wiring the Trading Rules Layer ManagementTriggers (§R6) into the dashboard — a per-leg rule monitor in the Open option legs table (new `ACTION` verdict column + expandable inspect-rules row) plus two driven action cards · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.4) · [Compare to v1.0.3](https://github.com/ssandy33/regress/compare/v1.0.3...v1.0.4)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, v1.0.0, v1.0.1, v1.0.2, and v1.0.3 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, v1.0.0, v1.0.1, v1.0.2, v1.0.3, and v1.0.4 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v1.0.3 is a point release on the v1.0 line and closes the **V1.0.3 — Recovery Plan bug fixes** milestone ([#20](https://github.com/ssandy33/regress/milestone/20)), issues [#207](https://github.com/ssandy33/regress/issues/207) and [#237](https://github.com/ssandy33/regress/issues/237). v1.0.2 is a point release on the v1.0 line and closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone (its only issue, [#235](https://github.com/ssandy33/regress/issues/235)). v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v1.0.4 is a point release on the v1.0 line and closes the **V1.0.4 — Dashboard rule monitoring** milestone ([#23](https://github.com/ssandy33/regress/milestone/23)), issues [#240](https://github.com/ssandy33/regress/issues/240) (PRs [#241](https://github.com/ssandy33/regress/pull/241), [#242](https://github.com/ssandy33/regress/pull/242)). v1.0.3 is a point release on the v1.0 line and closes the **V1.0.3 — Recovery Plan bug fixes** milestone ([#20](https://github.com/ssandy33/regress/milestone/20)), issues [#207](https://github.com/ssandy33/regress/issues/207) and [#237](https://github.com/ssandy33/regress/issues/237). v1.0.2 is a point release on the v1.0 line and closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone (its only issue, [#235](https://github.com/ssandy33/regress/issues/235)). v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [1.0.4](#104--2026-05-19--dashboard-rule-monitoring) | 2026-05-19 | **Point release.** Wires the Trading Rules Layer ManagementTriggers (§R6) into the dashboard — a per-leg rule monitor in the Open option legs table (new `ACTION` verdict column, expandable inspect-rules row) plus two driven action cards; also lights up the `% CAPT` profit-target signal (closes V1.0.4 milestone) | — |
 | [1.0.3](#103--2026-05-19--recovery-plan-bug-fixes) | 2026-05-19 | **Point release.** Two recovery-page bug fixes: average-down path now shows a deterministic months-to-breakeven projection (was always blank); "Set target yield →" CTA now resolves to a new Settings → Trading Objectives tab, un-suppressing the Sell & redeploy path (closes V1.0.3 milestone) | — |
 | [1.0.2](#102--2026-05-18--recovery-page-honors-the-trading-rules-layer) | 2026-05-18 | **Point release.** Recovery Plan page now honors `rules_config` — flag gate reads `risk.loss_review_threshold_pct` instead of a hardcoded −5%, sizing cap re-attributed to Trading Rules (closes V1.0.2 milestone). **Behavior change: fewer positions show a recovery plan on default rules.** | — |
 | [1.0.1](#101--2026-05-18--hotfix-force-dynamic-rendering-restores-production-dashboard) | 2026-05-18 | **P0 hotfix.** Forces dynamic rendering so v1.0.0's nonce CSP reaches inline hydration scripts — restores the production dashboard, which never loaded after v1.0.0 | — |
@@ -65,6 +66,32 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [1.0.4] — 2026-05-19 — Dashboard rule monitoring
+
+**Point release on the v1.0 line.** Wires the Trading Rules Layer ManagementTriggers (§R6) into the dashboard — a per-leg rule monitor in the Open option legs table plus driven action cards. Closes the **V1.0.4 — Dashboard rule monitoring** milestone ([#23](https://github.com/ssandy33/regress/milestone/23)). Delivered across two PRs (#241, #242).
+
+### Added
+
+- **`% CAPT` profit-target signal lit up on the dashboard** (PR [#241](https://github.com/ssandy33/regress/pull/241)).
+  - The Open option legs table now surfaces a real `% CAPT` (percent of capture toward the profit target) signal per leg, replacing the prior placeholder.
+- **Per-leg rule-monitor verdict layer + action cards** (PR [#242](https://github.com/ssandy33/regress/pull/242), closes [#240](https://github.com/ssandy33/regress/issues/240), P1).
+  - Every open option leg is now evaluated against the four ManagementTriggers §R6 rules. One evaluation feeds three render sites: the new `ACTION` verdict column, an expandable inspect-rules row, and two new NextActions cards.
+  - **`ACTION` verdict column** — server-rendered verdict per leg (`Hold` / `Review · 50%` / `Review · 21d` / `Close · exp` / `Close · ITM`); the threshold suffix interpolates the user's own configured `ManagementTriggers` value.
+  - **Inspect-rules row** — expandable `Metric / Value / Your rule / Triggered?` audit table with tri-state `Yes` / `Not yet` / `No`, a plain-language reasoning sentence, and `Buy to close` / `Open in Journal` CTAs. Supports multi-open expansion and a `#leg-{id}` hash deep-link.
+  - **Two new action cards** — `leg.profit_take_review` (P1, opportunity-toned, emerald) and `leg.dte_review` (P2). Rule precedence (`7d ITM assignment > 7d expiration > profit-take 50% > 21d DTE review`) is resolved once, so a leg emits exactly one card and never double-emits alongside existing `expiration.*` cards.
+  - All verdicts are framed as the user's own ruleset ("Your 50% profit-take rule triggered"), never as app advice — codified as a backend advice-framing assertion.
+
+### Notes
+
+- No DB migrations. No new environment variables. No user action required.
+- Backend changes are fully additive — every existing dashboard card and payload stays schema-valid and byte-identical; `action_engine.py`'s existing `expiration.*` builders were not modified.
+- Both PRs carry automated test coverage: `test_rule_monitor.py` (new), extended `test_action_engine.py` / `test_dashboard_legs.py` / `test_integration_dashboard.py`, and `dashboard-rule-monitor.spec.js` (new Playwright spec).
+- CodeRabbit reviewed both PRs; #242's 3 actionable items were fixed, 2 nitpicks rejected (CodeRabbit concurred).
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.4) · [Compare to v1.0.3](https://github.com/ssandy33/regress/compare/v1.0.3...v1.0.4)
 
 ---
 

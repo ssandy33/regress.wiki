@@ -6,9 +6,9 @@ _See also: [Changelog](Changelog) — everything already delivered, release by r
 
 > **This page looks forward only — planned work, not shipped work.** For what has already been delivered, see the **[Changelog](Changelog)**.
 
-> **Currently shipped:** [**v1.0.3**](https://github.com/ssandy33/regress/releases/tag/v1.0.3) — 2026-05-19. The v1.0 line is the first release intended to run in production and is live. Full release history → [Changelog](Changelog).
+> **Currently shipped:** [**v1.0.4**](https://github.com/ssandy33/regress/releases/tag/v1.0.4) — 2026-05-19. The v1.0 line is the first release intended to run in production and is live. Full release history → [Changelog](Changelog).
 >
-> **Next up:** **v1.0.4 — Dashboard rule monitoring** ([#240](https://github.com/ssandy33/regress/issues/240)) — wire the Trading Rules Layer ManagementTriggers (§R6) into the dashboard as a per-leg rule monitor plus action cards. Then **v1.0.5 — Per-position sizing cap** ([#234](https://github.com/ssandy33/regress/issues/234)), and **V1.1 — OKR Scorecard**.
+> **Next up:** **v1.0.5 — Per-position sizing cap** ([#234](https://github.com/ssandy33/regress/issues/234)) — replace the absolute-dollar per-position sizing cap with a percentage of total trading capital. Then **V1.1 — OKR Scorecard**.
 
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones). The **source of truth is the issue tracker** — if a milestone, priority, or issue scope changes there, this page is updated to match. Treat any drift as a wiki bug, not a planning bug.
 
@@ -18,38 +18,21 @@ Each release is tagged with the [product pillar](Strategy#product-pillars) it ad
 
 | Release | Product pillar | Goal | Issues |
 |---|---|---|---|
-| **v1.0.4 — Dashboard rule monitoring** | [Configurable trading system](Strategy#configurable-trading-system) · [Portfolio-aware cockpit](Strategy#portfolio-aware-decision-cockpit) | Point release on the 1.0 line. Wire the Trading Rules Layer ManagementTriggers (PRD #209 §R6) into the dashboard — a per-leg rule monitor in the Open option legs table plus action cards. Closes the [V1.0.4 milestone](https://github.com/ssandy33/regress/milestone/23). | [#240](https://github.com/ssandy33/regress/issues/240) (P1) |
 | **v1.0.5 — Per-position sizing cap (% of capital)** | [Configurable trading system](Strategy#configurable-trading-system) | Point release on the 1.0 line. Replace the absolute-dollar per-position sizing cap with a percentage of total trading capital, resolved against the connected Schwab account's net-liquidation value. Closes the [V1.0.5 milestone](https://github.com/ssandy33/regress/milestone/22). | [#234](https://github.com/ssandy33/regress/issues/234) (P2) |
 | **V1.1 — OKR Scorecard** | [Configurable trading system](Strategy#configurable-trading-system) · [Portfolio-aware cockpit](Strategy#portfolio-aware-decision-cockpit) | The period-scoped OKR layer on top of V1.0's rules: 6-KR dashboard scorecard above the KPI row, per-trade entry-rule compliance tagging (KR-5), plus the Recovery Plan AI narration layer. Per ADR-001, OKRs read rules — never the reverse. | [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) (P1) |
 | **V1.2 — Trade Sync & Analytics** | [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) | Make the journal stay current automatically and surface wheel-strategy performance. Independent of V1.0; ships after it. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade) |
 | **V1.3 — Platform: Observability & Architecture Docs** | Platform foundation _(not a product pillar)_ | The post-1.0 platform work that is *not* security: Prometheus + Grafana observability (Phase 3 of epic [#64](https://github.com/ssandy33/regress/issues/64)) and C4 architecture documentation. | [#67](https://github.com/ssandy33/regress/issues/67) (P2 observability), [#31](https://github.com/ssandy33/regress/issues/31) (P2 C4 diagrams) |
 | **V1.4 — UX polish & PR review follow-ups** | Cross-cutting _(spans pillars)_ | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items; runs in parallel as fill-in work. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#86](https://github.com/ssandy33/regress/issues/86) (test backfill), + ~21 more |
 
-_Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.0.2 / v1.0.3 point releases — are recorded in the [Changelog](Changelog), not here._
+_Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.0.2 / v1.0.3 / v1.0.4 point releases — are recorded in the [Changelog](Changelog), not here._
 
 ## Sequencing
 
-- Forward order: **v1.0.4 → v1.0.5 → V1.1 → V1.2 → V1.3 → V1.4**.
-- **v1.0.3, v1.0.4 and v1.0.5 are point releases on the 1.0 line.** v1.0.3 ([milestone V1.0.3](https://github.com/ssandy33/regress/milestone/20)) carried two production bug fixes (#207, #237) — release-carried fixes with no anchoring PRD — and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.4 ([milestone V1.0.4](https://github.com/ssandy33/regress/milestone/23)) wires the ManagementTriggers rule monitor into the dashboard, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) (Trading Rules Layer) §R6. v1.0.5 ([milestone V1.0.5](https://github.com/ssandy33/regress/milestone/22)) is the per-position sizing-cap-% feature, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) §R4. Both are follow-on slices of V1.0's PRD; §R6 dashboard monitoring is sequenced ahead of the §R4 sizing-cap change. Version order is ship order. Per the [SDLC](SDLC) model, a release may carry PRD-less fixes; milestone-less releases are only PRD-less hotfixes (e.g. v1.0.1). 1.0.x point releases ship between the numbered minors without consuming a minor number.
+- Forward order: **v1.0.5 → V1.1 → V1.2 → V1.3 → V1.4**.
+- **v1.0.3, v1.0.4 and v1.0.5 are point releases on the 1.0 line.** v1.0.3 ([milestone V1.0.3](https://github.com/ssandy33/regress/milestone/20)) carried two production bug fixes (#207, #237) — release-carried fixes with no anchoring PRD — and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.4 ([milestone V1.0.4](https://github.com/ssandy33/regress/milestone/23)) wired the ManagementTriggers rule monitor into the dashboard, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) (Trading Rules Layer) §R6, and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.5 ([milestone V1.0.5](https://github.com/ssandy33/regress/milestone/22)) is the per-position sizing-cap-% feature, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) §R4. All are follow-on slices of V1.0's PRD; §R6 dashboard monitoring shipped ahead of the §R4 sizing-cap change. Version order is ship order. Per the [SDLC](SDLC) model, a release may carry PRD-less fixes; milestone-less releases are only PRD-less hotfixes (e.g. v1.0.1). 1.0.x point releases ship between the numbered minors without consuming a minor number.
 - **V1.0 / V1.1 rules-vs-OKR seam.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it — never the reverse. The Trading Rules Layer shipped in V1.0; the OKR Scorecard is V1.1. The milestones mirror that dependency.
 - **V1.4 runs in parallel** as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V1.2 depends on nothing in V1.1** — Trade Sync is independent of the OKR layer and is sequenced after it purely by priority. The original Schwab-API blocker ([#125](https://github.com/ssandy33/regress/issues/125)) was resolved in v0.5.7.1, so the auto-sync path of [#74](https://github.com/ssandy33/regress/issues/74) is unblocked.
-
----
-
-## v1.0.4 — Dashboard rule monitoring
-
-**Product pillars:** [Configurable trading system](Strategy#configurable-trading-system) — `rules_config` already holds the trader's ManagementTriggers; this release makes them act on live positions — and [Portfolio-aware decision cockpit](Strategy#portfolio-aware-decision-cockpit) — the per-leg rule monitor turns "which open legs need attention?" into a glanceable dashboard surface.
-
-**Linked PRD:** [PRD — Trading Rules Layer](https://github.com/ssandy33/regress/discussions/209) §R6 · **ADR:** [ADR-001](https://github.com/ssandy33/regress/discussions/210)
-
-**Goal:** Wire the Trading Rules Layer **ManagementTriggers** (PRD #209 §R6) into the dashboard. Add a per-leg rule monitor to the Open option legs table and surface action cards when a leg crosses a configured trigger. The §R6 triggers are persisted in `rules_config` but inert on the dashboard today — this release closes the loop between the configured rules and what the trader sees.
-
-**Why a point release:** A scoped change on the 1.0 line — a follow-on slice of V1.0's PRD (#209 §R6), distinct from the V1.1 OKR Scorecard work. It has its own [V1.0.4 milestone](https://github.com/ssandy33/regress/milestone/23) anchored to that PRD section, consistent with the 1.0.x point-release precedent.
-
-**Status:** Planned — the next release, sequenced after v1.0.3 and ahead of v1.0.5. Issue filed ([#240](https://github.com/ssandy33/regress/issues/240)); carries the `needs-design` label — a UI design spec is required before implementation starts.
-
-- [#240](https://github.com/ssandy33/regress/issues/240) (P1) — Wire ManagementTriggers §R6 into dashboard: per-leg rule monitor + action cards
 
 ---
 
@@ -63,7 +46,7 @@ _Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.
 
 **Why a point release:** A scoped, single-issue change on the 1.0 line — a follow-on slice of V1.0's PRD (#209 §R4), distinct from the V1.1 OKR Scorecard work. It has its own [V1.0.5 milestone](https://github.com/ssandy33/regress/milestone/22) anchored to that PRD section, consistent with the 1.0.x point-release precedent.
 
-**Status:** Planned — sequenced after v1.0.4. Issue filed, UI design spec and implementation plan complete; implementation not yet started. Single PR, backend-led; estimate L (8 pts). The Schwab account-value fetch reuses the existing `SchwabClient.get_accounts()` and `readonly` OAuth scope — no new scope, no re-auth.
+**Status:** Planned — the next release, sequenced after the shipped v1.0.4. Issue filed, UI design spec and implementation plan complete; implementation not yet started. Single PR, backend-led; estimate L (8 pts). The Schwab account-value fetch reuses the existing `SchwabClient.get_accounts()` and `readonly` OAuth scope — no new scope, no re-auth.
 
 **Migration note:** persisted `rules_config` rows store the old dollar cap. There is no honest dollar→percentage conversion without knowing account size at migration time, so the migration **drops the old value and defaults to 10%** — anyone who customized a dollar cap re-sets it as a percentage. This belongs in the release notes.
 
