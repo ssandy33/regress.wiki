@@ -1,14 +1,14 @@
 # Roadmap
 
-_Last updated: 2026-05-18_
+_Last updated: 2026-05-19_
 
 _See also: [Changelog](Changelog) — everything already delivered, release by release. [Strategy](Strategy) — longer-form vision, the [North Star](Strategy#north-star), and the five [product pillars](Strategy#product-pillars) this roadmap tags each release against._
 
 > **This page looks forward only — planned work, not shipped work.** For what has already been delivered, see the **[Changelog](Changelog)**.
 
-> **Currently shipped:** [**v1.0.2**](https://github.com/ssandy33/regress/releases/tag/v1.0.2) — 2026-05-18. The v1.0 line is the first release intended to run in production and is live. Full release history → [Changelog](Changelog).
+> **Currently shipped:** [**v1.0.3**](https://github.com/ssandy33/regress/releases/tag/v1.0.3) — 2026-05-19. The v1.0 line is the first release intended to run in production and is live. Full release history → [Changelog](Changelog).
 >
-> **Next up:** **v1.0.3 — Recovery Plan bug fixes** ([#207](https://github.com/ssandy33/regress/issues/207), [#237](https://github.com/ssandy33/regress/issues/237)) — two production defects on the recovery page. Then **v1.0.4 — Per-position sizing cap** ([#234](https://github.com/ssandy33/regress/issues/234)), then **V1.1 — OKR Scorecard**.
+> **Next up:** **v1.0.4 — Per-position sizing cap** ([#234](https://github.com/ssandy33/regress/issues/234)) — replace the absolute-dollar per-position sizing cap with a percentage of total trading capital. Then **V1.1 — OKR Scorecard**.
 
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones). The **source of truth is the issue tracker** — if a milestone, priority, or issue scope changes there, this page is updated to match. Treat any drift as a wiki bug, not a planning bug.
 
@@ -18,40 +18,21 @@ Each release is tagged with the [product pillar](Strategy#product-pillars) it ad
 
 | Release | Product pillar | Goal | Issues |
 |---|---|---|---|
-| **v1.0.3 — Recovery Plan bug fixes** | [Portfolio-aware decision cockpit](Strategy#portfolio-aware-decision-cockpit) | Point release on the 1.0 line. Two recovery-page defects found on production: the "Set target yield →" CTA dead-ends with no way to set a target yield, and the average-down path's months-to-breakeven projection was never implemented. Closes the [V1.0.3 milestone](https://github.com/ssandy33/regress/milestone/20). | [#207](https://github.com/ssandy33/regress/issues/207) (P1), [#237](https://github.com/ssandy33/regress/issues/237) (P2) |
 | **v1.0.4 — Per-position sizing cap (% of capital)** | [Configurable trading system](Strategy#configurable-trading-system) | Point release on the 1.0 line. Replace the absolute-dollar per-position sizing cap with a percentage of total trading capital, resolved against the connected Schwab account's net-liquidation value. Closes the [V1.0.4 milestone](https://github.com/ssandy33/regress/milestone/22). | [#234](https://github.com/ssandy33/regress/issues/234) (P2) |
 | **V1.1 — OKR Scorecard** | [Configurable trading system](Strategy#configurable-trading-system) · [Portfolio-aware cockpit](Strategy#portfolio-aware-decision-cockpit) | The period-scoped OKR layer on top of V1.0's rules: 6-KR dashboard scorecard above the KPI row, per-trade entry-rule compliance tagging (KR-5), plus the Recovery Plan AI narration layer. Per ADR-001, OKRs read rules — never the reverse. | [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) (P1) |
 | **V1.2 — Trade Sync & Analytics** | [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) | Make the journal stay current automatically and surface wheel-strategy performance. Independent of V1.0; ships after it. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade) |
 | **V1.3 — Platform: Observability & Architecture Docs** | Platform foundation _(not a product pillar)_ | The post-1.0 platform work that is *not* security: Prometheus + Grafana observability (Phase 3 of epic [#64](https://github.com/ssandy33/regress/issues/64)) and C4 architecture documentation. | [#67](https://github.com/ssandy33/regress/issues/67) (P2 observability), [#31](https://github.com/ssandy33/regress/issues/31) (P2 C4 diagrams) |
 | **V1.4 — UX polish & PR review follow-ups** | Cross-cutting _(spans pillars)_ | Pay down PR-review debt without context-switching off main themes. Bundle of small (<1 day) items; runs in parallel as fill-in work. | [#115](https://github.com/ssandy33/regress/issues/115) (P3), [#121](https://github.com/ssandy33/regress/issues/121) (P3), [#133](https://github.com/ssandy33/regress/issues/133) (P3), [#86](https://github.com/ssandy33/regress/issues/86) (test backfill), + ~21 more |
 
-_Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.0.2 point release — are recorded in the [Changelog](Changelog), not here._
+_Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.0.2 / v1.0.3 point releases — are recorded in the [Changelog](Changelog), not here._
 
 ## Sequencing
 
-- Forward order: **v1.0.3 → v1.0.4 → V1.1 → V1.2 → V1.3 → V1.4**.
-- **v1.0.3 and v1.0.4 are point releases on the 1.0 line.** v1.0.3 ([milestone V1.0.3](https://github.com/ssandy33/regress/milestone/20)) carries two production bug fixes (#207, #237) — release-carried fixes with no anchoring PRD. v1.0.4 ([milestone V1.0.4](https://github.com/ssandy33/regress/milestone/22)) is the per-position sizing-cap-% feature, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) (Trading Rules Layer) §R4. The bugs ship first — small and urgent — and the L-sized feature follows: version order is ship order. Per the [SDLC](SDLC) model, a release may carry PRD-less fixes; milestone-less releases are only PRD-less hotfixes (e.g. v1.0.1). 1.0.x point releases ship between the numbered minors without consuming a minor number.
+- Forward order: **v1.0.4 → V1.1 → V1.2 → V1.3 → V1.4**.
+- **v1.0.3 and v1.0.4 are point releases on the 1.0 line.** v1.0.3 ([milestone V1.0.3](https://github.com/ssandy33/regress/milestone/20)) carried two production bug fixes (#207, #237) — release-carried fixes with no anchoring PRD — and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.4 ([milestone V1.0.4](https://github.com/ssandy33/regress/milestone/22)) is the per-position sizing-cap-% feature, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) (Trading Rules Layer) §R4. The bugs shipped first — small and urgent — and the L-sized feature follows: version order is ship order. Per the [SDLC](SDLC) model, a release may carry PRD-less fixes; milestone-less releases are only PRD-less hotfixes (e.g. v1.0.1). 1.0.x point releases ship between the numbered minors without consuming a minor number.
 - **V1.0 / V1.1 rules-vs-OKR seam.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it — never the reverse. The Trading Rules Layer shipped in V1.0; the OKR Scorecard is V1.1. The milestones mirror that dependency.
 - **V1.4 runs in parallel** as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V1.2 depends on nothing in V1.1** — Trade Sync is independent of the OKR layer and is sequenced after it purely by priority. The original Schwab-API blocker ([#125](https://github.com/ssandy33/regress/issues/125)) was resolved in v0.5.7.1, so the auto-sync path of [#74](https://github.com/ssandy33/regress/issues/74) is unblocked.
-
----
-
-## v1.0.3 — Recovery Plan bug fixes
-
-**Product pillar:** [Portfolio-aware decision cockpit](Strategy#portfolio-aware-decision-cockpit) — the recovery paths are how the cockpit answers "what are the deterministic alternatives when a position is underwater?" Two of those answers are currently broken on production.
-
-**Goal:** Fix two recovery-page defects the product owner found on production:
-
-- **#207** — the "Set target yield →" CTA dead-ends; there is no way to set a target yield, so the Sell & redeploy path is permanently suppressed for every position. v1.0.3 adds a minimal stopgap target-yield input (the full OKR settings surface remains V1.1 work).
-- **#237** — the average-down path's `months_to_breakeven` projection was never implemented (a design-time placeholder), so its best/expected/worst rows are always blank.
-
-**Why a point release:** Two small, urgent, PRD-less bug fixes — release-carried fixes per the [SDLC](SDLC) model. Deliberately split from the L-sized sizing-cap feature (v1.0.4) so the bugs ship fast instead of waiting on it.
-
-**Status:** Planned — next up on the 1.0 line; implementation not yet started.
-
-- [#207](https://github.com/ssandy33/regress/issues/207) (P1) — Recovery Plan "Set target yield →" CTA dead-ends — no way to set a target yield
-- [#237](https://github.com/ssandy33/regress/issues/237) (P2) — Average-down recovery path: months_to_breakeven always null — projection never implemented
 
 ---
 

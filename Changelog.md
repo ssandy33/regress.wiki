@@ -4,17 +4,18 @@ All notable changes to Regress are recorded here. Format follows [Keep a Changel
 
 Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
 
-> **Latest release:** [**v1.0.2**](#102--2026-05-18--recovery-page-honors-the-trading-rules-layer) — 2026-05-18 · Point release wiring the Recovery Plan page to `rules_config` — the flag gate now reads the configured loss-review threshold and the per-position sizing cap is attributed to Trading Rules · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.2) · [Compare to v1.0.1](https://github.com/ssandy33/regress/compare/v1.0.1...v1.0.2)
+> **Latest release:** [**v1.0.3**](#103--2026-05-19--recovery-plan-bug-fixes) — 2026-05-19 · Point release fixing two production defects on the Recovery Plan page — the average-down path now shows a deterministic months-to-breakeven projection, and the "Set target yield →" CTA now resolves to a new Settings → Trading Objectives tab, un-suppressing the Sell & redeploy path · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.3) · [Compare to v1.0.2](https://github.com/ssandy33/regress/compare/v1.0.2...v1.0.3)
 >
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, v1.0.0, and v1.0.1 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
+> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, v1.0.0, v1.0.1, v1.0.2, and v1.0.3 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below.
 >
-> v1.0.2 is a point release on the v1.0 line and closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone (its only issue, [#235](https://github.com/ssandy33/regress/issues/235)). v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
+> v1.0.3 is a point release on the v1.0 line and closes the **V1.0.3 — Recovery Plan bug fixes** milestone ([#20](https://github.com/ssandy33/regress/milestone/20)), issues [#207](https://github.com/ssandy33/regress/issues/207) and [#237](https://github.com/ssandy33/regress/issues/237). v1.0.2 is a point release on the v1.0 line and closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone (its only issue, [#235](https://github.com/ssandy33/regress/issues/235)). v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
 
 ## Versions at a glance
 
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [1.0.3](#103--2026-05-19--recovery-plan-bug-fixes) | 2026-05-19 | **Point release.** Two recovery-page bug fixes: average-down path now shows a deterministic months-to-breakeven projection (was always blank); "Set target yield →" CTA now resolves to a new Settings → Trading Objectives tab, un-suppressing the Sell & redeploy path (closes V1.0.3 milestone) | — |
 | [1.0.2](#102--2026-05-18--recovery-page-honors-the-trading-rules-layer) | 2026-05-18 | **Point release.** Recovery Plan page now honors `rules_config` — flag gate reads `risk.loss_review_threshold_pct` instead of a hardcoded −5%, sizing cap re-attributed to Trading Rules (closes V1.0.2 milestone). **Behavior change: fewer positions show a recovery plan on default rules.** | — |
 | [1.0.1](#101--2026-05-18--hotfix-force-dynamic-rendering-restores-production-dashboard) | 2026-05-18 | **P0 hotfix.** Forces dynamic rendering so v1.0.0's nonce CSP reaches inline hydration scripts — restores the production dashboard, which never loaded after v1.0.0 | — |
 | [1.0.0](#100--2026-05-17--trading-rules-layer--ship-ready-hardening) | 2026-05-17 | **First production-intended release.** Trading Rules Layer — one configurable `rules_config` every engine reads from — plus ship-ready hardening (nonce CSP, deployment docs, security tests) (closes V1.0 milestone) | — |
@@ -64,6 +65,30 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## [1.0.3] — 2026-05-19 — Recovery Plan bug fixes
+
+**Point release on the v1.0 line.** Two production defects on the Recovery Plan page, found by the product owner — release-carried bug fixes with no anchoring PRD, per the [SDLC](SDLC) model. Closes the **V1.0.3 — Recovery Plan bug fixes** milestone ([#20](https://github.com/ssandy33/regress/milestone/20)), whose issues were [#207](https://github.com/ssandy33/regress/issues/207) and [#237](https://github.com/ssandy33/regress/issues/237).
+
+> **The gaps.** Two recovery paths were effectively dead on production. The average-down path's `months_to_breakeven` projection was a design-time placeholder that was never implemented — it returned `null`, so the path's projection rows rendered permanently blank. The Sell & redeploy path was suppressed for every position because its "Set target yield →" CTA dead-ended — there was no setting anywhere to provide a target yield.
+
+### Fixed
+
+- **Average-down recovery path now shows a deterministic months-to-breakeven projection** (PR [#238](https://github.com/ssandy33/regress/pull/238), closes [#237](https://github.com/ssandy33/regress/issues/237), P2).
+  - The recovery engine now computes a deterministic `months_to_breakeven` value instead of returning `null`. The average-down card's best/expected/worst rows render real numbers instead of `—`.
+- **Recovery Plan "Set target yield →" CTA now resolves** (PR [#239](https://github.com/ssandy33/regress/pull/239), closes [#207](https://github.com/ssandy33/regress/issues/207), P1).
+  - Adds a new **Settings → Trading Objectives** tab with a minimal stopgap target-yield input. The "Set target yield →" CTA deep-links there; once a target yield is set, the **Sell & redeploy** path is un-suppressed and renders its computed capital / breakeven / opportunity-cost figures.
+  - This is a deliberate minimal stopgap — the full OKR settings surface remains V1.1 work.
+
+### Notes
+
+- No DB migrations. No new environment variables. No user action required.
+- Both fixes carry automated test coverage (`backend/tests/test_recovery_engine.py`, `frontend/e2e/recovery-plan.spec.js`).
+- CodeRabbit reviewed #238 cleanly; CodeRabbit was unavailable for #239 and the product owner approved proceeding without it.
+
+[Full release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.3) · [Compare to v1.0.2](https://github.com/ssandy33/regress/compare/v1.0.2...v1.0.3)
 
 ---
 
