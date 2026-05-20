@@ -1,6 +1,6 @@
 # Roadmap
 
-_Last updated: 2026-05-20 (v1.0.7 shipped; V1.1 — OKR Scorecard — next)_
+_Last updated: 2026-05-20 (v1.0.7 shipped; V1.0.8 — Dashboard panel polish — next; V1.1 — OKR Scorecard — after)_
 
 _See also: [Changelog](Changelog) — everything already delivered, release by release. [Strategy](Strategy) — longer-form vision, the [North Star](Strategy#north-star), and the five [product pillars](Strategy#product-pillars) this roadmap tags each release against._
 
@@ -8,7 +8,9 @@ _See also: [Changelog](Changelog) — everything already delivered, release by r
 
 > **Currently shipped:** [**v1.0.7**](https://github.com/ssandy33/regress/releases/tag/v1.0.7) — 2026-05-20. The v1.0 line is the first release intended to run in production and is live. Full release history → [Changelog](Changelog).
 >
-> **Next up:** **V1.1 — OKR Scorecard** ([milestone #9](https://github.com/ssandy33/regress/milestone/9)) — the period-scoped OKR layer on top of V1.0's rules: 6-KR dashboard scorecard above the KPI row, per-trade entry-rule compliance tagging (KR-5), plus the Recovery Plan AI narration layer ([#159](https://github.com/ssandy33/regress/issues/159), [#160](https://github.com/ssandy33/regress/issues/160), [#181](https://github.com/ssandy33/regress/issues/181)).
+> **Next up:** **V1.0.8 — Dashboard panel polish** ([milestone #26](https://github.com/ssandy33/regress/milestone/26)) — a small point release on the v1.0 line bundling Rejected Strikes panel UX improvements (#257 sort + summary + one-rule-away badge, #258 relax-to-X preview, #259 collapse-by-default for ≥3-rule failures) with two carried-over v1.0.6 follow-ups on the Open option legs panel (#251 partial-coverage tri-state, #252 quantity-aware degraded credit-received).
+>
+> **After that:** **V1.1 — OKR Scorecard** ([milestone #9](https://github.com/ssandy33/regress/milestone/9)) — the period-scoped OKR layer on top of V1.0's rules: 6-KR dashboard scorecard above the KPI row, per-trade entry-rule compliance tagging (KR-5), plus the Recovery Plan AI narration layer ([#159](https://github.com/ssandy33/regress/issues/159), [#160](https://github.com/ssandy33/regress/issues/160), [#181](https://github.com/ssandy33/regress/issues/181)).
 
 This page mirrors the active [GitHub Milestones](https://github.com/ssandy33/regress/milestones). The **source of truth is the issue tracker** — if a milestone, priority, or issue scope changes there, this page is updated to match. Treat any drift as a wiki bug, not a planning bug.
 
@@ -18,6 +20,7 @@ Each release is tagged with the [product pillar](Strategy#product-pillars) it ad
 
 | Release | Product pillar | Goal | Issues |
 |---|---|---|---|
+| **V1.0.8 — Dashboard panel polish** | Cross-cutting _(spans pillars)_ | Point release on the v1.0 line: clean up the noisy/imprecise spots surfaced while operating v1.0.4–v1.0.7. Rejected Strikes panel UX (#257/#258/#259) plus two carried-over v1.0.6 follow-ups on the Open option legs panel (#251/#252). PRD-less — UX/correctness work. | [#257](https://github.com/ssandy33/regress/issues/257) (P2), [#258](https://github.com/ssandy33/regress/issues/258) (P3), [#259](https://github.com/ssandy33/regress/issues/259) (P3), [#251](https://github.com/ssandy33/regress/issues/251) (P3), [#252](https://github.com/ssandy33/regress/issues/252) (P3) |
 | **V1.1 — OKR Scorecard** | [Configurable trading system](Strategy#configurable-trading-system) · [Portfolio-aware cockpit](Strategy#portfolio-aware-decision-cockpit) | The period-scoped OKR layer on top of V1.0's rules: 6-KR dashboard scorecard above the KPI row, per-trade entry-rule compliance tagging (KR-5), plus the Recovery Plan AI narration layer. Per ADR-001, OKRs read rules — never the reverse. | [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#160](https://github.com/ssandy33/regress/issues/160) (P1), [#181](https://github.com/ssandy33/regress/issues/181) (P1) |
 | **V1.2 — Trade Sync & Analytics** | [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) | Make the journal stay current automatically and surface wheel-strategy performance. Independent of V1.0; ships after it. | [#161](https://github.com/ssandy33/regress/issues/161) (P0 cycle rollup), [#74](https://github.com/ssandy33/regress/issues/74) (P1, dual-scope: CSV primary / Schwab API stretch), [#52](https://github.com/ssandy33/regress/issues/52) (P1 per-trade) |
 | **V1.3 — Platform: Observability & Architecture Docs** | Platform foundation _(not a product pillar)_ | The post-1.0 platform work that is *not* security: Prometheus + Grafana observability (Phase 3 of epic [#64](https://github.com/ssandy33/regress/issues/64)) and C4 architecture documentation. | [#67](https://github.com/ssandy33/regress/issues/67) (P2 observability), [#31](https://github.com/ssandy33/regress/issues/31) (P2 C4 diagrams) |
@@ -27,11 +30,42 @@ _Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.
 
 ## Sequencing
 
-- Forward order: **V1.1 → V1.2 → V1.3 → V1.4**.
+- Forward order: **V1.0.8 → V1.1 → V1.2 → V1.3 → V1.4**.
 - **v1.0.3 through v1.0.7 were point releases on the 1.0 line.** v1.0.3 ([milestone V1.0.3](https://github.com/ssandy33/regress/milestone/20)) carried two production bug fixes (#207, #237) — release-carried fixes with no anchoring PRD — and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.4 ([milestone V1.0.4](https://github.com/ssandy33/regress/milestone/23)) wired the ManagementTriggers rule monitor into the dashboard, anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) (Trading Rules Layer) §R6, and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.5 ([milestone V1.0.5](https://github.com/ssandy33/regress/milestone/24)) added the dedicated per-leg buy-to-close detail screen and fixed v1.0.4's dead "Inspect rule →" CTA, and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.6 ([milestone V1.0.6](https://github.com/ssandy33/regress/milestone/25)) bundled four dashboard "Open option legs" panel enhancements (#246, #247, #248, #249) — a coherent themed release of UX/correctness work — and **shipped 2026-05-19** (see [Changelog](Changelog)). v1.0.7 ([milestone V1.0.7](https://github.com/ssandy33/regress/milestone/22)) shipped the per-position sizing-cap-% feature anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209) §R4, and **shipped 2026-05-20** (see [Changelog](Changelog)) — also notable as the first release on this project assembled via 8-worker parallel execution. Version order is ship order. Per the [SDLC](SDLC) model, a release may carry PRD-less fixes; milestone-less releases are only PRD-less hotfixes (e.g. v1.0.1). 1.0.x point releases ship between the numbered minors without consuming a minor number.
 - **V1.0 / V1.1 rules-vs-OKR seam.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it — never the reverse. The Trading Rules Layer shipped in V1.0; the OKR Scorecard is V1.1. The milestones mirror that dependency.
 - **V1.4 runs in parallel** as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V1.2 depends on nothing in V1.1** — Trade Sync is independent of the OKR layer and is sequenced after it purely by priority. The original Schwab-API blocker ([#125](https://github.com/ssandy33/regress/issues/125)) was resolved in v0.5.7.1, so the auto-sync path of [#74](https://github.com/ssandy33/regress/issues/74) is unblocked.
+
+---
+
+## V1.0.8 — Dashboard panel polish
+
+**Product pillar:** Cross-cutting — these items span the dashboard surfaces of [Portfolio-aware decision cockpit](Strategy#portfolio-aware-decision-cockpit) (Open option legs panel polish) and [Disciplined opportunity funnel](Strategy#disciplined-opportunity-funnel) (Rejected Strikes panel UX); the bundle as a whole pays down operational noise rather than advancing a single pillar.
+
+**Goal:** Clean up the noisy and imprecise spots in two dashboard panels surfaced while operating v1.0.4–v1.0.7. PRD-less — UX/correctness work, not anchored to PRD [#209](https://github.com/ssandy33/regress/discussions/209).
+
+**Sequencing:** Ships before V1.1. Small point release on the v1.0 line — does not consume a minor number.
+
+1. **#257 first** — introduces the sort, per-rule summary band, and one-rule-away badge that #258 and #259 depend on.
+2. **#258 and #259 in parallel after #257.** #258 attaches a popover to the one-rule-away badge; #259 reuses #257's per-rule frequency data for collapse summaries.
+3. **#251 and #252 are independent of the rejected-strikes work** and run in parallel on the Open option legs panel. #252 is the smallest (schema field + one-line frontend fix) and good fill-in work. #251 is mostly a backend tri-state change with a small frontend badge variant.
+
+**Designer pass required (Phase 1.5).** All three rejected-strikes issues are `needs-design`. #251's partial-coverage badge needs a designer pass; #252 needs only a light design confirmation (math fix on the InspectPanel degraded path).
+
+### Issues
+
+**Rejected Strikes panel UX**
+- [#257](https://github.com/ssandy33/regress/issues/257) (P2, size m) — Sort by failure count ascending + per-rule rejection summary band + one-rule-away badge with value/threshold gap. The actionable strikes (1-rule failures) rise to the top; the noisy 4–5-rule wall sinks.
+- [#258](https://github.com/ssandy33/regress/issues/258) (P3, size m) — Interactive "Relax this rule to X" preview on the one-rule-away badge. New read-only relaxed-scan endpoint + popover UI with Apply (persist) and Preview-only (ephemeral) modes. Depends on #257.
+- [#259](https://github.com/ssandy33/regress/issues/259) (P3, size s) — Collapse-by-default for strikes failing ≥3 rules; summary row names the dominant binding constraint. Depends on #257.
+
+**Open option legs panel — v1.0.6 follow-ups**
+- [#251](https://github.com/ssandy33/regress/issues/251) (P3, size m) — Partial coverage tri-state (covered / partial / naked) so the panel surfaces "2 short calls vs 100 shares" honestly instead of silently conflating it with full coverage. Backend tri-state derivation + distinct partial badge.
+- [#252](https://github.com/ssandy33/regress/issues/252) (P3, size s) — Expose `quantity` on `DashboardOpenLeg` so the InspectPanel's degraded-path Credit-received fallback is quantity-aware (a quantity-3 trade with no live mid currently renders 1× instead of 3×). PR #250 finding S5.
+
+### Out of scope (V1.0.8)
+
+User-configurable rejected-strikes sort preference; multi-rule relaxation in the #258 preview; persisting collapse state across sessions; historical P&L recalculation based on partial coverage; any work on the OKR Scorecard (that's V1.1).
 
 ---
 
