@@ -1,6 +1,6 @@
 # Roadmap
 
-_Last updated: 2026-05-20 (v1.0.8 shipped; V1.1 — OKR Scorecard — next)_
+_Last updated: 2026-05-20 (v1.0.8 shipped; V1.1 — OKR Scorecard — next; Platform lane filed — Quality v1 / Contract v1 / Platform v2 parallel to V1.x)_
 
 _See also: [Changelog](Changelog) — everything already delivered, release by release. [Strategy](Strategy) — longer-form vision, the [North Star](Strategy#north-star), and the five [product pillars](Strategy#product-pillars) this roadmap tags each release against._
 
@@ -25,6 +25,27 @@ Each release is tagged with the [product pillar](Strategy#product-pillars) it ad
 
 _Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.0.2 / v1.0.3 / v1.0.4 / v1.0.5 / v1.0.6 / v1.0.7 / v1.0.8 point releases — are recorded in the [Changelog](Changelog), not here._
 
+## Platform lane
+
+The Platform lane runs **parallel** to the V1.x feature lane above. It carries the methodology, tooling, and language-platform work that *enables* the product lane rather than shipping product features. **The two lanes interleave in time** — V1.1 / V1.2 / etc. ship from the existing Python backend independently of Platform-lane milestones, and Platform-lane milestones progress in the background.
+
+The Platform lane is sequenced **Quality v1 → Contract v1 → Platform v2**. Each is a hard prerequisite for the next: contract tests need the integration-layer test pyramid; the TS port needs the frozen OpenAPI contract.
+
+Quality v1 and Contract v1 ship **without their own SemVer tags** — they are methodology / tooling milestones, orthogonal to product version. **Platform v2 ships as `v2.0.0`** — the language change (Python → TypeScript) is a major bump even though the API contract is unchanged. Point releases on the 1.0 / 1.1 / 1.2 lines continue through Platform v2's development; the v2.0.0 cut happens when the final per-family cutover completes.
+
+| Milestone | Anchor PRD | Goal | First-wave issues |
+|---|---|---|---|
+| **Quality v1 — TDD Adoption + Test Pyramid** ([#27](https://github.com/ssandy33/regress/milestone/27)) | [PRD #261](https://github.com/ssandy33/regress/discussions/261) | Adopt pragmatic TDD with an explicit unit / integration / E2E test pyramid; three CI jobs; per-AC test spread (0–1 E2E / 1–3 integration / 3–10 unit); pragmatic Red → Green → Refactor rhythm; conventions in CLAUDE.md. | [#265](https://github.com/ssandy33/regress/issues/265) (P0 markers + classifier), [#266](https://github.com/ssandy33/regress/issues/266) (P0 full tagging), [#267](https://github.com/ssandy33/regress/issues/267) (P0 CI matrix), [#268](https://github.com/ssandy33/regress/issues/268) (P1 CLAUDE.md), [#269](https://github.com/ssandy33/regress/issues/269) (P1 `tdd_red` gate), [#270](https://github.com/ssandy33/regress/issues/270) (P1 Playwright tags), [#271](https://github.com/ssandy33/regress/issues/271) (P2 pilot) |
+| **Contract v1 — OpenAPI as Source of Truth** ([#28](https://github.com/ssandy33/regress/milestone/28)) | [PRD #262](https://github.com/ssandy33/regress/discussions/262) | Commit `backend/openapi/openapi.json` as a CI-drift-checked snapshot artifact; contract tests via Schemathesis (integration layer); generate `frontend/api/` types from the spec via `openapi-typescript`. Code-first authoring direction. | _Filed JIT when Contract v1 enters active development._ |
+| **Platform v2 — TypeScript Backend Migration** ([#29](https://github.com/ssandy33/regress/milestone/29)) — ships as `v2.0.0` | [PRD #263](https://github.com/ssandy33/regress/discussions/263) · stack ADR [#264](https://github.com/ssandy33/regress/discussions/264) | Port the FastAPI/SQLAlchemy backend to Node.js LTS 22.x + Fastify + Drizzle + Zod, using a strangler-fig migration. Bug-for-bug Fernet-compatible token encryption during cutover. Frozen OpenAPI snapshot is the equivalence anchor. | _Filed JIT — first wave will be the four pre-flight verification spikes PF-P1 (Drizzle ↔ SQLAlchemy parity), PF-P2 (Schwab client port + contract corpus), PF-P3 (Vitest E2E proof), PF-P4 (contract equivalence)._ |
+
+### Platform lane vs feature lane — explicit orthogonality
+
+- **V1.x ships from Python.** V1.1 (OKR Scorecard), V1.2 (Trade Sync & Analytics), V1.3 (Observability & Architecture Docs), V1.4 (UX polish) all ship from the existing FastAPI / SQLAlchemy backend. Platform-lane work does not block any of them.
+- **The Platform lane ships when it ships.** Quality v1 → Contract v1 → Platform v2 runs in the background; the operator decides at each milestone boundary whether to interleave Platform-lane work with feature work or sprint on either lane independently.
+- **v2.0.0 is the only Platform-lane SemVer event.** Quality v1 and Contract v1 do not bump the version. Platform v2's all-flip cutover is what cuts v2.0.0; once cut, the Python backend is retained for a 30-day soak then retired in a follow-up release.
+- **The pilot bridge.** Quality v1's Wave 3 pilot ([#271](https://github.com/ssandy33/regress/issues/271)) rides V1.1's [#160](https://github.com/ssandy33/regress/issues/160) — the methodology proof-of-life happens on a real feature, which is the only place the Platform lane materially touches the feature lane.
+
 ## Sequencing
 
 - Forward order: **V1.1 → V1.2 → V1.3 → V1.4**.
@@ -32,6 +53,7 @@ _Shipped milestones through V1.0 (v1.0.0) — plus the v1.0.1 hotfix and the v1.
 - **V1.0 / V1.1 rules-vs-OKR seam.** Per [ADR-001](https://github.com/ssandy33/regress/discussions/210), the configurable layer splits along a rules/OKR seam: `rules_config` (always-on constraints) is the base, `okr_config` (period-scoped objectives) reads it — never the reverse. The Trading Rules Layer shipped in V1.0; the OKR Scorecard is V1.1. The milestones mirror that dependency.
 - **V1.4 runs in parallel** as fill-in work between the main milestones — each item is small enough to slot in without blocking the primary track.
 - **V1.2 depends on nothing in V1.1** — Trade Sync is independent of the OKR layer and is sequenced after it purely by priority. The original Schwab-API blocker ([#125](https://github.com/ssandy33/regress/issues/125)) was resolved in v0.5.7.1, so the auto-sync path of [#74](https://github.com/ssandy33/regress/issues/74) is unblocked.
+- **Platform lane runs in parallel.** Quality v1 ([#27](https://github.com/ssandy33/regress/milestone/27)) → Contract v1 ([#28](https://github.com/ssandy33/regress/milestone/28)) → Platform v2 ([#29](https://github.com/ssandy33/regress/milestone/29), ships as `v2.0.0`) interleave with V1.x in time. The lanes are orthogonal — V1.x ships from Python; Platform v2 is the only Platform-lane SemVer event. See [Platform lane](#platform-lane) above for the full detail.
 
 ---
 
