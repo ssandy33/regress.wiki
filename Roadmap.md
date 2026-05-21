@@ -46,6 +46,50 @@ Quality v1 and Contract v1 ship **without their own SemVer tags** — they are m
 - **v2.0.0 is the only Platform-lane SemVer event.** Quality v1 and Contract v1 do not bump the version. Platform v2's all-flip cutover is what cuts v2.0.0; once cut, the Python backend is retained for a 30-day soak then retired in a follow-up release.
 - **The pilot bridge.** Quality v1's Wave 3 pilot ([#271](https://github.com/ssandy33/regress/issues/271)) rides V1.1's [#160](https://github.com/ssandy33/regress/issues/160) — the methodology proof-of-life happens on a real feature, which is the only place the Platform lane materially touches the feature lane.
 
+## Versioning
+
+How the parallel tracks map to SemVer.
+
+| Bump | Format | When it triggers | Examples |
+|---|---|---|---|
+| **MAJOR** | `vN.0.0` | Breaking runtime/language/contract change | `v2.0.0` (reserved for Platform v2 TS cutover) |
+| **MINOR** | `v1.X.0` | A themed feature milestone (`V1.X — Theme`) ships | `v1.1.0` = V1.1 OKR Scorecard, `v1.2.0` = V1.2 Trade Sync |
+| **PATCH** | `v1.X.Y` | Point release of interleaved features/polish/fixes that doesn't fit a themed milestone | `v1.0.3` through `v1.0.8` are this shape |
+
+Strict SemVer would call `v1.0.7` (per-position sizing cap %) a MINOR — it's a new feature. The project's looser convention treats the third digit as "iteration on the current MINOR line" so themed feature milestones (`V1.1`, `V1.2`, …) own the second digit. That's fine and well-precedented; it just means a PATCH here can include small additive features, not only bug fixes.
+
+### Why Platform-lane work doesn't usually trigger SemVer events
+
+SemVer signals to downstream consumers what to expect on upgrade — MAJOR means "things might break, read the migration guide." Quality v1 and Contract v1 are 100% internal: dev tooling, CI configuration, test markers, contract snapshots. **Zero API-surface change, zero schema change, zero deployed behavior change.** Burning major bumps on internal methodology would erode the SemVer signal — consumers who hit `v2.0.0` and find no behavior change stop trusting major-version reads.
+
+**Platform v2 is the exception.** Language change (Python → TypeScript), runtime change (Python interpreter → Node.js LTS), ORM change (SQLAlchemy → Drizzle), dependency tree change. The API contract stays equivalent thanks to the strangler-fig plan, but the *implementation* is materially different — textbook MAJOR-bump territory. That is why `v2.0.0` is reserved for Platform v2 and not consumed by Quality v1 or Contract v1.
+
+### Marking Platform-lane milestone completions without burning a version
+
+When Quality v1 wraps, tag the wrapping commit `quality-v1-shipped` — a `git log` bookmark, not a SemVer tag. Call it out prominently in the release notes of whatever Feature-lane version ships it. Update this Roadmap's "Currently shipped" pointer to include the Platform-lane status. Same pattern for Contract v1 (`contract-v1-shipped`). This captures the inflection-point cultural signal without polluting the version line.
+
+### Worked-example timeline
+
+| Calendar event | Tag |
+|---|---|
+| Quality v1 wave 1 PRs land on `main` | _(no tag — awaits next release)_ |
+| V1.1 OKR Scorecard ships, bundling Quality v1 waves 1+2 + V1.1 feature work | `v1.1.0` (+ `quality-v1-shipped` bookmark if wave 3 also landed) |
+| Quality v1 wave 3 pilot lands as a follow-up | `v1.1.1` (PATCH) |
+| V1.2 Trade Sync ships | `v1.2.0` |
+| Contract v1 PRs land progressively across the V1.2 / V1.3 calendar | _(no tag — rides feature releases)_ |
+| V1.3 Observability ships, possibly bundling final Contract v1 issues | `v1.3.0` (+ `contract-v1-shipped` bookmark) |
+| Platform v2 cutover begins; pre-release tags | `v2.0.0-rc.1`, `-rc.2`, … |
+| TS replaces Python in production; v1 line frozen | `v2.0.0` |
+| V1.4 polish issues migrate to a `V2.1 — UX polish` milestone | _(see "Post-v2.0.0" below)_ |
+
+### Post-v2.0.0
+
+Once `v2.0.0` ships, the `v1` line is frozen — no more `v1.X.Y` tags. Pending v1 work migrates **ahead of** the cutover, not after:
+
+- **V1.4 (UX polish)** — if not shipped before `v2.0.0`, the milestone is renamed to **`V2.1 — UX polish`** (or split, if some issues become obsolete in the TS port). Migration happens during Platform v2's preparation, not after the cutover.
+- **Any leftover v1.X.Y point-release backlog** — same pattern. Either ship pre-cutover or migrate to a `v2.X` milestone.
+- **The 30-day soak.** The Python backend stays available read-only for 30 days post-cutover for rollback safety. No `v1.X.Y` patches during the soak — bug fixes go through Platform v2 (`v2.0.1`, etc.).
+
 ## Sequencing
 
 - Forward order: **V1.1 → V1.2 → V1.3 → V1.4**.
