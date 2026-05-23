@@ -76,7 +76,7 @@ When Quality v1 wraps, tag the wrapping commit `quality-v1-shipped` — a `git l
 |---|---|
 | Quality v1 wave 1 PRs land on `main` | _(no tag — awaits next release)_ |
 | V1.1.0 Stock Research page ships (2026-05-23 — actual) | `v1.1.0` |
-| Quality v1 wave 3 pilot lands as a follow-up | `v1.1.1` (PATCH) |
+| Quality v1 wave 3 pilot lands as a follow-up | `vX.Y.Z` (PATCH on whichever line it rides — example only) |
 | V1.2 Trade Sync ships, possibly bundling Quality v1 waves 1+2 | `v1.2.0` (+ `quality-v1-shipped` bookmark if wave 3 also landed) |
 | Contract v1 PRs land progressively across the V1.2 / V1.3 calendar | _(no tag — rides feature releases)_ |
 | V1.3 Observability ships, possibly bundling final Contract v1 issues | `v1.3.0` (+ `contract-v1-shipped` bookmark) |

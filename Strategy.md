@@ -17,7 +17,7 @@ The product bet is that retail wheel traders do not mainly need another chart, o
 
 > Regress helps a disciplined wheel trader consistently find, manage, and learn from trades by turning their strategy into configurable rules, portfolio-aware alerts, and cycle-level performance feedback.
 
-This North Star is broader than a single release. V1.0 makes rules and hardening real; V1.1 turns the dashboard into an OKR scorecard; V1.2 closes the learning loop with cycle analytics. See [Roadmap](Roadmap) for the authoritative sequence.
+This North Star is broader than a single release. V1.0 makes rules and hardening real; V1.1 shipped the per-position Stock Research page (the OKR Scorecard theme was rescoped to **V-future** — see [Roadmap](Roadmap)); V1.2 closes the learning loop with cycle analytics. See [Roadmap](Roadmap) for the authoritative sequence.
 
 ## Primary user
 
