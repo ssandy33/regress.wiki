@@ -121,9 +121,36 @@ AI should be layered on top of deterministic, inspectable data:
 
 ## Product loop
 
-> Define rules and watchlist → scan approved candidates → inspect research → open or manage a position → journal the action → receive exception alerts → close, roll, assign, or recover → review the completed cycle → refine rules and watchlist.
+Regress is built around one execution loop, with a guardrails layer that runs in parallel beneath it:
 
-Every turn of this loop should create structured data for the next turn. The strategic flywheel is not "AI predicts better trades." The flywheel is "the trader's own process becomes more explicit, measurable, and teachable over time."
+```
+Constrain (rules, sizing caps, watchlist gate) — always on
+      ↓ shapes
+Watch → Execute → Manage → Reflect → Learn
+                                       ↓
+                              feeds back into Constrain
+```
+
+The stages:
+
+- **Constrain** (background, always-on) — The Trading Rules Layer, sizing caps, recovery thresholds, and watchlist gate are not a step in sequence; they're a parallel filter that shapes what surfaces in Watch and what gets blocked at Execute. The wheel's failure mode isn't usually picking bad trades — it's emotional over-allocation when something looks juicy, or hanging on too long when a thesis broke. Constrain is the operator's pre-commitment device, made visible and unskippable.
+- **Watch** — Surface what needs attention: scan approved candidates, inspect research, read exception alerts and data-readiness signals.
+- **Execute** — Open a position through the rule-gated funnel (watchlist → scanner → entry compliance).
+- **Manage** — Decide what to do with what's already open: roll, close, assign, recover, journal the action.
+- **Reflect** — A deliberate act, not a passive byproduct. The thesis-note editor, the "did the thesis hold?" prompt at close, and the post-cycle write-up are reflection scaffolding. Without an explicit Reflect step, "learn as we go" collapses into "look at the chart and move on."
+- **Learn** — Notice patterns across multiple reflections (Win/Loss tracking, wheel-cycle rollup, periodic review). Learning is the abstract output; Reflect is the deliberate act that produces it. Learn feeds back into Constrain — rules adjust based on what worked.
+
+Every turn of the loop should create structured data for the next turn. The strategic flywheel is not "AI predicts better trades." The flywheel is "the trader's own process becomes more explicit, measurable, and teachable over time."
+
+### Pillars-to-stages mapping
+
+| Pillar | Stages served |
+|---|---|
+| Configurable trading system | Constrain |
+| Portfolio-aware decision cockpit | Watch, Manage |
+| Disciplined opportunity funnel | Watch, Execute |
+| Trade memory and cycle analytics | Reflect, Learn |
+| Grounded AI copilot | Cross-cutting — explains and summarizes at every stage |
 
 ## Strategic metrics
 

@@ -21,6 +21,26 @@ The best-fit user is a self-directed retail trader who wants to:
 
 This user does not need broker execution inside Regress at first — they need better decision support before and after trades.
 
+## How it's used
+
+Regress is built around one execution loop, with a guardrails layer that runs underneath:
+
+```
+Constrain (rules, sizing caps, watchlist gate) — always on
+      ↓ shapes
+Watch → Execute → Manage → Reflect → Learn
+                                       ↓ feeds back into Constrain
+```
+
+- **Constrain** — the rules engine, sizing caps, and watchlist gate veto bad ideas before they surface.
+- **Watch** — what needs attention right now: positions, expirations, scanner candidates, data readiness.
+- **Execute** — open a new position through the rule-gated funnel.
+- **Manage** — roll, close, assign, recover, journal.
+- **Reflect** — scaffolded write-up when a position closes; "did the thesis hold?" prompts; cycle post-mortems.
+- **Learn** — patterns across cycles feed back into the rules.
+
+See [[Strategy#product-loop]] for the full treatment. The capability sections below map to stages of this loop.
+
 ## Technical stack
 
 | Layer | Technology |
@@ -37,11 +57,15 @@ This user does not need broker execution inside Regress at first — they need b
 
 ### Regression analysis
 
+**Loop stage:** Watch (frames the thesis) + Reflect (revisits the thesis after close).
+
 Four analysis modes with stationarity warnings, differencing controls, small-sample warnings, stale-data banners, alignment notes, saved sessions, chart annotations, and statistical interpretation. The product is thoughtful about preventing users from over-trusting weak models.
 
 **Gap:** analysis is not yet connected to trading actions. A regression result should be able to create a watchlist rule, tag a portfolio position, trigger an alert when a spread diverges, or open a scanner pre-filled with tickers that match a hypothesis.
 
 ### Options & wheel scanner
+
+**Loop stage:** Watch (surface candidates) + Execute (open the position), filtered by Constrain.
 
 Differentiated because it encodes wheel-trading specifics — cash-secured put budgets, covered-call cost basis, 10% rule compliance, rejected-strike reasons, strategy-specific inputs, and risk/reward summaries. Closer to a strategy assistant than a raw option-chain table.
 
@@ -49,11 +73,15 @@ Differentiated because it encodes wheel-trading specifics — cash-secured put b
 
 ### Trade journal
 
+**Loop stage:** Manage (records the action) + Reflect (cycle write-ups) + Learn (cross-cycle patterns).
+
 Has the raw ingredients for a trading system of record: positions, trades, adjusted basis, import preview, manual entry. The most important missing abstraction is a **wheel-cycle object** that links a CSP, assignment, CC, call-away, and final realized return into one lifecycle.
 
 **Vision:** the journal should become the memory layer for the whole product. Every scan result should be explainable in terms of past outcomes, every regression session should be attachable to a trade thesis, and every closed trade should produce a post-mortem.
 
 ### Settings, data, and reliability
+
+**Loop stage:** Constrain (rules, sizing caps, watchlist gate) + readiness signal into Watch.
 
 The data-source and cache design is one of Regress's strengths. It explicitly communicates stale data, disconnected services, source status, and cache freshness rather than silently failing.
 
