@@ -21,6 +21,7 @@ Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases)
 | Version | Date | Summary | Action required |
 |---|---|---|---|
 | [Unreleased](#unreleased) | — | Tracked between releases | — |
+| [Platform: Quality v1 Wave 1](#platform-quality-v1-wave-1--2026-05-23--tdd-test-pyramid-foundation) | 2026-05-23 | **Platform-lane methodology shift — no SemVer tag.** TDD test pyramid foundation: `unit`/`integration` pytest markers, classifier (`backend/scripts/classify_tests.py`), three-job CI matrix, ~78 backend test files tagged. Branch protection on `main` updated to require unit + integration + frontend lint/build; Playwright shakedown non-blocking for 48h through 2026-05-25. Wave 1 of 3 in Quality v1 milestone ([#27](https://github.com/ssandy33/regress/milestone/27)). Closes #265 #266 #267 (PR #296). Sets the precedent for future Platform-lane Changelog entries — see [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning). | — |
 | [1.1.1](#111--2026-05-23--stock-research-polish) | 2026-05-23 | **Patch release.** Restores all 6 sections of the v1.1.0 research page. Fixes Schwab `pricehistory` missing `periodType=year` (Sections B/C/E broken) + 4xx-retry waste (#286), yfinance CookieCache permission denied in Docker (env-var-driven `YFINANCE_CACHE_DIR`) (#287), yfinance 429 → JSONDecodeError now classified + friendlier Section A/D copy (#288). Cache helper dedup to `research_cache_utils.py` (#284). RegressionInsightCard explicit `unknown` factor bucket (#285). postcss Dependabot verify-and-close (#281). (closes V1.1.1 milestone) | — |
 | [1.1.0](#110--2026-05-23--per-position-stock-research-page) | 2026-05-23 | **First MINOR on the v1 line.** Per-position Stock Research page wired to the dashboard `Review →` CTA (`/positions/{id}/review`). Six sections: business snapshot, 1Y price chart with cost-basis overlay, financial scorecard, regression decomposition with plain-English summary, recent earnings, persistent thesis editor. 5 new backend endpoints (NFR-6 structured logging). New `position_notes` table auto-created on startup. New Python dep `yfinance>=0.2.50` (first yfinance dep). Visible behavior change: dashboard `Review →` routes to a new page. (closes V1.1.0 milestone) | API: dashboard `Review →` destination changed |
 | [1.0.10](#1010--2026-05-22--bug-bundle) | 2026-05-22 | **Point release.** Six-issue bug bundle. Dashboard Schwab pill downgrades on live-call failure (#277). `/api/health` exposes Axiom logger queue depth + drop count + last-flush-error (#274). KPI zero-state renders `$0` not `+$0.00` per spec (#172). `large_loser` action subject double-space fixed (#164). `compute_min_cc_strike` log spam silenced — warns only on negative shares (#278). 13 Dependabot vulns closed via `next 16.2.4 → 16.2.6` (1× SSRF + 4× middleware/proxy-bypass class + 8 transitive) (#276). Forward note: Next 17 will rename the `middleware` file convention to `proxy`; build surfaces the deprecation warning. (closes V1.0.10 milestone) | — |
@@ -81,6 +82,27 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 ### Removed
 
 ### Security
+
+---
+
+## Platform: Quality v1 Wave 1 — 2026-05-23 — TDD test pyramid foundation
+
+**Platform-lane methodology shift — no SemVer tag** per the Roadmap's [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) section. Quality v1 and Contract v1 are internal methodology / tooling milestones — zero API-surface change, zero schema change, zero deployed behavior change — so they ship without burning a SemVer event. This is the first such ship and sets the precedent: Platform-lane releases get a Changelog entry headed `Platform: <Milestone> Wave <N>`, no `vX.Y.Z` tag, no GitHub Release, milestone stays open until all waves close. Wave 1 of 3 in **Quality v1 — TDD Adoption + Test Pyramid** milestone ([#27](https://github.com/ssandy33/regress/milestone/27)), three issues closed ([#265](https://github.com/ssandy33/regress/issues/265), [#266](https://github.com/ssandy33/regress/issues/266), [#267](https://github.com/ssandy33/regress/issues/267)), one PR ([#296](https://github.com/ssandy33/regress/pull/296), merge commit [`566b666`](https://github.com/ssandy33/regress/commit/566b6663e6e1909982d0d30cd5bd0e85c626caad)). Anchor PRD: [Discussion #261](https://github.com/ssandy33/regress/discussions/261). Built via a 3-worker parallel DAG off `feat/quality-v1-wave-1` + Phase 5.5 CodeRabbit triage + 2 hot-fixes on the integration branch. Waves 2 ([#268](https://github.com/ssandy33/regress/issues/268), [#269](https://github.com/ssandy33/regress/issues/269), [#270](https://github.com/ssandy33/regress/issues/270)) and 3 ([#271](https://github.com/ssandy33/regress/issues/271)) remain.
+
+### Added
+
+- **`unit` / `integration` pytest markers + a classifier** that auto-tags backend tests by import surface (`backend/scripts/classify_tests.py`). Plus the marker registry in `backend/pytest.ini`. Classifier has its own test suite ([`test_classify_tests.py`](https://github.com/ssandy33/regress/blob/main/backend/tests/test_classify_tests.py)). ([#265](https://github.com/ssandy33/regress/issues/265))
+- **Three-job CI matrix** — `Backend tests (unit)`, `Backend tests (integration)`, `Frontend Playwright (shakedown)` — replacing the prior single backend-tests job. Branch protection on `main` updated to require the new unit + integration check names plus `Frontend checks (lint + build)`. `Frontend Playwright (shakedown)` runs but is NOT required for a 48h shakedown window through 2026-05-25. ([#267](https://github.com/ssandy33/regress/issues/267))
+
+### Changed
+
+- **Every backend test file now carries a `unit` or `integration` marker** (~78 files tagged in this wave). Tagging is mechanical / classifier-driven, not behavioral — no test logic changed. ([#266](https://github.com/ssandy33/regress/issues/266))
+
+### Notes
+
+- **Known shakedown failure:** `e2e/dashboard-time-formatting.spec.js:84` fails on a pre-existing UTC-midnight-boundary timezone bug — filed as [#299](https://github.com/ssandy33/regress/issues/299). Unrelated to PR #296's scope; the shakedown job is non-blocking by branch-protection design.
+- **48h shakedown window** runs through 2026-05-25; after that the user re-enables `Frontend Playwright (shakedown)` as a required check on `main`. The classifier per-test analyzer was deferred from Phase 5.5 triage as [#298](https://github.com/ssandy33/regress/issues/298).
+- **`git log` bookmark `quality-v1-shipped`** will be applied to the merge commit when all three Quality v1 waves complete — Wave 1 is the foundation, not the milestone-close event.
 
 ---
 
