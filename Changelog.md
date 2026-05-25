@@ -1,102 +1,19 @@
 # Changelog
 
-All notable changes to Regress are recorded here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project uses [Semantic Versioning](https://semver.org/).
+## Migration required
 
-Source of truth: [GitHub Releases](https://github.com/ssandy33/regress/releases). This page mirrors that history with a wiki-friendly layout and tracks unreleased work.
+Versions that require manual user action on upgrade.
 
-> **Most recent ship:** [**Platform: Contract v1 Wave 3**](#platform-contract-v1-wave-3--2026-05-25--openapi-typescript-codegen--alias-pattern--2-router-families-migrated) — 2026-05-25 · **Platform-lane methodology infrastructure — no SemVer tag. Closes [milestone #28 — Contract v1](https://github.com/ssandy33/regress/milestone/28) — Contract v1 architecturally complete.** Wave 3 of 3, anchored to [PRD #262](https://github.com/ssandy33/regress/discussions/262). `openapi-typescript@^7` codegen pipeline produces a committed `frontend/api/generated/types.ts` (5,533 LOC, 53 paths, deterministic via `--alphabetize`) consumed by 14 JSDoc `@typedef` aliases in `frontend/api/types.js`. Migrated `positions` (9 functions) + `regression` (4 functions) families in `frontend/api/client.js` — JSDoc-only, zero behavior changes. New `Frontend types drift check` CI step inside `Frontend checks (lint + build)` fails PRs whose `types.ts` is stale vs the committed `openapi.json`. Per PRD #262 R-5: "the pattern is the deliverable, not 100% coverage" — 9 router families stay unmigrated, JIT during Platform v2 or feature touches. Closes #306 + #307 (#307 closed manually post-merge). PR [#317](https://github.com/ssandy33/regress/pull/317), merge commit [`d07459f`](https://github.com/ssandy33/regress/commit/d07459f8d42636edab3e980d2b49c557bd8ff7ba). Wave 2.5 punch-list ([#311](https://github.com/ssandy33/regress/issues/311) – [#316](https://github.com/ssandy33/regress/issues/316)) retargeted to new [milestone #35 — Contract v1 Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) (rolling polish; not a methodology gate). **Contributor heads-up:** when you change a route shape, regen BOTH artifacts — `python -m openapi.regen` in `backend/` AND `npm run types:regen` in `frontend/`. CI enforces both.
->
-> **Previous Platform ship:** [**Platform: Contract v1 Wave 2**](#platform-contract-v1-wave-2--2026-05-24--schemathesis-contract-test-suite) — 2026-05-24 · **Platform-lane methodology infrastructure — no SemVer tag.** Second Wave of [milestone #28 — Contract v1](https://github.com/ssandy33/regress/milestone/28). Schemathesis contract test suite at `backend/tests/contract/` validates the live FastAPI app against the committed OpenAPI snapshot (53 paths). Test counts: **24 passed / 40 skipped / 0 failed (~5s)** — the 40 skipped endpoints form a `DAY_1_EXCLUSIONS` punch-list filed as 5 grouped sub-issues ([#311](https://github.com/ssandy33/regress/issues/311) – [#315](https://github.com/ssandy33/regress/issues/315)) for Wave 2.5. Deterministic Hypothesis (`derandomize=True`, `database=None`); `tenacity>=9.1.2,<10` dep bump to satisfy Schemathesis 4.x. Closes #305 (single-issue PR). PR [#310](https://github.com/ssandy33/regress/pull/310), merge commit [`e87561c`](https://github.com/ssandy33/regress/commit/e87561c3fe32528a393b04e3246371d06d0001b4). CodeRabbit rate-limited mid-review — 2 minor lint nits deferred to follow-up [#316](https://github.com/ssandy33/regress/issues/316). Wave 3 ([#306](https://github.com/ssandy33/regress/issues/306) `openapi-typescript` codegen + [#307](https://github.com/ssandy33/regress/issues/307) frontend migration) is now unblocked.
->
-> **Latest release:** [**v1.2.0**](#120--2026-05-24--per-trade-entry-rule-compliance--quality-v1-ga) — 2026-05-24 · **First MINOR on the v1.2 line — Per-trade entry-rule compliance API + Quality v1 GA.** New `GET /api/okrs/entry-compliance/{summary,trades}` endpoints producing KR-5 metric on the producer side; optional `_hint` fields on journal-entry form; new `trade_entry_compliance` table (cascade-deleted with parent positions). Classifier upgrade — per-test heuristic (`def test_*`-level) replaces file-level classification so the CI three-job matrix routes tests accurately; single bounded rolling window prevents memory bloat. **TDD methodology pilot closed** — Red→Green→Refactor rhythm exercised end-to-end on the compliance feature. This release **closes [milestone #27 — Quality v1 (TDD Adoption + Test Pyramid)](https://github.com/ssandy33/regress/milestone/27) — Quality v1 GA**: the TDD methodology + test pyramid are now standard practice, not experimental. CodeRabbit Phase 5.5 triage applied 9 fixes pre-merge (cascade semantics, ADR #292 logging compliance, narrow exception types, DB-backed-test reclassification, hint-field validation). Single PR ([#301](https://github.com/ssandy33/regress/pull/301)). KR-5 consumer side closes the loop in [#157](https://github.com/ssandy33/regress/issues/157). Known follow-up: `check_tdd_red` gate false-positive on multiline string fixtures — tracked for a future Quality v1.x patch. (closes V1.2 milestone + Quality v1 GA) · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.2.0) · [Compare to v1.1.1](https://github.com/ssandy33/regress/compare/v1.1.1...v1.2.0)
->
-> **Previous release:** [**v1.1.1**](#111--2026-05-23--stock-research-polish) — 2026-05-23 · **Patch on the v1.1 line.** Restores all 6 sections of the v1.1.0 research page after first-real-world-load triage. Three upstream-data bugs fixed: Schwab `pricehistory` missing `periodType=year` (broke Sections B/C/E) + 4xx-retry waste in the Schwab `@retry` decorator (#286); yfinance CookieCache permission denied in Docker (env-var-driven `YFINANCE_CACHE_DIR`, default `/tmp/yfinance-cache`) (#287); yfinance 429 rate-limit JSONDecodeError now classified as `YFinanceRateLimitedError` with friendlier `FailureTile` copy on Sections A + D (#288). Plus v1.1.0's deferred Phase 5.5 follow-ups: cache helper dedup extracted to `research_cache_utils.py` (#284); regression factor categorizer gains an explicit `unknown` bucket (#285). Verify-and-close on the postcss Dependabot alert — `npm ls postcss` shows 8.4.31 via the v1.0.10 `next` transitive bump (#281). (closes V1.1.1 milestone) · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.1.1) · [Compare to v1.1.0](https://github.com/ssandy33/regress/compare/v1.1.0...v1.1.1)
->
-> **Two releases ago:** [**v1.1.0**](#110--2026-05-23--per-position-stock-research-page) — 2026-05-23 · **First MINOR on the v1 line.** Per-position Stock Research page: the dashboard `Review →` CTA now lands on `/positions/{id}/review` instead of the trade journal. Six purpose-built sections — business snapshot, price history (1Y) with cost-basis overlay, financial scorecard, regression decomposition with plain-English summary, recent-earnings table, and a persistent thesis editor. Five new backend endpoints (NFR-6 structured logging: `position_id`, `ticker`, `source`). New `position_notes` table auto-created on next startup. **New Python dep:** `yfinance>=0.2.50` (first yfinance dep — pulls `peewee` + `protobuf` transitives). **Visible behavior change:** dashboard `Review →` routes to a different destination than before. (closes V1.1.0 milestone) · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.1.0) · [Compare to v1.0.10](https://github.com/ssandy33/regress/compare/v1.0.10...v1.1.0)
->
-> **Three releases ago:** [**v1.0.10**](#1010--2026-05-22--bug-bundle) — 2026-05-22 · Point release bundling six bug fixes across the dashboard, journal, and dependency surfaces. **Operator-visible win:** the dashboard "Schwab connected" pill now downgrades to amber/red when a live Schwab call fails (no more lying-green pill during expired-token outages — directly addresses the v1.0.9-era triage). **Security:** 13 Dependabot vulnerabilities closed by bumping `next 16.2.4 → 16.2.6` (1× SSRF + 4× middleware/proxy-bypass class + 8 transitive). Also: `/api/health` now exposes Axiom logger queue depth, dropped-event count, and last-flush-error so operators can see when the log queue is saturated; KPI zero-state renders `$0` (not `+$0.00`) per spec; `large_loser` subject double-space fixed; `compute_min_cc_strike` log spam silenced (warns only on negative shares — a real data-integrity signal). Forward note: Next 17 will rename the `middleware` file convention to `proxy`; v1.0.10's build surfaces the deprecation warning. (closes V1.0.10 milestone) · [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.10) · [Compare to v1.0.9](https://github.com/ssandy33/regress/compare/v1.0.9...v1.0.10)
->
-> ⚠️ **v1.0.7 ships CHAIN-UNVERIFIED.** The Schwab `liquidationValue` candidate-key chain in `backend/app/services/schwab_account_value.py` is the planner's provisional spec, not yet verified against a live Schwab response (V0 capture failed — dev refresh token expired 65 days ago). Failure mode is graceful (amber "Schwab account value unavailable" + recovery cap-unenforceable assumption — no silent corruption). Post-tag verification: re-auth Schwab (`python -m app.cli schwab-auth` or Settings → General → Connect Schwab), hit the new Refresh button on Settings → Trading Rules, and check that the cache resolves with `status="ok"` and a non-null `total_capital`. If it lands `status="error"` with everything else healthy, file a #234 follow-up with the live response shape for a fix-forward patch. See the [v1.0.7 release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.7) for the full checklist.
->
-> Migrating from v0.4.x or earlier? See the [migration callouts](#migration-required) below — v0.5.0, v0.5.1, and v0.5.3 each require a one-shot reconcile (available from Settings → Reconcile Journal as of v0.5.2, or via `make reconcile-positions ARGS=--apply`). v0.5.6 requires a reconcile (and ideally a Schwab re-import) to retroactively correct cost basis on assigned-from-put positions. v0.5.6.1, v0.5.6.2, v0.5.6.3, v0.5.7, v0.5.7.2, v0.5.8, v1.0.0, v1.0.1, v1.0.2, v1.0.3, v1.0.4, v1.0.5, v1.0.6, v1.0.8, and v1.0.9 are pure forward-compat releases and require no user action. **v0.5.7.1 requires existing Schwab-connected users to re-authorize once** so the new token carries the `readonly` scope — see the migration callout below. **v1.0.7 requires users who had previously customized an absolute-dollar sizing cap to re-set it as a percentage** (one-time blue banner on Settings → Trading Rules; migration drops the prior dollar value and defaults to 25%). **API consumers note for v1.0.8:** the `coverage` field on `CoveredCallLegBreakdown` and `DashboardOpenLeg` gains a third `Literal` value `"partial"` alongside `"covered"` and `"naked"` — exhaustive-match consumers must handle the third value. **Operator note for v1.0.9:** two new optional env vars — `AXIOM_API_TOKEN` and `AXIOM_DATASET` (default `regression-tool`) — enable an additional Axiom log sink when set; behavior is unchanged when unset. Operator setup in [`deploy/LOGGING.md`](https://github.com/ssandy33/regress/blob/main/deploy/LOGGING.md).
->
-> v1.1.1 is a point release on the v1.1 line and closes the **V1.1.1 — Stock Research polish** milestone ([#33](https://github.com/ssandy33/regress/milestone/33)), six issues ([#281](https://github.com/ssandy33/regress/issues/281), [#284](https://github.com/ssandy33/regress/issues/284), [#285](https://github.com/ssandy33/regress/issues/285), [#286](https://github.com/ssandy33/regress/issues/286), [#287](https://github.com/ssandy33/regress/issues/287), [#288](https://github.com/ssandy33/regress/issues/288)), one PR ([#289](https://github.com/ssandy33/regress/pull/289)) — picks up the v1.1.0 deferred follow-ups and the v1.0.10 Dependabot verify-and-close in one polish patch. v1.1.0 is the **first MINOR on the v1 line** and closes the **V1.1.0 — Stock Research page** milestone ([#32](https://github.com/ssandy33/regress/milestone/32)), its only issue [#280](https://github.com/ssandy33/regress/issues/280) (PR [#283](https://github.com/ssandy33/regress/pull/283)). v1.0.10 is a point release on the v1.0 line and closes the **V1.0.10 — Bug bundle** milestone ([#31](https://github.com/ssandy33/regress/milestone/31)), six issues ([#277](https://github.com/ssandy33/regress/issues/277), [#278](https://github.com/ssandy33/regress/issues/278), [#274](https://github.com/ssandy33/regress/issues/274), [#276](https://github.com/ssandy33/regress/issues/276), [#164](https://github.com/ssandy33/regress/issues/164), [#172](https://github.com/ssandy33/regress/issues/172)), one PR ([#279](https://github.com/ssandy33/regress/pull/279)). v1.0.9 is a point release on the v1.0 line and closes the **V1.0.9 — Backend observability (Axiom)** milestone ([#30](https://github.com/ssandy33/regress/milestone/30)), its only issue [#273](https://github.com/ssandy33/regress/issues/273) (PR [#275](https://github.com/ssandy33/regress/pull/275)). v1.0.8 is a point release on the v1.0 line and closes the **V1.0.8 — Dashboard panel polish** milestone ([#26](https://github.com/ssandy33/regress/milestone/26)), issues [#251](https://github.com/ssandy33/regress/issues/251), [#252](https://github.com/ssandy33/regress/issues/252), [#257](https://github.com/ssandy33/regress/issues/257), [#258](https://github.com/ssandy33/regress/issues/258), [#259](https://github.com/ssandy33/regress/issues/259) (PR [#260](https://github.com/ssandy33/regress/pull/260)). v1.0.7 is a point release on the v1.0 line and closes the **V1.0.7 — Per-position sizing cap** milestone ([#22](https://github.com/ssandy33/regress/milestone/22)), its only issue [#234](https://github.com/ssandy33/regress/issues/234) (PR [#256](https://github.com/ssandy33/regress/pull/256)). v1.0.6 is a point release on the v1.0 line and closes the **V1.0.6 — Open option legs panel enhancements** milestone ([#25](https://github.com/ssandy33/regress/milestone/25)), issues [#246](https://github.com/ssandy33/regress/issues/246), [#247](https://github.com/ssandy33/regress/issues/247), [#248](https://github.com/ssandy33/regress/issues/248), [#249](https://github.com/ssandy33/regress/issues/249) (PRs [#250](https://github.com/ssandy33/regress/pull/250), [#253](https://github.com/ssandy33/regress/pull/253), [#254](https://github.com/ssandy33/regress/pull/254), [#255](https://github.com/ssandy33/regress/pull/255)). v1.0.5 is a point release on the v1.0 line and closes the **V1.0.5 — Buy-to-close detail screen** milestone ([#24](https://github.com/ssandy33/regress/milestone/24)), its only issue [#244](https://github.com/ssandy33/regress/issues/244) (PR [#245](https://github.com/ssandy33/regress/pull/245)). v1.0.4 is a point release on the v1.0 line and closes the **V1.0.4 — Dashboard rule monitoring** milestone ([#23](https://github.com/ssandy33/regress/milestone/23)), issues [#240](https://github.com/ssandy33/regress/issues/240) (PRs [#241](https://github.com/ssandy33/regress/pull/241), [#242](https://github.com/ssandy33/regress/pull/242)). v1.0.3 is a point release on the v1.0 line and closes the **V1.0.3 — Recovery Plan bug fixes** milestone ([#20](https://github.com/ssandy33/regress/milestone/20)), issues [#207](https://github.com/ssandy33/regress/issues/207) and [#237](https://github.com/ssandy33/regress/issues/237). v1.0.2 is a point release on the v1.0 line and closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone (its only issue, [#235](https://github.com/ssandy33/regress/issues/235)). v1.0.1 is a P0 hotfix patch on the v1.0 line and closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) had none). v1.0.0 closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone. v0.5.8 closed the **V0.5.8** milestone. v0.5.7.2 closed the **V0.5.7.2** milestone. v0.5.7.1 closed the **V0.5.7.1** milestone. v0.5.7 closed the **V0.5.7** milestone. v0.5.6.3 closed the **V0.5.6.3** milestone. v0.5.6.2 closed the **V0.5.6.2** milestone. v0.5.6.1 closed **V0.5.6.1**. v0.5.6 closed the **V0.5.6** milestone. v0.5.4 closed the **V0.5.4 — Decision Dashboard** milestone. v0.5.3 closed the **V0.4 — Journal Reliability** milestone.
-
-## Versions at a glance
-
-| Version | Date | Summary | Action required |
-|---|---|---|---|
-| [Unreleased](#unreleased) | — | Tracked between releases | — |
-| [Platform: Contract v1 Wave 3](#platform-contract-v1-wave-3--2026-05-25--openapi-typescript-codegen--alias-pattern--2-router-families-migrated) | 2026-05-25 | **Platform-lane methodology infrastructure — no SemVer tag. Closes [milestone #28 — Contract v1](https://github.com/ssandy33/regress/milestone/28) — Contract v1 architecturally complete.** Wave 3 of 3 in Contract v1, anchored to [PRD #262](https://github.com/ssandy33/regress/discussions/262). `openapi-typescript@^7` codegen produces `frontend/api/generated/types.ts` (5,533 LOC, 53 paths). 14 JSDoc `@typedef` aliases in `frontend/api/types.js`. Migrated `positions` (9 functions) + `regression` (4 functions) families in `frontend/api/client.js` — JSDoc-only edits, zero behavior changes. New `Frontend types drift check` CI step inside `Frontend checks (lint + build)`. 9 router families remain unmigrated (JIT per PRD #262 R-5). Closes #306 + #307 (PR #317, merge `d07459f`). Wave 2.5 punch-list retargeted to new [milestone #35](https://github.com/ssandy33/regress/milestone/35). `contract-v1-shipped` `git log` bookmark applied. | Contributors regen `types.ts` via `npm run types:regen` on route changes |
-| [Platform: Contract v1 Wave 2](#platform-contract-v1-wave-2--2026-05-24--schemathesis-contract-test-suite) | 2026-05-24 | **Platform-lane methodology infrastructure — no SemVer tag.** Second Wave of [milestone #28 — Contract v1](https://github.com/ssandy33/regress/milestone/28). Schemathesis contract test suite at `backend/tests/contract/` — 24 passed / 40 skipped / 0 failed (~5s). `DAY_1_EXCLUSIONS` (40 endpoints) filed as 5 grouped Wave 2.5 sub-issues ([#311](https://github.com/ssandy33/regress/issues/311) – [#315](https://github.com/ssandy33/regress/issues/315)). Deterministic Hypothesis (`derandomize=True`); `tenacity>=9.1.2,<10` dep bump for Schemathesis 4.x. Closes #305 (PR #310, merge `e87561c`). Wave 3 ([#306](https://github.com/ssandy33/regress/issues/306), [#307](https://github.com/ssandy33/regress/issues/307)) unblocked. | — |
-| [Platform: Contract v1 Wave 1](#platform-contract-v1-wave-1--2026-05-24--openapi-snapshot--ci-drift--claudemd) | 2026-05-24 | **Platform-lane methodology infrastructure — no SemVer tag.** First Wave of [milestone #28 — Contract v1](https://github.com/ssandy33/regress/milestone/28). Commits `backend/openapi/openapi.json` (53 paths) as a deterministic snapshot artifact + `python -m openapi.regen` regen script + `OpenAPI drift check` CI step inside the `backend-unit` job (fails PRs whose route shapes drift from the committed snapshot) + CLAUDE.md API Contract section flipped from interim discipline to real conventions. Wave 1 of 3 in Contract v1 ([#28](https://github.com/ssandy33/regress/milestone/28)). Closes #302 #304 ([#303](https://github.com/ssandy33/regress/issues/303) closed manually post-merge), PR #309. Contributor heads-up: changing a route shape now requires `python -m openapi.regen` from `backend/` — CI enforces it. | Contributors regen snapshot on route changes |
-| [1.2.0](#120--2026-05-24--per-trade-entry-rule-compliance--quality-v1-ga) | 2026-05-24 | **First MINOR on the v1.2 line — Per-trade entry-rule compliance + Quality v1 GA.** New `GET /api/okrs/entry-compliance/{summary,trades}` endpoints (KR-5 producer side) + optional `_hint` fields on journal-entry form + new `trade_entry_compliance` table (cascade-deleted with positions). Classifier upgrade: per-test heuristic replaces file-level classification; bounded rolling window. **TDD pilot retrospective complete** — Red→Green→Refactor methodology no longer experimental. **Closes [milestone #27 — Quality v1 (TDD Adoption + Test Pyramid)](https://github.com/ssandy33/regress/milestone/27) — Quality v1 GA.** Internal endpoints (response_model enforced). Closes #160 #271 #298 (PR #301). Known follow-up: `check_tdd_red` gate false-positive on multiline string fixtures. KR-5 consumer-side hand-off in #157. | — |
-| [Platform: Quality v1 Wave 3](#platform-quality-v1-wave-3--2026-05-24--tdd-methodology-pilot--classifier-per-test-heuristic) | 2026-05-24 | **Platform-lane methodology pilot — bundled into v1.2.0's SemVer tag.** TDD methodology pilot (Red→Green→Refactor exercised end-to-end on the entry-compliance feature, #271) + classifier per-test heuristic upgrade (#298 — deferred from Wave 1 Phase 5.5). Wave 3 of 3 in Quality v1 ([#27](https://github.com/ssandy33/regress/milestone/27)). Closes the Quality v1 milestone — **Quality v1 GA**. `git log` bookmark: `quality-v1-shipped`. | — |
-| [Platform: Quality v1 Wave 1](#platform-quality-v1-wave-1--2026-05-23--tdd-test-pyramid-foundation) | 2026-05-23 | **Platform-lane methodology shift — no SemVer tag.** TDD test pyramid foundation: `unit`/`integration` pytest markers, classifier (`backend/scripts/classify_tests.py`), three-job CI matrix, ~78 backend test files tagged. Branch protection on `main` updated to require unit + integration + frontend lint/build; Playwright shakedown non-blocking for 48h through 2026-05-25. Wave 1 of 3 in Quality v1 milestone ([#27](https://github.com/ssandy33/regress/milestone/27)). Closes #265 #266 #267 (PR #296). Sets the precedent for future Platform-lane Changelog entries — see [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning). | — |
-| [1.1.1](#111--2026-05-23--stock-research-polish) | 2026-05-23 | **Patch release.** Restores all 6 sections of the v1.1.0 research page. Fixes Schwab `pricehistory` missing `periodType=year` (Sections B/C/E broken) + 4xx-retry waste (#286), yfinance CookieCache permission denied in Docker (env-var-driven `YFINANCE_CACHE_DIR`) (#287), yfinance 429 → JSONDecodeError now classified + friendlier Section A/D copy (#288). Cache helper dedup to `research_cache_utils.py` (#284). RegressionInsightCard explicit `unknown` factor bucket (#285). postcss Dependabot verify-and-close (#281). (closes V1.1.1 milestone) | — |
-| [1.1.0](#110--2026-05-23--per-position-stock-research-page) | 2026-05-23 | **First MINOR on the v1 line.** Per-position Stock Research page wired to the dashboard `Review →` CTA (`/positions/{id}/review`). Six sections: business snapshot, 1Y price chart with cost-basis overlay, financial scorecard, regression decomposition with plain-English summary, recent earnings, persistent thesis editor. 5 new backend endpoints (NFR-6 structured logging). New `position_notes` table auto-created on startup. New Python dep `yfinance>=0.2.50` (first yfinance dep). Visible behavior change: dashboard `Review →` routes to a new page. (closes V1.1.0 milestone) | API: dashboard `Review →` destination changed |
-| [1.0.10](#1010--2026-05-22--bug-bundle) | 2026-05-22 | **Point release.** Six-issue bug bundle. Dashboard Schwab pill downgrades on live-call failure (#277). `/api/health` exposes Axiom logger queue depth + drop count + last-flush-error (#274). KPI zero-state renders `$0` not `+$0.00` per spec (#172). `large_loser` action subject double-space fixed (#164). `compute_min_cc_strike` log spam silenced — warns only on negative shares (#278). 13 Dependabot vulns closed via `next 16.2.4 → 16.2.6` (1× SSRF + 4× middleware/proxy-bypass class + 8 transitive) (#276). Forward note: Next 17 will rename the `middleware` file convention to `proxy`; build surfaces the deprecation warning. (closes V1.0.10 milestone) | — |
-| [1.0.9](#109--2026-05-22--axiom-centralized-logging) | 2026-05-22 | **Point release.** Optional Axiom log sink for the backend, gated on `AXIOM_API_TOKEN` (with `AXIOM_DATASET` override, default `regression-tool`). Every Python `logging` event ships to Axiom in addition to today's JSON-to-stdout sink. When unset, behavior is byte-for-byte identical to today — no handler attached, no worker thread, no HTTP client. Loki/Grafana stack untouched (additive). Closes the local-dev observability gap exposed during the 2026-05-20 Schwab silent-failure triage. Pattern adapted from sibling ado-pulse project; no new dependencies (uses already-pinned `httpx`). New operator doc `deploy/LOGGING.md`. (closes V1.0.9 milestone) | None when env vars unset; set `AXIOM_API_TOKEN` to enable |
-| [1.0.8](#108--2026-05-20--dashboard-panel-polish) | 2026-05-20 | **Point release.** Polishes two dashboard surfaces. **Rejected Strikes panel:** default sort `failure_count_asc` (closest-to-passing first), per-rule summary band, one-rule-away highlight (#257); first popover primitive in the codebase — "Relax to X" preview, chip-anchored, ~280 LOC roll-your-own, no new deps (#258); collapse-by-default for rows failing ≥3 rules with a single global expand toggle (#259). **Open option legs panel** (v1.0.6 carry-overs cleared): partial-coverage tri-state — new `coverage="partial"` for `shares < quantity × 100` (#251); `DashboardOpenLeg.quantity` exposed so degraded-path Credit Received scales for `quantity > 1` (#252). Side-quest fix: pre-existing rule-family regex bug truncating `fails_10pct_rule` at the digit, repaired in W-A. Five issues, one PR (#260). Reused v1.0.7's parallel-execution methodology compressed to 5 workers; ~75 min wall-clock plan→PR. (closes V1.0.8 milestone) | API: handle `coverage="partial"` |
-| [1.0.7](#107--2026-05-20--per-position-sizing-cap) | 2026-05-20 | **Point release.** Per-position sizing cap is now a **percentage of total trading capital** (replaces absolute-dollar field), resolved live against the connected Schwab account's net-liquidation value (#234). Settings → Trading Rules surfaces a live `= $X,XXX of $YY,YYY` line, 4 status variants (`ok`/`disconnected`/`expired`/`error`), a manual **Refresh** button, and a multi-account selector. Recovery engine consumes the resolved $ value (cap-unenforceable assumption surfaced when capital unavailable per PRD #209 §6.2). One-time blue migration banner on first post-upgrade load. **Ships CHAIN-UNVERIFIED** — Schwab `liquidationValue` candidate-key chain is unverified vs a live response; failure mode is graceful (no silent corruption). (closes V1.0.7 milestone) | Re-set sizing cap as % + post-tag Schwab verify |
-| [1.0.6](#106--2026-05-19--open-option-legs-panel-enhancements) | 2026-05-19 | **Point release.** Themed pass over the dashboard "Open option legs" panel: new covered-call decision screen (`/positions/[id]/covered-call`) with combined stock + option P&L and if-assigned projection (#247); Covered / Naked coverage badge + dollar P&L on every leg row (#246); urgency-aware DTE pill replaces the retired Upcoming expirations panel (#248); aligned profit-take / buy-to-close vocabulary, `Inspect rule →` → `Review buy-to-close →` (#249) (closes V1.0.6 milestone) | — |
-| [1.0.5](#105--2026-05-19--buy-to-close-detail-screen) | 2026-05-19 | **Point release.** Dedicated per-leg buy-to-close detail screen (new route `/positions/[id]/legs/[legId]/btc`) with the rule audit + BTC economics; fixes the dead "Inspect rule →" CTA shipped in v1.0.4; repoints the action-card CTAs to the new screen; adds a journal close-leg pre-fill (closes V1.0.5 milestone) | — |
-| [1.0.4](#104--2026-05-19--dashboard-rule-monitoring) | 2026-05-19 | **Point release.** Wires the Trading Rules Layer ManagementTriggers (§R6) into the dashboard — a per-leg rule monitor in the Open option legs table (new `ACTION` verdict column, expandable inspect-rules row) plus two driven action cards; also lights up the `% CAPT` profit-target signal (closes V1.0.4 milestone) | — |
-| [1.0.3](#103--2026-05-19--recovery-plan-bug-fixes) | 2026-05-19 | **Point release.** Two recovery-page bug fixes: average-down path now shows a deterministic months-to-breakeven projection (was always blank); "Set target yield →" CTA now resolves to a new Settings → Trading Objectives tab, un-suppressing the Sell & redeploy path (closes V1.0.3 milestone) | — |
-| [1.0.2](#102--2026-05-18--recovery-page-honors-the-trading-rules-layer) | 2026-05-18 | **Point release.** Recovery Plan page now honors `rules_config` — flag gate reads `risk.loss_review_threshold_pct` instead of a hardcoded −5%, sizing cap re-attributed to Trading Rules (closes V1.0.2 milestone). **Behavior change: fewer positions show a recovery plan on default rules.** | — |
-| [1.0.1](#101--2026-05-18--hotfix-force-dynamic-rendering-restores-production-dashboard) | 2026-05-18 | **P0 hotfix.** Forces dynamic rendering so v1.0.0's nonce CSP reaches inline hydration scripts — restores the production dashboard, which never loaded after v1.0.0 | — |
-| [1.0.0](#100--2026-05-17--trading-rules-layer--ship-ready-hardening) | 2026-05-17 | **First production-intended release.** Trading Rules Layer — one configurable `rules_config` every engine reads from — plus ship-ready hardening (nonce CSP, deployment docs, security tests) (closes V1.0 milestone) | — |
-| [0.5.8](#058--2026-05-16--recovery-plan-engine) | 2026-05-16 | Recovery Plan engine — deterministic 4-path comparison + rules-based "best fit" recommendation for underwater positions (closes V0.5.8 milestone) | — |
-| [0.5.7.2](#0572--2026-05-14--schwab-token-expiring-threshold-fix) | 2026-05-14 | Schwab token-expiring threshold fix — banner + P1 card no longer fire for fresh 7-day tokens (closes V0.5.7.2 milestone) | — |
-| [0.5.7.1](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) | 2026-05-14 | Schwab OAuth scope=readonly hotfix — restores `/transactions` import after week-long P0 outage (closes V0.5.7.1 milestone) | Re-authorize Schwab |
-| [0.5.7](#057--2026-05-14--options-scanner-education-layer) | 2026-05-14 | Options Scanner education layer (Phase A) — strategy primer, column tooltips, expandable strike row, humanized rejected strikes (closes V0.5.7 milestone) | — |
-| [0.5.6.3](#0563--2026-05-13--dev-tooling-storybook--design-artifacts) | 2026-05-13 | Dev-tooling only — Storybook 10 infrastructure + Phase 1.5 design artifacts for V0.5.7 scanner education (closes V0.5.6.3 milestone) | — |
-| [0.5.6.2](#0562--2026-05-13--cost-basis-rounding-hotfix) | 2026-05-13 | Cost basis rounding hotfix — per-share `cost_basis` URL param rounded to 4 decimals (closes V0.5.6.2 milestone) | — |
-| [0.5.6.1](#0561--2026-05-13--cost-basis-pre-fill-hotfix) | 2026-05-13 | Cost basis pre-fill hotfix — `cc_candidate` href emits per-share basis (closes V0.5.6.1 milestone) | — |
-| [0.5.6](#056--2026-05-13--cost-basis-accuracy) | 2026-05-13 | Cost basis accuracy — net assignment premium, preserve gross premium on Schwab import (closes V0.5.6 milestone) | Reconcile (+ re-import) |
-| [0.5.5](#055--2026-05-13--options-scanner-url-pre-fill) | 2026-05-13 | Options Scanner URL pre-fill — ticker/strategy/sharesHeld/costBasis from query params (retroactively tagged from commit `46fb675`) | — |
-| [0.5.4](#054--2026-05-12--decision-dashboard) | 2026-05-12 | Decision Dashboard — Next Actions, 7-tile KPI row, Data Readiness Banner, card upgrades (closes V0.5.4 milestone) | — |
-| [0.5.3](#053--2026-05-09) | 2026-05-09 | Real resolution overwrites synthetic calendar stamp (closes V0.4 milestone) | Reconcile |
-| [0.5.2](#052--2026-05-09) | 2026-05-09 | Reconcile Journal action in Settings (UI surface for existing CLI) | — |
-| [0.5.1](#051--2026-05-09) | 2026-05-09 | Persist `Trade.closed_at` on consumed legs (zombie-leg fix) | Reconcile |
-| [0.5.0](#050--2026-05-09) | 2026-05-09 | CSV import, position lifecycle, data-management UI, derived labels | Reconcile |
-| [0.4.2](#042--2026-05-06--schwab-import-fix) | 2026-05-06 | Schwab Import Fix (P0: 0-trade imports) | — |
-| [0.4.1](#041--2026-05-05--dark-mode-toggle-fix) | 2026-05-05 | Dark Mode Toggle Fix | — |
-| [0.4.0](#040--2026-05-05--unified-dashboard) | 2026-05-05 | Unified Dashboard at `/dashboard` | — |
-| [0.3.2](#032--2026-05-05--dependency-updates--schwab-fixes) | 2026-05-05 | Dependency Updates & Schwab Fixes | — |
-| [0.3.1](#031--2026-03-22--deploy--observability-fixes) | 2026-03-22 | Deploy & Observability Fixes | — |
-| [0.3.0](#030--2026-03-22--observability-loki--grafana-log-aggregation) | 2026-03-22 | Observability: Loki + Grafana log aggregation | New env vars + Loki plugin |
-| [0.2.0](#020--2026-03-22--bug-fixes--code-quality) | 2026-03-22 | Bug Fixes & Code Quality | — |
-| [0.1.1](#011--2026-03-22--bug-fixes) | 2026-03-22 | First tagged release — bug fixes | — |
-
-### Migration required
-
-- [**v1.0.7**](#107--2026-05-20--per-position-sizing-cap) — users who had previously customized an absolute-dollar per-position sizing cap must **re-set it as a percentage** on Settings → Trading Rules. A one-time blue informational banner explains this on first post-upgrade load (dismissible; dismissal persists). The `rules_config` v1→v2 migration drops the prior dollar value and defaults to **25%** — no honest dollar→percentage conversion exists without knowing account size at migration time. Also: this release ships **CHAIN-UNVERIFIED** — see the post-tag Schwab verification checklist in the [v1.0.7 release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.7).
-- [**v0.5.7.1**](#0571--2026-05-14--schwab-oauth-scopereadonly-hotfix) — existing Schwab-connected users must **re-authorize once** so the new token carries the `readonly` scope. Tokens minted before this release will continue to return empty `/transactions` responses. Re-authorize from Settings → Schwab.
-- [**v0.5.3**](#053--2026-05-09) — run `make reconcile-positions ARGS=--apply` (or Settings → Reconcile Journal) to refresh any leg whose synthetic calendar `closed_at` was masking a real resolving trade. No-op if you've already reconciled after [#136](https://github.com/ssandy33/regress/pull/136) / [#137](https://github.com/ssandy33/regress/pull/137) and have no stuck synthetic stamps.
-- [**v0.5.1**](#051--2026-05-09) — run `make reconcile-positions ARGS=--apply` to re-stamp `Trade.closed_at` on legs closed before this fix.
-- [**v0.5.0**](#050--2026-05-09) — run `make reconcile-positions ARGS=--apply` to re-derive position labels and recompute lifecycle state.
-- [**v0.3.0**](#030--2026-03-22--observability-loki--grafana-log-aggregation) — install the Loki Docker plugin and set `GRAFANA_ADMIN_PASSWORD` before deploying.
+- **[v1.0.7](https://github.com/ssandy33/regress/releases/tag/v1.0.7)** — users who had previously customized an absolute-dollar per-position sizing cap must **re-set it as a percentage** on Settings → Trading Rules. A one-time blue informational banner explains this on first post-upgrade load (dismissible; dismissal persists). The `rules_config` v1→v2 migration drops the prior dollar value and defaults to **25%** — no honest dollar→percentage conversion exists without knowing account size at migration time. Also: this release ships **CHAIN-UNVERIFIED** — see the post-tag Schwab verification checklist in the [v1.0.7 release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.7).
+- **[v0.5.7.1](https://github.com/ssandy33/regress/releases/tag/v0.5.7.1)** — existing Schwab-connected users must **re-authorize once** so the new token carries the `readonly` scope. Tokens minted before this release will continue to return empty `/transactions` responses. Re-authorize from Settings → Schwab.
+- **[v0.5.3](https://github.com/ssandy33/regress/releases/tag/v0.5.3)** — run `make reconcile-positions ARGS=--apply` (or Settings → Reconcile Journal) to refresh any leg whose synthetic calendar `closed_at` was masking a real resolving trade. No-op if you've already reconciled after [#136](https://github.com/ssandy33/regress/pull/136) / [#137](https://github.com/ssandy33/regress/pull/137) and have no stuck synthetic stamps.
+- **[v0.5.1](https://github.com/ssandy33/regress/releases/tag/v0.5.1)** — run `make reconcile-positions ARGS=--apply` to re-stamp `Trade.closed_at` on legs closed before this fix.
+- **[v0.5.0](https://github.com/ssandy33/regress/releases/tag/v0.5.0)** — run `make reconcile-positions ARGS=--apply` to re-derive position labels and recompute lifecycle state.
+- **[v0.3.0](https://github.com/ssandy33/regress/releases/tag/v0.3.0)** — install the Loki Docker plugin and set `GRAFANA_ADMIN_PASSWORD` before deploying.
 
 ---
 
-## [Unreleased]
-
-_No changes pending. New PRs land under the relevant subsection below until the next release._
-
-### Added
-
-### Changed
-
-### Fixed
-
-### Removed
-
-### Security
-
----
-
-## Platform: Contract v1 Wave 3 — 2026-05-25 — openapi-typescript codegen + alias pattern + 2 router families migrated
+## Platform: Contract v1 Wave 3 — openapi-typescript codegen + alias pattern + 2 router families migrated (2026-05-25)
 
 **Platform-lane methodology infrastructure — no SemVer tag** per the Roadmap's [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) section. **Closes [milestone #28 — Contract v1 — OpenAPI as Source of Truth](https://github.com/ssandy33/regress/milestone/28).** Wave 3 of 3, anchored to [PRD #262](https://github.com/ssandy33/regress/discussions/262). The user-facing payoff of Contract v1: the frontend now consumes the OpenAPI snapshot as typed responses with IDE autocomplete and a CI drift gate. Single integration branch (`feat/contract-v1-wave-3`), single PR ([#317](https://github.com/ssandy33/regress/pull/317), merge commit [`d07459f`](https://github.com/ssandy33/regress/commit/d07459f8d42636edab3e980d2b49c557bd8ff7ba)), closes [#306](https://github.com/ssandy33/regress/issues/306) + [#307](https://github.com/ssandy33/regress/issues/307) (#307 closed manually post-merge per multi-issue squash auto-close non-determinism).
 
@@ -122,7 +39,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 ---
 
-## Platform: Contract v1 Wave 2 — 2026-05-24 — Schemathesis contract test suite
+## Platform: Contract v1 Wave 2 — Schemathesis contract test suite (2026-05-24)
 
 **Platform-lane methodology infrastructure — no SemVer tag** per the Roadmap's [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) section. Wave 2 of 3 in **Contract v1 — OpenAPI as Source of Truth** milestone ([#28](https://github.com/ssandy33/regress/milestone/28)). Wires the committed OpenAPI snapshot (Wave 1) into a runtime contract test suite: Schemathesis loads `backend/openapi/openapi.json`, generates Hypothesis examples for every documented operation, and asserts the live FastAPI app's responses conform to the declared status codes + schemas. Single integration branch (`feat/contract-v1-wave-2`), single-issue PR ([#310](https://github.com/ssandy33/regress/pull/310), merge commit [`e87561c`](https://github.com/ssandy33/regress/commit/e87561c3fe32528a393b04e3246371d06d0001b4)), closes [#305](https://github.com/ssandy33/regress/issues/305).
 
@@ -145,7 +62,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 ---
 
-## Platform: Contract v1 Wave 1 — 2026-05-24 — OpenAPI snapshot + CI drift + CLAUDE.md
+## Platform: Contract v1 Wave 1 — OpenAPI snapshot + CI drift + CLAUDE.md (2026-05-24)
 
 **Platform-lane methodology infrastructure — no SemVer tag** per the Roadmap's [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) section, following the precedent set by Quality v1 Wave 1 (2026-05-23). Contract v1 ships the OpenAPI snapshot as the canonical source of truth for the backend's API surface: a committed JSON artifact, a deterministic regen script, and a CI step that fails PRs whose route shapes drift from the committed copy. Wave 1 of 3 in **Contract v1 — OpenAPI as Source of Truth** milestone ([#28](https://github.com/ssandy33/regress/milestone/28)), three issues closed ([#302](https://github.com/ssandy33/regress/issues/302), [#303](https://github.com/ssandy33/regress/issues/303), [#304](https://github.com/ssandy33/regress/issues/304)), one PR ([#309](https://github.com/ssandy33/regress/pull/309), merge commit [`55c9166`](https://github.com/ssandy33/regress/commit/55c916617b1f31058edd20bd36e863f7ae6a29e0)). Anchor PRD: [Discussion #262](https://github.com/ssandy33/regress/discussions/262). Single integration branch (`feat/contract-v1-wave-1`); CodeRabbit Phase 5.5 returned zero comments — clean review on the first pass. Waves 2 ([#305](https://github.com/ssandy33/regress/issues/305) Schemathesis contract tests) and 3 ([#306](https://github.com/ssandy33/regress/issues/306) `openapi-typescript` codegen + [#307](https://github.com/ssandy33/regress/issues/307) frontend migration) remain.
 
@@ -175,7 +92,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 ---
 
-## [1.2.0] — 2026-05-24 — Per-trade entry-rule compliance + Quality v1 GA
+## v1.2.0 — Per-trade entry-rule compliance + Quality v1 GA (2026-05-24)
 
 **First MINOR on the v1.2 line.** Per-trade entry-rule compliance API ships the producer side of KR-5 (closes [#160](https://github.com/ssandy33/regress/issues/160)) and bundles two Platform-lane Wave-3 issues: the TDD methodology pilot retrospective (closes [#271](https://github.com/ssandy33/regress/issues/271)) and the classifier per-test heuristic upgrade (closes [#298](https://github.com/ssandy33/regress/issues/298), deferred from Wave 1's Phase 5.5 triage). This release also **closes [milestone #27 — Quality v1 (TDD Adoption + Test Pyramid)](https://github.com/ssandy33/regress/milestone/27) — Quality v1 GA**: the TDD methodology + test pyramid are now standard practice, not experimental. Phase 5 reviewers check test-coverage conformance during code review going forward. Single PR ([#301](https://github.com/ssandy33/regress/pull/301)), squash-merged on 2026-05-24, merge commit [`d189885`](https://github.com/ssandy33/regress/commit/d1898857d327983789bdedd65f57f4981952ea97). #160 is part of [milestone #9 — V-future OKR Scorecard (rescoped from V1.1)](https://github.com/ssandy33/regress/milestone/9), which stays open — other OKR Scorecard issues remain. CodeRabbit Phase 5.5 triage applied 9 fixes pre-merge: cascade-delete semantics on `trade_entry_compliance`, hint-field validation, ADR [#292](https://github.com/ssandy33/regress/discussions/292) logging compliance (event names + `extra={}` vocabulary), single bounded rolling window in the classifier, unused-logger removal, DB-backed-test reclassification, and narrow exception types where `Exception` was overbroad.
 
@@ -206,7 +123,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 ---
 
-## Platform: Quality v1 Wave 3 — 2026-05-24 — TDD methodology pilot + classifier per-test heuristic
+## Platform: Quality v1 Wave 3 — TDD methodology pilot + classifier per-test heuristic (2026-05-24)
 
 **Platform-lane methodology pilot — bundled into v1.2.0's SemVer tag** rather than shipping unannounced; the user-visible compliance feature ([#160](https://github.com/ssandy33/regress/issues/160)) shares the same release and the Wave-3 work is documented inline above. Wave 3 of 3 in **Quality v1 — TDD Adoption + Test Pyramid** ([#27](https://github.com/ssandy33/regress/milestone/27)). Two issues closed ([#271](https://github.com/ssandy33/regress/issues/271), [#298](https://github.com/ssandy33/regress/issues/298)), bundled into PR [#301](https://github.com/ssandy33/regress/pull/301), merge commit [`d189885`](https://github.com/ssandy33/regress/commit/d1898857d327983789bdedd65f57f4981952ea97). Anchor PRD: [Discussion #261](https://github.com/ssandy33/regress/discussions/261).
 
@@ -225,7 +142,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 ---
 
-## Platform: Quality v1 Wave 1 — 2026-05-23 — TDD test pyramid foundation
+## Platform: Quality v1 Wave 1 — TDD test pyramid foundation (2026-05-23)
 
 **Platform-lane methodology shift — no SemVer tag** per the Roadmap's [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) section. Quality v1 and Contract v1 are internal methodology / tooling milestones — zero API-surface change, zero schema change, zero deployed behavior change — so they ship without burning a SemVer event. This is the first such ship and sets the precedent: Platform-lane releases get a Changelog entry headed `Platform: <Milestone> Wave <N>`, no `vX.Y.Z` tag, no GitHub Release, milestone stays open until all waves close. Wave 1 of 3 in **Quality v1 — TDD Adoption + Test Pyramid** milestone ([#27](https://github.com/ssandy33/regress/milestone/27)), three issues closed ([#265](https://github.com/ssandy33/regress/issues/265), [#266](https://github.com/ssandy33/regress/issues/266), [#267](https://github.com/ssandy33/regress/issues/267)), one PR ([#296](https://github.com/ssandy33/regress/pull/296), merge commit [`566b666`](https://github.com/ssandy33/regress/commit/566b6663e6e1909982d0d30cd5bd0e85c626caad)). Anchor PRD: [Discussion #261](https://github.com/ssandy33/regress/discussions/261). Built via a 3-worker parallel DAG off `feat/quality-v1-wave-1` + Phase 5.5 CodeRabbit triage + 2 hot-fixes on the integration branch. Waves 2 ([#268](https://github.com/ssandy33/regress/issues/268), [#269](https://github.com/ssandy33/regress/issues/269), [#270](https://github.com/ssandy33/regress/issues/270)) and 3 ([#271](https://github.com/ssandy33/regress/issues/271)) remain.
 
@@ -246,7 +163,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 ---
 
-## [1.1.1] — 2026-05-23 — Stock Research polish
+## v1.1.1 — Stock Research polish (2026-05-23)
 
 **Patch release on the v1.1 line.** Restores all 6 sections of the v1.1.0 research page to working order after first-real-world-load triage revealed three stacked upstream-data bugs, plus three deferred CodeRabbit-triage follow-ups from v1.1.0. Closes the **V1.1.1 — Stock Research polish** milestone ([#33](https://github.com/ssandy33/regress/milestone/33)), six issues ([#281](https://github.com/ssandy33/regress/issues/281), [#284](https://github.com/ssandy33/regress/issues/284), [#285](https://github.com/ssandy33/regress/issues/285), [#286](https://github.com/ssandy33/regress/issues/286), [#287](https://github.com/ssandy33/regress/issues/287), [#288](https://github.com/ssandy33/regress/issues/288)), one PR ([#289](https://github.com/ssandy33/regress/pull/289)). Built with the parallel-execution methodology — 3 disjoint-surface workers off `feat/v1.1.1` + an orchestrator-verified Dependabot close.
 
@@ -271,7 +188,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 [Release notes](https://github.com/ssandy33/regress/releases/tag/v1.1.1) · [Compare to v1.1.0](https://github.com/ssandy33/regress/compare/v1.1.0...v1.1.1)
 
-## [1.1.0] — 2026-05-23 — Per-position Stock Research page
+## v1.1.0 — Per-position Stock Research page (2026-05-23)
 
 **First MINOR on the v1 line.** The dashboard's `Review →` CTA now lands on a real per-position research page at `/positions/{id}/review` instead of the generic trade journal. Six purpose-built sections give operators the context to decide roll / close / hold without leaving the app. Closes the **V1.1.0 — Stock Research page** milestone ([#32](https://github.com/ssandy33/regress/milestone/32)), its only issue [#280](https://github.com/ssandy33/regress/issues/280) (PR [#283](https://github.com/ssandy33/regress/pull/283)). PRD: [Discussion #282](https://github.com/ssandy33/regress/discussions/282).
 
@@ -326,7 +243,7 @@ _No changes pending. New PRs land under the relevant subsection below until the 
 
 ---
 
-## [1.0.10] — 2026-05-22 — Bug bundle
+## v1.0.10 — Bug bundle (2026-05-22)
 
 **Point release on the v1.0 line.** Six-issue bug bundle: dashboard, journal, observability, and dependency-security surfaces. Closes the **V1.0.10 — Bug bundle** milestone ([#31](https://github.com/ssandy33/regress/milestone/31)) — issues [#277](https://github.com/ssandy33/regress/issues/277), [#278](https://github.com/ssandy33/regress/issues/278), [#274](https://github.com/ssandy33/regress/issues/274), [#276](https://github.com/ssandy33/regress/issues/276), [#164](https://github.com/ssandy33/regress/issues/164), [#172](https://github.com/ssandy33/regress/issues/172). One PR ([#279](https://github.com/ssandy33/regress/pull/279)).
 
@@ -366,7 +283,7 @@ Next 17 will rename the `middleware` file convention to `proxy`; v1.0.10's build
 
 ---
 
-## [1.0.9] — 2026-05-22 — Axiom centralized logging
+## v1.0.9 — Axiom centralized logging (2026-05-22)
 
 **Point release on the v1.0 line.** Adds an optional Axiom log sink to the backend, additive alongside today's JSON-to-stdout `StreamHandler`. Closes the **V1.0.9 — Backend observability (Axiom)** milestone ([#30](https://github.com/ssandy33/regress/milestone/30)). One issue, one PR ([#275](https://github.com/ssandy33/regress/pull/275)).
 
@@ -406,7 +323,7 @@ Unset `AXIOM_API_TOKEN` in `.env` and run `docker compose up -d --no-deps backen
 
 ---
 
-## [1.0.8] — 2026-05-20 — Dashboard panel polish
+## v1.0.8 — Dashboard panel polish (2026-05-20)
 
 **Point release on the v1.0 line.** Polishes two dashboard surfaces — the Rejected Strikes panel and the Open option legs panel — and clears the two carry-over follow-ups from v1.0.6. Closes the **V1.0.8 — Dashboard panel polish** milestone ([#26](https://github.com/ssandy33/regress/milestone/26)). Five issues, one PR ([#260](https://github.com/ssandy33/regress/pull/260)).
 
@@ -453,7 +370,7 @@ Unset `AXIOM_API_TOKEN` in `.env` and run `docker compose up -d --no-deps backen
 
 ---
 
-## [1.0.7] — 2026-05-20 — Per-position sizing cap
+## v1.0.7 — Per-position sizing cap (2026-05-20)
 
 **Point release on the v1.0 line.** Replaces the per-position sizing cap from an absolute dollar amount with a **percentage of total trading capital**, resolved live against the connected Schwab account's net-liquidation value. Closes the **V1.0.7 — Per-position sizing cap** milestone ([#22](https://github.com/ssandy33/regress/milestone/22)). Single-issue release — [#234](https://github.com/ssandy33/regress/issues/234), shipped in one PR ([#256](https://github.com/ssandy33/regress/pull/256)).
 
@@ -499,7 +416,7 @@ Unset `AXIOM_API_TOKEN` in `.env` and run `docker compose up -d --no-deps backen
 
 ---
 
-## [1.0.6] — 2026-05-19 — Open option legs panel enhancements
+## v1.0.6 — Open option legs panel enhancements (2026-05-19)
 
 **Point release on the v1.0 line.** A themed pass over the dashboard "Open option legs" panel that sharpens the trader's at-a-glance read on every open option leg. Closes the **V1.0.6 — Open option legs panel enhancements** milestone ([#25](https://github.com/ssandy33/regress/milestone/25)). Delivered across four PRs ([#250](https://github.com/ssandy33/regress/pull/250), [#253](https://github.com/ssandy33/regress/pull/253), [#254](https://github.com/ssandy33/regress/pull/254), [#255](https://github.com/ssandy33/regress/pull/255)).
 
@@ -545,7 +462,7 @@ Two narrow improvements were carved out during review and tracked as separate fo
 
 ---
 
-## [1.0.5] — 2026-05-19 — Buy-to-close detail screen
+## v1.0.5 — Buy-to-close detail screen (2026-05-19)
 
 **Point release on the v1.0 line.** Adds a dedicated per-leg buy-to-close (BTC) decision screen and fixes the dead "Inspect rule →" CTA shipped in v1.0.4. Closes the **V1.0.5 — Buy-to-close detail screen** milestone ([#24](https://github.com/ssandy33/regress/milestone/24)), its only issue [#244](https://github.com/ssandy33/regress/issues/244), delivered in PR [#245](https://github.com/ssandy33/regress/pull/245).
 
@@ -580,7 +497,7 @@ Two narrow improvements were carved out during review and tracked as separate fo
 
 ---
 
-## [1.0.4] — 2026-05-19 — Dashboard rule monitoring
+## v1.0.4 — Dashboard rule monitoring (2026-05-19)
 
 **Point release on the v1.0 line.** Wires the Trading Rules Layer ManagementTriggers (§R6) into the dashboard — a per-leg rule monitor in the Open option legs table plus driven action cards. Closes the **V1.0.4 — Dashboard rule monitoring** milestone ([#23](https://github.com/ssandy33/regress/milestone/23)). Delivered across two PRs (#241, #242).
 
@@ -606,7 +523,7 @@ Two narrow improvements were carved out during review and tracked as separate fo
 
 ---
 
-## [1.0.3] — 2026-05-19 — Recovery Plan bug fixes
+## v1.0.3 — Recovery Plan bug fixes (2026-05-19)
 
 **Point release on the v1.0 line.** Two production defects on the Recovery Plan page, found by the product owner — release-carried bug fixes with no anchoring PRD, per the [SDLC](SDLC) model. Closes the **V1.0.3 — Recovery Plan bug fixes** milestone ([#20](https://github.com/ssandy33/regress/milestone/20)), whose issues were [#207](https://github.com/ssandy33/regress/issues/207) and [#237](https://github.com/ssandy33/regress/issues/237).
 
@@ -630,7 +547,7 @@ Two narrow improvements were carved out during review and tracked as separate fo
 
 ---
 
-## [1.0.2] — 2026-05-18 — Recovery page honors the Trading Rules Layer
+## v1.0.2 — Recovery page honors the Trading Rules Layer (2026-05-18)
 
 **Point release on the v1.0 line.** A scoped, single-issue bug fix that completes V1.0's Trading Rules Layer PRD ([#209](https://github.com/ssandy33/regress/discussions/209) §R5) — it makes the configurable rules layer actually reach the Recovery Plan surface. Closes the **V1.0.2 — Recovery page honors the Trading Rules Layer** milestone ([#21](https://github.com/ssandy33/regress/milestone/21)), whose only issue was [#235](https://github.com/ssandy33/regress/issues/235).
 
@@ -658,7 +575,7 @@ Two narrow improvements were carved out during review and tracked as separate fo
 
 ---
 
-## [1.0.1] — 2026-05-18 — Hotfix: force-dynamic rendering restores production dashboard
+## v1.0.1 — Hotfix: force-dynamic rendering restores production dashboard (2026-05-18)
 
 **P0 production hotfix.** Restores the production dashboard, which never loaded after v1.0.0. A patch on top of the v1.0 line — closes no milestone (issue [#229](https://github.com/ssandy33/regress/issues/229) was filed without one).
 
@@ -682,7 +599,7 @@ Two narrow improvements were carved out during review and tracked as separate fo
 
 ---
 
-## [1.0.0] — 2026-05-17 — Trading Rules Layer + Ship-Ready Hardening
+## v1.0.0 — Trading Rules Layer + Ship-Ready Hardening (2026-05-17)
 
 **The project's first release intended to run in production.** v1.0.0 lands the **Trading Rules Layer** — a single, user-editable `rules_config` that the analysis engines now read from instead of hard-coded constants scattered across service files — and a round of **Ship-Ready Hardening** covering content-security policy, deployment posture, and security test coverage. Closes the **V1.0 — Trading Rules Layer + Ship-Ready Hardening** milestone.
 
@@ -720,7 +637,7 @@ Two narrow improvements were carved out during review and tracked as separate fo
 
 ---
 
-## [0.5.8] — 2026-05-16 — Recovery Plan engine
+## v0.5.8 — Recovery Plan engine (2026-05-16)
 
 The Recovery Plan engine. Gives every underwater position a deterministic, side-by-side comparison of four ways out — and a rules-based "best fit" recommendation. No LLM anywhere in the request path; every number is a unit-tested computation. Closes the **V0.5.8** milestone (1 issue: [#182](https://github.com/ssandy33/regress/issues/182)).
 
@@ -747,7 +664,7 @@ The Recovery Plan engine. Gives every underwater position a deterministic, side-
 
 ---
 
-## [0.5.7.2] — 2026-05-14 — Schwab token-expiring threshold fix
+## v0.5.7.2 — Schwab token-expiring threshold fix (2026-05-14)
 
 Patch on top of v0.5.7.1 that resolves a P2 false-positive on the Decision Dashboard introduced with the v0.5 dashboard work. Both `TOKEN_EXPIRING_DAYS` constants were set to **7 days** — equal to the Schwab refresh-token lifetime — so the yellow Data Readiness banner and the P1 "Renew Schwab token" Next Action card fired immediately after every Schwab re-auth and never cleared during the token's lifetime. Surfaced live by the v0.5.7.1 deploy earlier today: after the OAuth scope hotfix, users re-authorized, then immediately saw the false-urgency warning surfaces. Closes the **V0.5.7.2** milestone (1 issue: [#204](https://github.com/ssandy33/regress/issues/204)).
 
@@ -769,7 +686,7 @@ Patch on top of v0.5.7.1 that resolves a P2 false-positive on the Decision Dashb
 
 ---
 
-## [0.5.7.1] — 2026-05-14 — Schwab OAuth scope=readonly hotfix
+## v0.5.7.1 — Schwab OAuth scope=readonly hotfix (2026-05-14)
 
 Hotfix on top of v0.5.7 that restores Schwab transaction import after a week-long P0 outage where `/trader/v1/accounts/{hash}/transactions` returned `200 OK` with `[]` for accounts that had verified trade activity in the Schwab web UI. The OAuth grant issued by our authorize URL was lacking transaction-read permission because no `scope` parameter was being requested; Schwab silently downgraded the token's access tier. Closes the **V0.5.7.1** milestone (1 issue: [#125](https://github.com/ssandy33/regress/issues/125)).
 
@@ -794,7 +711,7 @@ Hotfix on top of v0.5.7 that restores Schwab transaction import after a week-lon
 
 ---
 
-## [0.5.7] — 2026-05-14 — Options Scanner education layer
+## v0.5.7 — Options Scanner education layer (2026-05-14)
 
 Phase A of the Options Scanner education layer. The scanner results table now teaches the wheel-strategy mental model alongside the numbers — strategy primer, per-column glossary, plain-English row commitment, and humanized rejected-strike reasons. Closes the **V0.5.7** milestone (1 issue: [#190](https://github.com/ssandy33/regress/issues/190)).
 
@@ -839,7 +756,7 @@ Minor spec/scope drift items intentionally deferred from this release:
 
 ---
 
-## [0.5.6.3] — 2026-05-13 — Dev tooling: Storybook + design artifacts
+## v0.5.6.3 — Dev tooling: Storybook + design artifacts (2026-05-13)
 
 **Dev-only release.** No end-user behavior changed. Tagged to mark the Storybook infrastructure and Phase 1.5 design artifacts that landed after v0.5.6.2. Closes the **V0.5.6.3** milestone (1 issue: [#196](https://github.com/ssandy33/regress/issues/196)).
 
@@ -857,7 +774,7 @@ Minor spec/scope drift items intentionally deferred from this release:
 
 ---
 
-## [0.5.6.2] — 2026-05-13 — Cost basis rounding hotfix
+## v0.5.6.2 — Cost basis rounding hotfix (2026-05-13)
 
 Quick follow-on to v0.5.6.1 to clean up IEEE 754 float-noise in the scanner pre-fill.
 
@@ -871,7 +788,7 @@ Quick follow-on to v0.5.6.1 to clean up IEEE 754 float-noise in the scanner pre-
 
 ---
 
-## [0.5.6.1] — 2026-05-13 — Cost basis pre-fill hotfix
+## v0.5.6.1 — Cost basis pre-fill hotfix (2026-05-13)
 
 Hotfix for a P1 regression introduced in v0.5.5 ([#179](https://github.com/ssandy33/regress/issues/179)): the Next Actions → Options Scanner pre-fill emitted total cost basis instead of per-share, causing the scanner's 10% rule to reject every realistic strike.
 
@@ -891,7 +808,7 @@ No data migration needed. Refresh the dashboard and clicking *Scan F →* (or an
 
 ---
 
-## [0.5.5] — 2026-05-13 — Options Scanner URL pre-fill
+## v0.5.5 — Options Scanner URL pre-fill (2026-05-13)
 
 Retroactively tagged from commit `46fb675` (merge of PR [#180](https://github.com/ssandy33/regress/pull/180)) to keep release history accurate. This release was deployed but never tagged at the time.
 
@@ -911,7 +828,7 @@ Retroactively tagged from commit `46fb675` (merge of PR [#180](https://github.co
 
 ---
 
-## [0.5.6] — 2026-05-13 — Cost basis accuracy
+## v0.5.6 — Cost basis accuracy (2026-05-13)
 
 ### Fixed
 - **broker_cost_basis now matches Schwab/IRS basis on assigned positions** ([#183](https://github.com/ssandy33/regress/issues/183)). When a Sell Put gets assigned, the originating put's net premium is now subtracted from the cost basis of the resulting shares. Canonical case: F at 100 shares from a $13.50 assignment with $0.30/share + $0.66 fees now correctly reports $1,320.66 (was $1,350.00).
@@ -926,7 +843,7 @@ Release notes: <https://github.com/ssandy33/regress/releases/tag/v0.5.6>
 
 ---
 
-## [0.5.4] — 2026-05-12 — Decision Dashboard
+## v0.5.4 — Decision Dashboard (2026-05-12)
 
 ### Highlights
 
@@ -956,7 +873,7 @@ Release notes: <https://github.com/ssandy33/regress/releases/tag/v0.5.6>
 
 ---
 
-## [0.5.3] — 2026-05-09
+## v0.5.3 (2026-05-09)
 
 ### Highlights
 
@@ -978,7 +895,7 @@ Release notes: <https://github.com/ssandy33/regress/releases/tag/v0.5.6>
 
 ---
 
-## [0.5.2] — 2026-05-09
+## v0.5.2 (2026-05-09)
 
 ### Highlights
 
@@ -1004,7 +921,7 @@ Release notes: <https://github.com/ssandy33/regress/releases/tag/v0.5.6>
 
 ---
 
-## [0.5.1] — 2026-05-09
+## v0.5.1 (2026-05-09)
 
 ### Highlights
 
@@ -1021,7 +938,7 @@ Release notes: <https://github.com/ssandy33/regress/releases/tag/v0.5.6>
 
 ---
 
-## [0.5.0] — 2026-05-09
+## v0.5.0 (2026-05-09)
 
 ### Highlights
 
@@ -1041,7 +958,7 @@ Release notes: <https://github.com/ssandy33/regress/releases/tag/v0.5.6>
 
 ---
 
-## [0.4.2] — 2026-05-06 — Schwab Import Fix
+## v0.4.2 — Schwab Import Fix (2026-05-06)
 
 Patch release. Fixes a P0 bug where Schwab import returned 0 trades for users with real account activity, leaving the new dashboard empty.
 
@@ -1061,7 +978,7 @@ Patch release. Fixes a P0 bug where Schwab import returned 0 trades for users wi
 
 ---
 
-## [0.4.1] — 2026-05-05 — Dark Mode Toggle Fix
+## v0.4.1 — Dark Mode Toggle Fix (2026-05-05)
 
 Patch release. Single fix to make the in-app dark-mode toggle actually drive every `dark:` component variant.
 
@@ -1078,7 +995,7 @@ Patch release. Single fix to make the in-app dark-mode toggle actually drive eve
 
 ---
 
-## [0.4.0] — 2026-05-05 — Unified Dashboard
+## v0.4.0 — Unified Dashboard (2026-05-05)
 
 First minor release since v0.3.x. Introduces a unified Dashboard as the default landing experience, summarizing positions, open legs, upcoming expirations, data readiness, and recent activity at a glance.
 
@@ -1103,7 +1020,7 @@ First minor release since v0.3.x. Introduces a unified Dashboard as the default 
 
 ---
 
-## [0.3.2] — 2026-05-05 — Dependency Updates & Schwab Fixes
+## v0.3.2 — Dependency Updates & Schwab Fixes (2026-05-05)
 
 ### Changed
 
@@ -1119,7 +1036,7 @@ First minor release since v0.3.x. Introduces a unified Dashboard as the default 
 
 ---
 
-## [0.3.1] — 2026-03-22 — Deploy & Observability Fixes
+## v0.3.1 — Deploy & Observability Fixes (2026-03-22)
 
 ### Fixed
 
@@ -1136,7 +1053,7 @@ First minor release since v0.3.x. Introduces a unified Dashboard as the default 
 
 ---
 
-## [0.3.0] — 2026-03-22 — Observability: Loki + Grafana Log Aggregation
+## v0.3.0 — Observability: Loki + Grafana Log Aggregation (2026-03-22)
 
 Phase 2 of the observability epic ([#64](https://github.com/ssandy33/regress/issues/64)). Adds centralized log aggregation, replacing the need for SSH + `docker logs` to debug production issues.
 
@@ -1166,7 +1083,7 @@ Phase 2 of the observability epic ([#64](https://github.com/ssandy33/regress/iss
 
 ---
 
-## [0.2.0] — 2026-03-22 — Bug Fixes & Code Quality
+## v0.2.0 — Bug Fixes & Code Quality (2026-03-22)
 
 ### Changed
 
@@ -1190,7 +1107,7 @@ Phase 2 of the observability epic ([#64](https://github.com/ssandy33/regress/iss
 
 ---
 
-## [0.1.1] — 2026-03-22 — Bug Fixes
+## v0.1.1 — Bug Fixes (2026-03-22)
 
 First tagged release.
 
