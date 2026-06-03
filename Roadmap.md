@@ -33,7 +33,7 @@ There are really **two lanes** running in parallel:
 - **🛠 The platform spine** — invisible to the trader, but it's what lets everything else ship safely. Strictly sequenced: **Quality v1 → Contract v1 → Platform v2**, each a hard prerequisite for the next.
 - **✨ The feature lanes** — what the trader actually sees and uses: cache, observability, cycle analytics, OKR scorecard.
 
-**Where we are right now (June 2026):** Contract v1 just shipped. We're finishing its small polish punch-list — the *last gate* before the TypeScript rebuild can begin. The next trader-facing release is **V1.3 (Observability)**.
+**Where we are right now (June 2026):** Contract v1 just shipped; we're finishing its small polish punch-list (the *last gate* before the TypeScript rebuild can begin). The next trader-facing release is **V1.6 — the watchlist gate** (initiative 6 below), pulled forward from the icebox after a 2026-06-02 scope review confirmed the gate itself has no blocking dependencies. Observability (V1.3) queues behind it.
 
 Status key: ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later (scheduled, not next) · ❄️ icebox
 
@@ -49,7 +49,7 @@ _Feature lane · V-future ([milestone #4](https://github.com/ssandy33/regress/mi
 
 **Where it stands:** One issue open — [#291](https://github.com/ssandy33/regress/issues/291) (title still says Alpha Vantage; ADR #290 was revised to FMP after a cost + dimension scorecard). _Was originally V1.2; that slot got consumed by the v1.2.0 compliance release, so it's waiting for a future minor._
 
-### 2. Observability & architecture docs · ⏭️ next up (V1.3)
+### 2. Observability & architecture docs · ⏳ queued (V1.3)
 
 _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/milestone/5) · platform foundation · anchor [Observability Stack epic #64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3)_
 
@@ -61,7 +61,7 @@ _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/mileston
 
 **Why it's on the list:** Makes the running system observable and the codebase legible — both get harder to add later.
 
-**Where it stands:** Teed up as the **next themed release**. 3 issues open, 2 already closed.
+**Where it stands:** Was next up; now **queued behind the V1.6 watchlist gate** (initiative 6). 3 issues open, 2 already closed.
 
 ### 3. Trade sync & wheel analytics · ⏳ later (V1.5)
 
@@ -100,13 +100,17 @@ _Platform spine · [PRD #263](https://github.com/ssandy33/regress/discussions/26
 
 **Where it stands:** Forward — pre-flight spikes (Drizzle ↔ SQLAlchemy parity, Schwab client port, Vitest E2E proof, contract equivalence) get filed just-in-time. **Both hard prerequisites — Quality v1 and Contract v1 — are now essentially met;** the Contract v1 Wave 2.5 punch-list is the last thing standing between here and starting. _Sequencing discipline: Quality v1 → Contract v1 → Platform v2 — contract tests need the integration-layer test pyramid, and the TS port needs the frozen OpenAPI contract._
 
-### 6. Disciplined opportunity funnel · ❄️ icebox
+### 6. Disciplined opportunity funnel · ⏭️ next up (the gate) + ❄️ icebox (the rest)
 
 _Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/regress/discussions/213) · [Disciplined opportunity funnel](Strategy#disciplined-opportunity-funnel) pillar_
 
-**What it is:** The *find* half of the North Star — a watchlist-gated scanner ([#154](https://github.com/ssandy33/regress/issues/154)) that only surfaces candidates on names you've already approved to own.
+This is the *find* half of the North Star — and a 2026-06-02 scope review found it's really **two features**, one of which we can build today:
 
-**Why it's deliberately last:** It depends on IV rank, persisted scanner output, and per-ticker regression signals all existing first. Kept iceboxed to keep the numbered milestones' scope honest — we'll promote and split it when post-V1.5 planning starts.
+**The watchlist gate — V1.6, ⏭️ next up.** A persisted list of approved underlyings the scanner filters against, so it only surfaces names the trader has already decided they'd own. [PRD #213](https://github.com/ssandy33/regress/discussions/213) keeps it minimal (add/remove/list + scanner pre-filter; per-ticker metadata and signals deferred to v2), which means it has **no blocking dependencies**. Scheduled as [milestone #36](https://github.com/ssandy33/regress/milestone/36): [#321](https://github.com/ssandy33/regress/issues/321) (model + API), [#322](https://github.com/ssandy33/regress/issues/322) (scanner filter), [#323](https://github.com/ssandy33/regress/issues/323) (management UI, needs design).
+
+**The Opportunities section — ❄️ icebox** ([#154](https://github.com/ssandy33/regress/issues/154)). The scored-candidate dashboard (IV rank, earnings, regression signal, scanner score per ticker). *This* is the part that's genuinely blocked — it needs IV-rank computation, persisted scanner output, and per-ticker regression-signal persistence, none of which exist yet. Stays iceboxed; the V1.6 gate's data foundation is the natural place to re-evaluate it from.
+
+_The original icebox rationale ("depends on IV rank, persisted scanner output, per-ticker regression signals") applied to the Opportunities section, not the gate — the gate had been sitting iceboxed under a dependency list that was never its own._
 
 ---
 
