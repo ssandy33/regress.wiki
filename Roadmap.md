@@ -112,27 +112,37 @@ _Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/re
 
 ## Version milestones
 
-Release-shaped open work that isn't itself a strategic initiative.
+Release-shaped open work that isn't itself a strategic initiative — the fill-in lanes that run between themed releases.
 
-## V1.4 — UX polish & PR review follow-ups
+Status key (same as above): ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later · ❄️ icebox
 
-**Milestone:** [#8](https://github.com/ssandy33/regress/milestone/8) · **Pillar:** Cross-cutting (spans pillars)
+### Active now: Contract v1 Wave 2.5 — polish punch-list · 🔨 in progress
 
-**Why this line matters:** pays down PR-review debt without context-switching off main themes. Each item is small (<1 day); the line runs in parallel with the main milestone track as fill-in work between themed releases.
+_[milestone #35](https://github.com/ssandy33/regress/milestone/35) · rolling polish, not a methodology gate_
 
-| Milestone | Focus | Status |
-| --- | --- | --- |
-| V1.4.0 — UX polish bundle (~25 items) | Shared-component consolidation ([#115](https://github.com/ssandy33/regress/issues/115)), Schwab import edge cases ([#121](https://github.com/ssandy33/regress/issues/121)), test-coverage backfill ([#86](https://github.com/ssandy33/regress/issues/86), [#122](https://github.com/ssandy33/regress/issues/122), [#123](https://github.com/ssandy33/regress/issues/123)), dashboard notional reconciliation ([#133](https://github.com/ssandy33/regress/issues/133)), Reconcile preview detail ([#144](https://github.com/ssandy33/regress/issues/144)), PR #140 follow-ups ([#145](https://github.com/ssandy33/regress/issues/145)), plus ~17 more<br>_Keeps the cockpit polished without holding any themed release hostage to small items._ | Open |
+**What it is:** The small cleanup list that Contract v1's Schemathesis run surfaced — six issues ([#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316)) that tie off the last loose ends in the API contract: backfill `response_model=` on the settings, health, and assets/options endpoints that were still untyped (Groups A–D), declare the 400/502 error responses that adversarial inputs trigger (Group E), and a minor Ruff lint pass.
 
----
+**Why it matters:** Contract v1 is already architecturally complete — the milestone closed 2026-05-25. These are loose ends, not blockers: Platform v2 isn't gated on them. But the TS port will read the OpenAPI contract as gospel, so starting clean beats starting with a punch-list.
 
-## Beyond V1.5 — unmilestoned
+**Where it stands:** 0 of 6 done — freshly opened, the immediate queue.
 
-| Bet | Status |
-| --- | --- |
-| Alternative brokerage data sources (resilience for the Schwab API gate) | Unmilestoned |
-| Push / email alerting beyond dashboard surfaces | Unmilestoned |
-| Tax-lot accounting | Unmilestoned (only if it becomes ask-driven) |
+### V1.4 — UX polish & PR-review follow-ups · ⏳ ongoing fill-in
+
+_[milestone #8](https://github.com/ssandy33/regress/milestone/8) · cross-cutting (spans pillars)_
+
+**What it is:** A running bundle of ~25 small items, each under a day — paying down PR-review debt and rough edges without context-switching off the main themes. A sampling: shared-component consolidation ([#115](https://github.com/ssandy33/regress/issues/115)), Schwab import edge cases ([#121](https://github.com/ssandy33/regress/issues/121)), test-coverage backfill ([#86](https://github.com/ssandy33/regress/issues/86), [#122](https://github.com/ssandy33/regress/issues/122), [#123](https://github.com/ssandy33/regress/issues/123)), dashboard notional reconciliation ([#133](https://github.com/ssandy33/regress/issues/133)), Reconcile preview detail ([#144](https://github.com/ssandy33/regress/issues/144)), PR #140 follow-ups ([#145](https://github.com/ssandy33/regress/issues/145)), plus ~17 more.
+
+**Why it matters:** Keeps the cockpit polished without holding any themed release hostage to small items. Runs in parallel with the main track, picked up opportunistically between releases.
+
+**Where it stands:** Open, ~25 items.
+
+### Beyond V1.5 — unmilestoned bets
+
+Things we believe in but haven't scheduled — each earns a milestone only when it becomes the next clear move (or, for ask-driven ones, when actually asked for):
+
+- **Alternative brokerage data sources** — resilience for when the Schwab API gate is a single point of failure.
+- **Push / email alerting** — alerts that reach the trader beyond the dashboard surface.
+- **Tax-lot accounting** — only if it becomes ask-driven.
 
 ---
 
