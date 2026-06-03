@@ -24,83 +24,89 @@ See [Versioning details](#versioning-details) below for the why and worked-examp
 
 ## Strategic build order
 
-Six initiatives, sequenced. Each is composed of phases that map to version releases when scheduled.
+We're building six things, and the order matters — each one earns its place by unlocking the next. The whole arc in one breath:
 
-### 1. Cache-first fundamentals architecture (next themed feature, V-future from V1.2 rescope)
+> We made the trader's **rules** real (V1.0). Now we're **rebuilding the foundation** so we can move fast without breaking things — first proving the test pyramid (Quality v1), then freezing the API contract (Contract v1), then porting the backend to TypeScript (Platform v2). Running alongside that, we're **closing the learning loop**: turning the journal into cycle-level evidence (V1.5) and a goals scorecard (OKRs), with a **fast fundamentals cache** underneath them both. The one thing we're deliberately *not* building yet is the opportunity scanner.
 
-**Anchor:** [ADR #290](https://github.com/ssandy33/regress/discussions/290) Phase 1 · **Milestone:** [#4](https://github.com/ssandy33/regress/milestone/4) · **Pillar:** Platform/reliability (not itself a product pillar; enables [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) downstream)
+There are really **two lanes** running in parallel:
 
-Replace yfinance with FMP behind a cache-first service adapter. Introduces the `company_overviews` table + background refresh worker. Retires the v1.1.1 yfinance workarounds (cookie-cache redirect, `YFinanceRateLimitedError` rate-limit tile). Stock Research page's Section A / Section E sector lookup / Section D fallback all read from the cache layer.
+- **🛠 The platform spine** — invisible to the trader, but it's what lets everything else ship safely. Strictly sequenced: **Quality v1 → Contract v1 → Platform v2**, each a hard prerequisite for the next.
+- **✨ The feature lanes** — what the trader actually sees and uses: cache, observability, cycle analytics, OKR scorecard.
 
-| Phase | Focus | Status |
-| --- | --- | --- |
-| 1.1 — Cache + FMP adapter | `company_overviews` table, FMP adapter behind cache-first service interface, background refresh worker, v1.1.1 yfinance workarounds retired<br>_The fast, throttle-free fundamentals foundation every later analytics surface reads from._ | Open ([#291](https://github.com/ssandy33/regress/issues/291)) — title still references Alpha Vantage; ADR #290 revised to FMP after the cost + dimension scorecard. |
+**Where we are right now (June 2026):** Contract v1 just shipped. We're finishing its small polish punch-list — the *last gate* before the TypeScript rebuild can begin. The next trader-facing release is **V1.3 (Observability)**.
 
-**Rescoping note (2026-05-24).** This was originally **V1.2 — Cache-first fundamentals architecture**. The V1.2 minor slot was consumed by per-trade entry-rule compliance + Quality v1 GA (v1.2.0) when [#160](https://github.com/ssandy33/regress/issues/160) and Quality v1 Wave 3 took priority. Will be scheduled into a future minor.
+Status key: ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later (scheduled, not next) · ❄️ icebox
 
-### 2. Observability & Architecture Docs (V1.3 — next themed release)
+---
 
-**Anchor:** Observability Stack epic [#64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3) · **Milestone:** [#5](https://github.com/ssandy33/regress/milestone/5) · **Pillar:** Platform foundation (not itself a product pillar)
+### 1. Fast fundamentals cache · ⏳ later
 
-Post-1.0 platform work that is *not* security — the observability stack's final phase and the architecture documentation. Promoted to next themed release after v1.2.0's rescope consumed the V1.2 slot.
+_Feature lane · V-future ([milestone #4](https://github.com/ssandy33/regress/milestone/4)) · supports the [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar · anchor [ADR #290](https://github.com/ssandy33/regress/discussions/290)_
 
-| Phase | Focus | Status |
-| --- | --- | --- |
-| 2.1 — Prometheus + Grafana | Phase 3 of [#64](https://github.com/ssandy33/regress/issues/64) — metrics scrape + Grafana dashboards alongside the existing Axiom log sink<br>_Makes "is the cockpit healthy right now?" a glanceable question instead of a log-grep exercise._ | Open ([#67](https://github.com/ssandy33/regress/issues/67), P2) |
-| 2.2 — C4 architecture diagrams | Component-level architecture docs (C4 model) checked into the repo<br>_Onboards future contributors (and future-self) without re-deriving the system from code._ | Open ([#31](https://github.com/ssandy33/regress/issues/31), P2) |
+**What it is:** Stock fundamentals (sector, company overview) load instantly and never get rate-limited, because we cache them in a `company_overviews` table behind a service adapter instead of hitting yfinance live. Swaps yfinance for FMP and retires the v1.1.1 rate-limit workarounds (cookie-cache redirect, the `YFinanceRateLimitedError` tile).
 
-### 3. Trade Sync & Wheel Analytics (V1.5)
+**Why it's on the list:** Every later analytics screen reads from this layer. It's the throttle-free foundation cycle analytics sit on.
 
-**Milestone:** [#34](https://github.com/ssandy33/regress/milestone/34) · **Pillar:** [Trade memory and cycle analytics](Strategy#trade-memory-and-cycle-analytics) (primary)
+**Where it stands:** One issue open — [#291](https://github.com/ssandy33/regress/issues/291) (title still says Alpha Vantage; ADR #290 was revised to FMP after a cost + dimension scorecard). _Was originally V1.2; that slot got consumed by the v1.2.0 compliance release, so it's waiting for a future minor._
 
-Closes the *Reflect* / *Learn* loop. The wheel-cycle object plus cycle-level performance feedback turn the journal from an activity log into the evidence layer for improving the system. Background Schwab transaction sync is the data-freshness foundation that makes the analytics meaningful.
+### 2. Observability & architecture docs · ⏭️ next up (V1.3)
 
-| Phase | Focus | Status |
-| --- | --- | --- |
-| 3.1 — Wheel-cycle rollup | Realized return + premium kept + days-in-trade per closed cycle<br>_Turns the journal into evidence for "is my system working?" at the cycle level — not just per-trade or per-day._ | Open ([#161](https://github.com/ssandy33/regress/issues/161), P0) |
-| 3.2 — Background Schwab sync | Automatic background sync for Schwab transactions (#125 API blocker resolved in v0.5.7.1)<br>_Keeps the journal current without manual import — the data-freshness foundation cycle analytics depend on._ | Open ([#74](https://github.com/ssandy33/regress/issues/74), P1) |
-| 3.3 — Win/Loss tracking | Per-trade strategy performance — win-rate, average premium kept, average days-in-trade by underlying / strategy<br>_Surfaces what's actually working at the per-trade grain so the system can adapt._ | Open ([#52](https://github.com/ssandy33/regress/issues/52), P1) |
+_Feature/platform · [milestone #5](https://github.com/ssandy33/regress/milestone/5) · platform foundation · anchor [Observability Stack epic #64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3)_
 
-**Origin note (2026-05-23).** This initiative holds the three issues originally in V1.2 — relocated when V1.2 was narrowed to the cache-first single-issue release. The three form a coherent story when shipped together.
+**What it is:** The final phase of the observability stack plus written architecture docs. Three pieces:
 
-### 4. OKR Scorecard + Recovery Plan AI narration (V-future, rescoped from V1.1)
+- **Prometheus + Grafana** ([#67](https://github.com/ssandy33/regress/issues/67), P2) — metrics dashboards alongside the existing Axiom logs, so "is the cockpit healthy right now?" is a glance, not a log-grep.
+- **C4 architecture diagrams** ([#31](https://github.com/ssandy33/regress/issues/31), P2) — component-level docs so a future contributor (or future-you) doesn't have to re-derive the system from code.
+- **Observability conformance fixture** ([#293](https://github.com/ssandy33/regress/issues/293)) — a pytest check that new logging code follows the [ADR #292](https://github.com/ssandy33/regress/discussions/292) event-name + `extra={}` conventions.
 
-**Anchor:** [ADR-001](https://github.com/ssandy33/regress/discussions/210) (rules ⊕ OKRs seam) · **Milestone:** [#9](https://github.com/ssandy33/regress/milestone/9) · **Pillars:** [Configurable trading system](Strategy#configurable-trading-system) + [Portfolio-aware decision cockpit](Strategy#portfolio-aware-decision-cockpit) + [Grounded AI copilot](Strategy#grounded-ai-copilot)
+**Why it's on the list:** Makes the running system observable and the codebase legible — both get harder to add later.
 
-The period-scoped OKR layer on top of V1.0's rules layer: monthly premium income, capital deployment, ticker concentration, loss review, entry-rule compliance, management discipline. Per ADR-001: OKRs read rules, never the reverse.
+**Where it stands:** Teed up as the **next themed release**. 3 issues open, 2 already closed.
 
-| Phase | Focus | Status |
-| --- | --- | --- |
-| 4.1 — KR-5 producer (compliance tagging) | Per-trade entry-rule compliance tagging — lights up KR-5<br>_The first OKR the system can compute deterministically from journal evidence._ | **Shipped 2026-05-24 in v1.2.0** ([#160](https://github.com/ssandy33/regress/issues/160)) |
-| 4.2 — OKR computation engine | `/api/dashboard.okrs` payload, action-engine integration, KR-5 consumer side reads from `trade_entry_compliance`<br>_The engine that turns raw compliance data into the 6-KR scorecard inputs._ | Open ([#157](https://github.com/ssandy33/regress/issues/157)) |
-| 4.3 — Scorecard surface | 6-KR tile row above the dashboard KPI row with on-track / at-risk / off-track status pills<br>_Answers "is my system working?" at a glance — distinct from "what is happening?" (V1.0 dashboard answers that)._ | Open ([#159](https://github.com/ssandy33/regress/issues/159), P0) |
-| 4.4 — Recovery Plan AI narration | LLM translation layer over the V0.5.8 deterministic recovery engine, framed against `rules_config` / `okr_config` thresholds<br>_The first Grounded-AI surface — explains the deterministic recovery options in the trader's own threshold vocabulary._ | Open ([#181](https://github.com/ssandy33/regress/issues/181), P1) |
+### 3. Trade sync & wheel analytics · ⏳ later (V1.5)
 
-**Rescoping note (2026-05-23).** This was the original V1.1 theme. v1.1.0 shipped the per-position Stock Research page instead when that workflow took priority. [#160](https://github.com/ssandy33/regress/issues/160) shipped early as part of v1.2.0; the remaining three issues stay in the milestone for a future minor.
+_Feature lane · [milestone #34](https://github.com/ssandy33/regress/milestone/34) · [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar (primary)_
 
-### 5. Platform v2 — TypeScript Backend Migration (ships as v2.0.0)
+**What it is:** Closes the *Reflect / Learn* half of the product loop. Three parts that tell one story:
 
-**Anchor:** [PRD #263](https://github.com/ssandy33/regress/discussions/263) · **Stack ADR:** [#264](https://github.com/ssandy33/regress/discussions/264) · **Milestone:** [#29](https://github.com/ssandy33/regress/milestone/29) · **Pillar:** Platform foundation
+- **Wheel-cycle rollup** ([#161](https://github.com/ssandy33/regress/issues/161), **P0**) — realized return, premium kept, and days-in-trade for each closed cycle.
+- **Background Schwab sync** ([#74](https://github.com/ssandy33/regress/issues/74), P1) — the journal stays current automatically instead of by manual import (the #125 API blocker was resolved in v0.5.7.1).
+- **Win/loss tracking** ([#52](https://github.com/ssandy33/regress/issues/52), P1) — win-rate and average premium/days by underlying and strategy.
 
-Port the FastAPI/SQLAlchemy backend to Node.js LTS 22.x + Fastify + Drizzle + Zod, using a strangler-fig migration. Bug-for-bug Fernet-compatible token encryption during cutover. Frozen OpenAPI snapshot is the equivalence anchor. **Quality v1 + Contract v1 are hard prerequisites — both CLOSED** (see [Changelog](Changelog) for shipped detail).
+**Why it's on the list:** Turns the journal from an activity log into evidence for "is my system actually working?"
 
-| Phase | Focus | Status |
-| --- | --- | --- |
-| 5.1 — Pre-flight verification spikes | PF-P1 (Drizzle ↔ SQLAlchemy parity), PF-P2 (Schwab client port + contract corpus), PF-P3 (Vitest E2E proof), PF-P4 (contract equivalence)<br>_De-risks the cutover before any production code moves — the four open questions a TS port can't answer until they're spiked._ | Forward — issues filed JIT |
-| 5.2 — Per-family strangler cutover | Route families migrated one at a time behind the OpenAPI contract; Schwab encryption shim ensures token portability<br>_Each family ships independently — no big-bang cutover; Python stays canonical until the final flip._ | Forward |
-| 5.3 — Cutover + 30-day soak | `v2.0.0` tag when the final per-family cutover completes. Python backend retained read-only for 30 days then retired in a follow-up release<br>_The only Platform-lane SemVer event — the language change is materially different even though the API contract is unchanged._ | Forward |
+**Where it stands:** 3 issues open, none started. _Holds the three issues originally scoped to V1.2, relocated when V1.2 narrowed to the single cache-first release; they form a coherent story shipped together._
 
-**Discipline:** the platform lane is sequenced **Quality v1 → Contract v1 → Platform v2**, each a hard prerequisite for the next. Contract tests need the integration-layer test pyramid; the TS port needs the frozen OpenAPI contract.
+### 4. OKR scorecard + recovery-plan AI · ⏳ later (partly shipped)
 
-### 6. Disciplined opportunity funnel (deferred / icebox)
+_Feature lane · V-future ([milestone #9](https://github.com/ssandy33/regress/milestone/9)) · [Configurable system](Strategy#configurable-trading-system) + [Decision cockpit](Strategy#portfolio-aware-decision-cockpit) + [Grounded AI](Strategy#grounded-ai-copilot) pillars · anchor [ADR-001](https://github.com/ssandy33/regress/discussions/210)_
 
-**Anchor:** [PRD #213 — Watchlist Feature](https://github.com/ssandy33/regress/discussions/213) · **Pillar:** [Disciplined opportunity funnel](Strategy#disciplined-opportunity-funnel)
+**What it is:** A period-scoped goals layer sitting on top of V1.0's rules layer (monthly premium, capital deployment, concentration, loss review, compliance, management discipline). Per ADR-001, OKRs *read* rules, never the reverse. Four phases:
 
-The currently-deferred *find* half of the North Star verb triplet. V1.0 + V-future OKR Scorecard complete the *manage* / *learn* cockpit; cycle-level performance lands in V1.5. The *find* half stays icebox to keep the numbered milestones' scope honest.
+- ✅ **KR-5 producer** — per-trade compliance tagging. **Shipped in v1.2.0** ([#160](https://github.com/ssandy33/regress/issues/160)).
+- ⏳ **OKR engine** ([#157](https://github.com/ssandy33/regress/issues/157)) — the `/api/dashboard.okrs` payload that turns compliance data into the 6-KR scorecard inputs; consumes what #160 produces.
+- ⏳ **Scorecard surface** ([#159](https://github.com/ssandy33/regress/issues/159), **P0**) — a 6-KR tile row above the dashboard KPI row with on-track / at-risk / off-track pills. Answers "is my system working?" (distinct from V1.0's "what is happening?").
+- ⏳ **Recovery-plan AI narration** ([#181](https://github.com/ssandy33/regress/issues/181), P1) — the first Grounded-AI surface; explains the deterministic V0.5.8 recovery engine in the trader's own threshold vocabulary.
 
-| Phase | Focus | Status |
-| --- | --- | --- |
-| 6.1 — Watchlist / Opportunities section | UI shell + data plumbing — promote and split when post-V1.5 planning starts. Depends on IV rank, persisted scanner output, and per-ticker regression signals existing<br>_Closes the "approved-universe-first" gate at the dashboard surface — what the trader would own becomes a first-class input, not a mental note._ | Icebox ([#154](https://github.com/ssandy33/regress/issues/154)) |
+**Where it stands:** The producer shipped early with v1.2.0; the remaining three wait for a future minor. _Was the original V1.1 theme; rescoped when the per-position Stock Research page took priority in v1.1.0._
+
+### 5. Platform v2 — TypeScript backend · ⏳ later (ships as v2.0.0)
+
+_Platform spine · [PRD #263](https://github.com/ssandy33/regress/discussions/263) · stack [ADR #264](https://github.com/ssandy33/regress/discussions/264) · [milestone #29](https://github.com/ssandy33/regress/milestone/29)_
+
+**What it is:** Port the FastAPI/SQLAlchemy backend to Node.js LTS 22.x + Fastify + Drizzle + Zod, using a strangler-fig migration — route families move one at a time behind the frozen OpenAPI contract, with bug-for-bug Fernet-compatible token encryption during cutover. Python stays canonical until the final flip; `v2.0.0` is tagged when the last family cuts over, then Python is kept read-only for a 30-day soak before retirement.
+
+**Why it's on the list:** It's the spine the whole platform lane was built toward. The language change is the only Platform-lane event big enough to earn a major version bump.
+
+**Where it stands:** Forward — pre-flight spikes (Drizzle ↔ SQLAlchemy parity, Schwab client port, Vitest E2E proof, contract equivalence) get filed just-in-time. **Both hard prerequisites — Quality v1 and Contract v1 — are now essentially met;** the Contract v1 Wave 2.5 punch-list is the last thing standing between here and starting. _Sequencing discipline: Quality v1 → Contract v1 → Platform v2 — contract tests need the integration-layer test pyramid, and the TS port needs the frozen OpenAPI contract._
+
+### 6. Disciplined opportunity funnel · ❄️ icebox
+
+_Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/regress/discussions/213) · [Disciplined opportunity funnel](Strategy#disciplined-opportunity-funnel) pillar_
+
+**What it is:** The *find* half of the North Star — a watchlist-gated scanner ([#154](https://github.com/ssandy33/regress/issues/154)) that only surfaces candidates on names you've already approved to own.
+
+**Why it's deliberately last:** It depends on IV rank, persisted scanner output, and per-ticker regression signals all existing first. Kept iceboxed to keep the numbered milestones' scope honest — we'll promote and split it when post-V1.5 planning starts.
 
 ---
 
