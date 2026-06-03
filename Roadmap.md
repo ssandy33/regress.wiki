@@ -106,7 +106,7 @@ _Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/re
 
 This is the *find* half of the North Star — and a 2026-06-02 scope review found it's really **two features**, one of which we built first:
 
-**The watchlist gate — ✅ shipped in [v1.6.0](https://github.com/ssandy33/regress/releases/tag/v1.6.0).** A persisted list of approved underlyings the scanner filters against, so it only surfaces names the trader has already decided they'd own. Shipped per [PRD #213](https://github.com/ssandy33/regress/discussions/213) (deliberately minimal: add/remove/list + scanner pre-filter; per-ticker metadata and signals deferred to v2). [Milestone #36](https://github.com/ssandy33/regress/milestone/36) closed. Shipped detail lives in the [Changelog](Changelog).
+**The watchlist gate — ✅ shipped in [v1.6.0](https://github.com/ssandy33/regress/releases/tag/v1.6.0).** A persisted list of approved underlyings the scanner filters against, so it only surfaces names the trader has already decided they'd own. Shipped per [PRD #213](https://github.com/ssandy33/regress/discussions/213) (deliberately minimal: add/remove/list + scanner pre-filter; per-ticker metadata and signals deferred to v2). [Milestone #36](https://github.com/ssandy33/regress/milestone/36) closed. The gate's UI was promoted out of Settings to a top-level `/watchlist` nav item in [v1.6.1](https://github.com/ssandy33/regress/releases/tag/v1.6.1) (UX follow-up). Shipped detail lives in the [Changelog](Changelog).
 
 **The Opportunities section — ❄️ icebox** ([#154](https://github.com/ssandy33/regress/issues/154)). The scored-candidate dashboard (IV rank, earnings, regression signal, scanner score per ticker). *This* is the part that's genuinely blocked — it needs IV-rank computation, persisted scanner output, and per-ticker regression-signal persistence, none of which exist yet. Stays iceboxed; the V1.6 gate's data foundation is the natural place to re-evaluate it from.
 
@@ -186,7 +186,7 @@ Once `v2.0.0` ships, the `v1` line is frozen — no more `v1.X.Y` tags. Pending 
 
 This page is forward-looking only. For the canonical record of every release that has shipped — with dates, summaries, and per-version release notes — see [Changelog](Changelog).
 
-**Bookmark recap:** v1.0.0 → v1.0.10 (point releases on the 1.0 line) · **v1.1.0** (first MINOR — Stock Research page) · v1.1.1 (Stock Research polish) · **v1.2.0** (first MINOR on v1.2 line — per-trade entry-rule compliance + Quality v1 GA) · **v1.6.0** (watchlist approved-universe gate — milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED) · Platform lane: **Quality v1 CLOSED 2026-05-24** (`quality-v1-shipped` bookmark) · **Contract v1 CLOSED 2026-05-25** (`contract-v1-shipped` bookmark; Wave 2.5 polish under [#35](https://github.com/ssandy33/regress/milestone/35) is rolling polish, not a methodology gate).
+**Bookmark recap:** v1.0.0 → v1.0.10 (point releases on the 1.0 line) · **v1.1.0** (first MINOR — Stock Research page) · v1.1.1 (Stock Research polish) · **v1.2.0** (first MINOR on v1.2 line — per-trade entry-rule compliance + Quality v1 GA) · **v1.6.0** (watchlist approved-universe gate — milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED) · v1.6.1 (watchlist promoted to top-level nav item) · Platform lane: **Quality v1 CLOSED 2026-05-24** (`quality-v1-shipped` bookmark) · **Contract v1 CLOSED 2026-05-25** (`contract-v1-shipped` bookmark; Wave 2.5 polish under [#35](https://github.com/ssandy33/regress/milestone/35) is rolling polish, not a methodology gate).
 
 ---
 
@@ -200,7 +200,9 @@ See [Project Overview](Project-Overview) for current state and positioning conte
 
 ---
 
-*Last updated: 2026-06-03 — v1.6.0 shipped (watchlist approved-universe gate). Initiative 6's gate moved to ✅ shipped; milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED. Observability (V1.3, initiative 2) is now next up. The scored Opportunities dashboard ([#154](https://github.com/ssandy33/regress/issues/154)) stays iceboxed.*
+*Last updated: 2026-06-03 — v1.6.1 shipped (watchlist promoted to a top-level `/watchlist` nav item; UX follow-up to the v1.6.0 gate). Frontend-only patch, no initiative phase change; #327 has no milestone. Observability (V1.3, initiative 2) remains next up.*
+
+*Previous update: 2026-06-03 — v1.6.0 shipped (watchlist approved-universe gate). Initiative 6's gate moved to ✅ shipped; milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED. Observability (V1.3, initiative 2) is now next up. The scored Opportunities dashboard ([#154](https://github.com/ssandy33/regress/issues/154)) stays iceboxed.*
 
 *Previous update: 2026-05-25 — Roadmap reformatted to match the [ado-pulse](https://github.com/ssandy33/ado-pulse/wiki/Roadmap) two-layer structure (Strategic initiatives + Version milestones). Top-of-page shipped-detail dump removed; chronology moved to this footer. Forward-only enforcement is now structural — no `> Currently shipped:` / `> Next up:` / `> Rescoping note:` blockquote pointers at the top to accumulate shipped narrative.*
 
