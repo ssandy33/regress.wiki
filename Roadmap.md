@@ -33,7 +33,7 @@ There are really **two lanes** running in parallel:
 - **🛠 The platform spine** — invisible to the trader, but it's what lets everything else ship safely. Strictly sequenced: **Quality v1 → Contract v1 → Platform v2**, each a hard prerequisite for the next.
 - **✨ The feature lanes** — what the trader actually sees and uses: cache, observability, cycle analytics, OKR scorecard.
 
-**Where we are right now (June 2026):** Contract v1 just shipped; we're finishing its small polish punch-list (the *last gate* before the TypeScript rebuild can begin). The next trader-facing release is **V1.6 — the watchlist gate** (initiative 6 below), pulled forward from the icebox after a 2026-06-02 scope review confirmed the gate itself has no blocking dependencies. Observability (V1.3) queues behind it.
+**Where we are right now (June 2026):** The **V1.6 watchlist gate shipped** (initiative 6 below) — the scanner now filters to a trader-approved universe. Contract v1 is closed and we're finishing its small polish punch-list (the *last gate* before the TypeScript rebuild can begin). The next trader-facing release is **Observability (V1.3)** — initiative 2, which queued behind V1.6 and is now next up.
 
 Status key: ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later (scheduled, not next) · ❄️ icebox
 
@@ -49,7 +49,7 @@ _Feature lane · V-future ([milestone #4](https://github.com/ssandy33/regress/mi
 
 **Where it stands:** One issue open — [#291](https://github.com/ssandy33/regress/issues/291) (title still says Alpha Vantage; ADR #290 was revised to FMP after a cost + dimension scorecard). _Was originally V1.2; that slot got consumed by the v1.2.0 compliance release, so it's waiting for a future minor._
 
-### 2. Observability & architecture docs · ⏳ queued (V1.3)
+### 2. Observability & architecture docs · ⏭️ next up (V1.3)
 
 _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/milestone/5) · platform foundation · anchor [Observability Stack epic #64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3)_
 
@@ -61,7 +61,7 @@ _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/mileston
 
 **Why it's on the list:** Makes the running system observable and the codebase legible — both get harder to add later.
 
-**Where it stands:** Was next up; now **queued behind the V1.6 watchlist gate** (initiative 6). 3 issues open, 2 already closed.
+**Where it stands:** **Next up** — the V1.6 watchlist gate it was queued behind shipped 2026-06-03. 3 issues open, 2 already closed.
 
 ### 3. Trade sync & wheel analytics · ⏳ later (V1.5)
 
@@ -100,13 +100,13 @@ _Platform spine · [PRD #263](https://github.com/ssandy33/regress/discussions/26
 
 **Where it stands:** Forward — pre-flight spikes (Drizzle ↔ SQLAlchemy parity, Schwab client port, Vitest E2E proof, contract equivalence) get filed just-in-time. **Both hard prerequisites — Quality v1 and Contract v1 — are now essentially met;** the Contract v1 Wave 2.5 punch-list is the last thing standing between here and starting. _Sequencing discipline: Quality v1 → Contract v1 → Platform v2 — contract tests need the integration-layer test pyramid, and the TS port needs the frozen OpenAPI contract._
 
-### 6. Disciplined opportunity funnel · ⏭️ next up (the gate) + ❄️ icebox (the rest)
+### 6. Disciplined opportunity funnel · ✅ gate shipped (V1.6) + ❄️ icebox (the rest)
 
 _Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/regress/discussions/213) · [Disciplined opportunity funnel](Strategy#disciplined-opportunity-funnel) pillar_
 
-This is the *find* half of the North Star — and a 2026-06-02 scope review found it's really **two features**, one of which we can build today:
+This is the *find* half of the North Star — and a 2026-06-02 scope review found it's really **two features**, one of which we built first:
 
-**The watchlist gate — V1.6, ⏭️ next up.** A persisted list of approved underlyings the scanner filters against, so it only surfaces names the trader has already decided they'd own. [PRD #213](https://github.com/ssandy33/regress/discussions/213) keeps it minimal (add/remove/list + scanner pre-filter; per-ticker metadata and signals deferred to v2), which means it has **no blocking dependencies**. Scheduled as [milestone #36](https://github.com/ssandy33/regress/milestone/36): [#321](https://github.com/ssandy33/regress/issues/321) (model + API), [#322](https://github.com/ssandy33/regress/issues/322) (scanner filter), [#323](https://github.com/ssandy33/regress/issues/323) (management UI, needs design).
+**The watchlist gate — ✅ shipped in [v1.6.0](https://github.com/ssandy33/regress/releases/tag/v1.6.0).** A persisted list of approved underlyings the scanner filters against, so it only surfaces names the trader has already decided they'd own. Shipped per [PRD #213](https://github.com/ssandy33/regress/discussions/213) (deliberately minimal: add/remove/list + scanner pre-filter; per-ticker metadata and signals deferred to v2). [Milestone #36](https://github.com/ssandy33/regress/milestone/36) closed. Shipped detail lives in the [Changelog](Changelog).
 
 **The Opportunities section — ❄️ icebox** ([#154](https://github.com/ssandy33/regress/issues/154)). The scored-candidate dashboard (IV rank, earnings, regression signal, scanner score per ticker). *This* is the part that's genuinely blocked — it needs IV-rank computation, persisted scanner output, and per-ticker regression-signal persistence, none of which exist yet. Stays iceboxed; the V1.6 gate's data foundation is the natural place to re-evaluate it from.
 
@@ -186,7 +186,7 @@ Once `v2.0.0` ships, the `v1` line is frozen — no more `v1.X.Y` tags. Pending 
 
 This page is forward-looking only. For the canonical record of every release that has shipped — with dates, summaries, and per-version release notes — see [Changelog](Changelog).
 
-**Bookmark recap:** v1.0.0 → v1.0.10 (point releases on the 1.0 line) · **v1.1.0** (first MINOR — Stock Research page) · v1.1.1 (Stock Research polish) · **v1.2.0** (first MINOR on v1.2 line — per-trade entry-rule compliance + Quality v1 GA) · Platform lane: **Quality v1 CLOSED 2026-05-24** (`quality-v1-shipped` bookmark) · **Contract v1 CLOSED 2026-05-25** (`contract-v1-shipped` bookmark; Wave 2.5 polish under [#35](https://github.com/ssandy33/regress/milestone/35) is rolling polish, not a methodology gate).
+**Bookmark recap:** v1.0.0 → v1.0.10 (point releases on the 1.0 line) · **v1.1.0** (first MINOR — Stock Research page) · v1.1.1 (Stock Research polish) · **v1.2.0** (first MINOR on v1.2 line — per-trade entry-rule compliance + Quality v1 GA) · **v1.6.0** (watchlist approved-universe gate — milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED) · Platform lane: **Quality v1 CLOSED 2026-05-24** (`quality-v1-shipped` bookmark) · **Contract v1 CLOSED 2026-05-25** (`contract-v1-shipped` bookmark; Wave 2.5 polish under [#35](https://github.com/ssandy33/regress/milestone/35) is rolling polish, not a methodology gate).
 
 ---
 
@@ -200,7 +200,9 @@ See [Project Overview](Project-Overview) for current state and positioning conte
 
 ---
 
-*Last updated: 2026-05-25 — Roadmap reformatted to match the [ado-pulse](https://github.com/ssandy33/ado-pulse/wiki/Roadmap) two-layer structure (Strategic initiatives + Version milestones). Top-of-page shipped-detail dump removed; chronology moved to this footer. Forward-only enforcement is now structural — no `> Currently shipped:` / `> Next up:` / `> Rescoping note:` blockquote pointers at the top to accumulate shipped narrative.*
+*Last updated: 2026-06-03 — v1.6.0 shipped (watchlist approved-universe gate). Initiative 6's gate moved to ✅ shipped; milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED. Observability (V1.3, initiative 2) is now next up. The scored Opportunities dashboard ([#154](https://github.com/ssandy33/regress/issues/154)) stays iceboxed.*
+
+*Previous update: 2026-05-25 — Roadmap reformatted to match the [ado-pulse](https://github.com/ssandy33/ado-pulse/wiki/Roadmap) two-layer structure (Strategic initiatives + Version milestones). Top-of-page shipped-detail dump removed; chronology moved to this footer. Forward-only enforcement is now structural — no `> Currently shipped:` / `> Next up:` / `> Rescoping note:` blockquote pointers at the top to accumulate shipped narrative.*
 
 *Previous update: 2026-05-25 — Contract v1 Wave 3 shipped — `openapi-typescript` codegen + alias pattern + 2 router families migrated (PR [#317](https://github.com/ssandy33/regress/pull/317)). Milestone [#28](https://github.com/ssandy33/regress/milestone/28) CLOSED — Contract v1 architecturally complete. `contract-v1-shipped` bookmark applied to merge commit `d07459f`. Wave 2.5 polish punch-list ([#311](https://github.com/ssandy33/regress/issues/311) – [#316](https://github.com/ssandy33/regress/issues/316)) retargeted to new milestone [#35](https://github.com/ssandy33/regress/milestone/35) (rolling polish; not a methodology gate).*
 
