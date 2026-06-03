@@ -13,6 +13,28 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.6.0 — Watchlist (approved-universe gate) (2026-06-03)
+
+**First themed MINOR on the v1.6 line — the watchlist gate.** A persisted list of approved underlyings that the options scanner filters against, so the scanner only surfaces names the trader has already decided they'd own. This ships the *find*-half gate of the [Disciplined opportunity funnel](https://github.com/ssandy33/regress/wiki/Strategy#disciplined-opportunity-funnel) pillar. Implements [PRD #213 — Watchlist Feature](https://github.com/ssandy33/regress/discussions/213) (the approved-universe **gate** only; the scored Opportunities dashboard [#154](https://github.com/ssandy33/regress/issues/154) stays iceboxed pending IV-rank computation + persisted scanner output). **Closes [milestone #36 — V1.6 — Watchlist (approved-universe gate)](https://github.com/ssandy33/regress/milestone/36).** Three issues closed ([#321](https://github.com/ssandy33/regress/issues/321), [#322](https://github.com/ssandy33/regress/issues/322), [#323](https://github.com/ssandy33/regress/issues/323)), single integration branch `feat/v1.6.0`, single PR ([#325](https://github.com/ssandy33/regress/pull/325)), squash-merged 2026-06-03, merge commit [`2949743`](https://github.com/ssandy33/regress/commit/29497431ac132649e35ffd8a8c630cb24c3d2914).
+
+### Added
+
+- **Watchlist tab in Settings** ([#323](https://github.com/ssandy33/regress/issues/323)) — add / remove / view your approved underlyings. New `WatchlistSection.jsx` under Settings.
+- **Watchlist data model + REST API** ([#321](https://github.com/ssandy33/regress/issues/321)) — new Internal endpoints under `/api/watchlist` (add / remove / list) with persistence. `response_model` enforced per the API contract discipline; the new `POST /api/watchlist` is registered in the OpenAPI snapshot's Group E contract exclusions.
+
+### Changed
+
+- **Options scanner now filters to the watchlist** ([#322](https://github.com/ssandy33/regress/issues/322)) — the scanner only surfaces candidates for approved tickers. An **empty watchlist returns an explanatory empty result, not an error** — the gate reads as working rather than broken.
+
+### Notes
+
+- **Scope is deliberately the gate, not the dashboard.** PRD #213 keeps V1.6 minimal (add/remove/list + scanner pre-filter). Per-ticker metadata and signals are deferred; the scored Opportunities section ([#154](https://github.com/ssandy33/regress/issues/154)) stays iceboxed.
+- **Phase 5.5 review.** CodeRabbit was rate-limited and did not review; a substitute finapp-code-reviewer pass ran with no blocking findings. The one non-blocking finding — `add_ticker` atomicity — was filed as follow-up [#326](https://github.com/ssandy33/regress/issues/326) (P3).
+- **All three issues auto-closed on the squash merge** (GitHub's multi-issue close was complete this time; no manual straggler-closing needed — verified per-issue).
+- **Version bump.** `FastAPI(version=...)` bumped `1.0.0` → `1.6.0`; the `info.version` change surfaced in `backend/openapi/openapi.json` as expected per CLAUDE.md.
+
+---
+
 ## Platform: Contract v1 Wave 3 — openapi-typescript codegen + alias pattern + 2 router families migrated (2026-05-25)
 
 **Platform-lane methodology infrastructure — no SemVer tag** per the Roadmap's [Versioning](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) section. **Closes [milestone #28 — Contract v1 — OpenAPI as Source of Truth](https://github.com/ssandy33/regress/milestone/28).** Wave 3 of 3, anchored to [PRD #262](https://github.com/ssandy33/regress/discussions/262). The user-facing payoff of Contract v1: the frontend now consumes the OpenAPI snapshot as typed responses with IDE autocomplete and a CI drift gate. Single integration branch (`feat/contract-v1-wave-3`), single PR ([#317](https://github.com/ssandy33/regress/pull/317), merge commit [`d07459f`](https://github.com/ssandy33/regress/commit/d07459f8d42636edab3e980d2b49c557bd8ff7ba)), closes [#306](https://github.com/ssandy33/regress/issues/306) + [#307](https://github.com/ssandy33/regress/issues/307) (#307 closed manually post-merge per multi-issue squash auto-close non-determinism).
