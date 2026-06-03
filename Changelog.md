@@ -13,6 +13,30 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.6.1 — Watchlist promoted to top-level nav item (2026-06-03)
+
+**UX follow-up to the v1.6.0 watchlist gate.** The watchlist now has a dedicated `/watchlist` page reachable from a **top-level nav item** (between Options and Journal) instead of living buried in a Settings tab. The old Settings → Watchlist tab is removed so there's a single home for it. Frontend-only patch; no API, schema, or behavior change to the gate itself. Single issue closed ([#327](https://github.com/ssandy33/regress/issues/327)), single integration branch `feat/v1.6.1`, single PR ([#328](https://github.com/ssandy33/regress/pull/328)), squash-merged 2026-06-03, merge commit [`58ad024`](https://github.com/ssandy33/regress/commit/58ad0245314a617ef15627b67e0ff1a93042cddf).
+
+### Added
+
+- **Top-level Watchlist nav item + dedicated `/watchlist` page** ([#327](https://github.com/ssandy33/regress/issues/327)) — the watchlist is now reachable directly from the top nav (positioned between Options and Journal), backed by a new `frontend/app/watchlist/page.jsx` route + `WatchlistPage` component. No longer requires navigating into Settings.
+
+### Changed
+
+- **Top nav now shows an active-state highlight** on the current page — small consistency polish that landed with the nav-item addition.
+
+### Removed
+
+- **Settings → Watchlist tab removed** — the watchlist now has a single home (the top-level page), so the Settings tab was dropped to avoid two entry points.
+
+### Notes
+
+- **Phase 5.5 review.** CodeRabbit reviewed (rate limit had reset): **1 trivial nitpick, 0 actionable.** The nitpick (a redundant `ssr:false`) was triaged and **rejected** for consistency with sibling pages; rationale documented in a PR comment.
+- **Version bump.** `FastAPI(version=...)` bumped `1.6.0` → `1.6.1` to keep the API version aligned with the release tag, even though the change is frontend-only. Only `info.version` changed in `backend/openapi/openapi.json`, the expected diff per CLAUDE.md.
+- **Non-required `Frontend Playwright (shakedown)` check** is `continue-on-error` and not a merge gate; all required checks (backend-unit, backend-integration, frontend lint+build, CodeQL/Analyze) were green on the tagged commit.
+
+---
+
 ## v1.6.0 — Watchlist (approved-universe gate) (2026-06-03)
 
 **First themed MINOR on the v1.6 line — the watchlist gate.** A persisted list of approved underlyings that the options scanner filters against, so the scanner only surfaces names the trader has already decided they'd own. This ships the *find*-half gate of the [Disciplined opportunity funnel](https://github.com/ssandy33/regress/wiki/Strategy#disciplined-opportunity-funnel) pillar. Implements [PRD #213 — Watchlist Feature](https://github.com/ssandy33/regress/discussions/213) (the approved-universe **gate** only; the scored Opportunities dashboard [#154](https://github.com/ssandy33/regress/issues/154) stays iceboxed pending IV-rank computation + persisted scanner output). **Closes [milestone #36 — V1.6 — Watchlist (approved-universe gate)](https://github.com/ssandy33/regress/milestone/36).** Three issues closed ([#321](https://github.com/ssandy33/regress/issues/321), [#322](https://github.com/ssandy33/regress/issues/322), [#323](https://github.com/ssandy33/regress/issues/323)), single integration branch `feat/v1.6.0`, single PR ([#325](https://github.com/ssandy33/regress/pull/325)), squash-merged 2026-06-03, merge commit [`2949743`](https://github.com/ssandy33/regress/commit/29497431ac132649e35ffd8a8c630cb24c3d2914).
