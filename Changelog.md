@@ -13,6 +13,24 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.6.2 — QA environment (2026-06-12)
+
+**A dedicated QA environment, stood up as a second Docker Compose stack on the same VPS as prod.** `regress-qa` runs backend + frontend only, served at `qa.regression.shawnjsandy.com`; the existing prod Caddy terminates TLS for the QA subdomain and reverse-proxies to the QA containers across a shared external `caddy_net` network. This is the same-VPS precursor to a future dedicated QA host ([#324](https://github.com/ssandy33/regress/issues/324)) — every artifact is forward-portable. Infra/deploy tooling only: no user-facing app change, no API or schema change. Released as a PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (interleaved point release, no themed milestone). Single issue closed ([#330](https://github.com/ssandy33/regress/issues/330)), single PR ([#331](https://github.com/ssandy33/regress/pull/331)), squash-merged 2026-06-12, merge commit [`f55ce7f`](https://github.com/ssandy33/regress/commit/f55ce7f1fc7b8c848ac52bd1b57b43b70794e2b5).
+
+### Added
+
+- **QA compose stack** (`docker-compose.qa.yml`) — backend + frontend only (no Caddy/Loki/Grafana), namespaced volume `regress-qa_qa_sqlite_data`, tighter memory caps (backend 384M / frontend 192M), Axiom-only observability on a dedicated dataset (`regression-tool-qa`), Schwab in degraded mode.
+- **QA site block on prod Caddy** (`deploy/Caddyfile`, `docker-compose.prod.yml`) + shared external `caddy_net` network so the single prod Caddy can serve `qa.<domain>` across both stacks.
+- **Operator tooling** — `deploy/qa-deploy.sh` (deploy/update the QA stack), `deploy/qa-refresh-db.sh` (idempotent in-place restore of the QA DB from the latest prod snapshot), `backend/scripts/qa_snapshot.py` (snapshot helper), `deploy/qa/README.md` runbook + `deploy/qa/.env.template`.
+- **Tests + CI** — 23 unit tests covering the QA compose config + a `qa-compose-validate` CI job.
+
+### Notes
+
+- **TLS cert re-issuance (completed).** Because `deploy/Caddyfile` changed, this release's prod deploy wiped the `caddy_data` volume and re-issued **all** TLS certs (prod + qa). The prod deploy ran green and prod was verified healthy post-deploy: `https://regression.shawnjsandy.com` serves a fresh valid Let's Encrypt cert (expires 2026-09-10) and `/api/health` returns `ok`.
+- **Remaining manual rollout (post-tag gates).** The QA environment is **not live yet**. Until the operator runs the rollout steps, `qa.regression.shawnjsandy.com` returns a Caddy **502** — expected, the QA upstream containers don't exist until deployed. DNS (both domains) and `caddy_net` already exist on the box, and the prod deploy that activates the QA Caddy block already ran via this release. Remaining operator steps: (1) create the QA GitHub OAuth app with callback `https://qa.regression.shawnjsandy.com/api/auth/callback/github`, (2) clone the repo to `/root/regress-qa` and create its `.env` from `deploy/qa/.env.template` (fresh `NEXTAUTH_SECRET`, `AXIOM_DATASET=regression-tool-qa`, no Schwab key), (3) `bash deploy/qa-deploy.sh`, (4) `bash deploy/qa-refresh-db.sh`. Full runbook: `deploy/qa/README.md`.
+
+---
+
 ## v1.6.1 — Watchlist promoted to top-level nav item (2026-06-03)
 
 **UX follow-up to the v1.6.0 watchlist gate.** The watchlist now has a dedicated `/watchlist` page reachable from a **top-level nav item** (between Options and Journal) instead of living buried in a Settings tab. The old Settings → Watchlist tab is removed so there's a single home for it. Frontend-only patch; no API, schema, or behavior change to the gate itself. Single issue closed ([#327](https://github.com/ssandy33/regress/issues/327)), single integration branch `feat/v1.6.1`, single PR ([#328](https://github.com/ssandy33/regress/pull/328)), squash-merged 2026-06-03, merge commit [`58ad024`](https://github.com/ssandy33/regress/commit/58ad0245314a617ef15627b67e0ff1a93042cddf).
