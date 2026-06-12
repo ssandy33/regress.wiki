@@ -186,7 +186,7 @@ Once `v2.0.0` ships, the `v1` line is frozen — no more `v1.X.Y` tags. Pending 
 
 This page is forward-looking only. For the canonical record of every release that has shipped — with dates, summaries, and per-version release notes — see [Changelog](Changelog).
 
-**Bookmark recap:** v1.0.0 → v1.0.10 (point releases on the 1.0 line) · **v1.1.0** (first MINOR — Stock Research page) · v1.1.1 (Stock Research polish) · **v1.2.0** (first MINOR on v1.2 line — per-trade entry-rule compliance + Quality v1 GA) · **v1.6.0** (watchlist approved-universe gate — milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED) · v1.6.1 (watchlist promoted to top-level nav item) · Platform lane: **Quality v1 CLOSED 2026-05-24** (`quality-v1-shipped` bookmark) · **Contract v1 CLOSED 2026-05-25** (`contract-v1-shipped` bookmark; Wave 2.5 polish under [#35](https://github.com/ssandy33/regress/milestone/35) is rolling polish, not a methodology gate).
+**Bookmark recap:** v1.0.0 → v1.0.10 (point releases on the 1.0 line) · **v1.1.0** (first MINOR — Stock Research page) · v1.1.1 (Stock Research polish) · **v1.2.0** (first MINOR on v1.2 line — per-trade entry-rule compliance + Quality v1 GA) · **v1.6.0** (watchlist approved-universe gate — milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED) · v1.6.1 (watchlist promoted to top-level nav item) · v1.6.2 (QA environment — same-VPS second compose stack at `qa.` subdomain) · Platform lane: **Quality v1 CLOSED 2026-05-24** (`quality-v1-shipped` bookmark) · **Contract v1 CLOSED 2026-05-25** (`contract-v1-shipped` bookmark; Wave 2.5 polish under [#35](https://github.com/ssandy33/regress/milestone/35) is rolling polish, not a methodology gate).
 
 ---
 
@@ -200,7 +200,9 @@ See [Project Overview](Project-Overview) for current state and positioning conte
 
 ---
 
-*Last updated: 2026-06-03 — v1.6.1 shipped (watchlist promoted to a top-level `/watchlist` nav item; UX follow-up to the v1.6.0 gate). Frontend-only patch, no initiative phase change; #327 has no milestone. Observability (V1.3, initiative 2) remains next up.*
+*Last updated: 2026-06-12 — v1.6.2 shipped (QA environment — second Docker Compose stack on the same VPS, served at `qa.regression.shawnjsandy.com` via the existing prod Caddy + shared `caddy_net`). Infra/deploy tooling only; PATCH on the v1.6 line, no initiative phase change; #330 has no milestone. Remaining manual rollout (QA OAuth app + `/root/regress-qa` clone + `qa-deploy.sh` + `qa-refresh-db.sh`) is surfaced in the [v1.6.2 release notes](https://github.com/ssandy33/regress/releases/tag/v1.6.2). Observability (V1.3, initiative 2) remains next up.*
+
+*Previous update: 2026-06-03 — v1.6.1 shipped (watchlist promoted to a top-level `/watchlist` nav item; UX follow-up to the v1.6.0 gate). Frontend-only patch, no initiative phase change; #327 has no milestone. Observability (V1.3, initiative 2) remains next up.*
 
 *Previous update: 2026-06-03 — v1.6.0 shipped (watchlist approved-universe gate). Initiative 6's gate moved to ✅ shipped; milestone [#36](https://github.com/ssandy33/regress/milestone/36) CLOSED. Observability (V1.3, initiative 2) is now next up. The scored Opportunities dashboard ([#154](https://github.com/ssandy33/regress/issues/154)) stays iceboxed.*
 
