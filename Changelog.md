@@ -13,6 +13,24 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.6.3 — QA live-rollout fixes (2026-06-12)
+
+**A bundle of three ops-script bugs surfaced during the live QA-environment rollout on the VPS earlier today (post-v1.6.2).** All three are fixed with regression tests. Deploy/ops tooling only: no user-facing app change, no API or schema change. Released as a PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (fix bundle for v1.6.2's QA rollout). Two issues closed ([#332](https://github.com/ssandy33/regress/issues/332), high; [#334](https://github.com/ssandy33/regress/issues/334), critical), single PR ([#333](https://github.com/ssandy33/regress/pull/333)), squash-merged 2026-06-12, merge commit [`9fc16e0`](https://github.com/ssandy33/regress/commit/9fc16e0c02e8110b1dabc48e82206d90dcbc64db).
+
+### Fixed
+
+- **CRITICAL — cross-environment traffic bleed** ([#334](https://github.com/ssandy33/regress/issues/334)) — the prod Caddy was round-robining live production traffic into the QA backend/frontend because the QA service names collided with prod on the shared external `caddy_net` network. Backend and frontend now **leave `caddy_net`** in `docker-compose.prod.yml` / `docker-compose.qa.yml`, so prod and QA can no longer cross-route. Mitigated live the same day by disconnecting the QA stack from `caddy_net` (window 2026-06-12 ~08:25–08:45 UTC, ~20 min exposure); this release makes the fix permanent in the compose definitions.
+- **prod backups refuse to guess the volume** ([#332](https://github.com/ssandy33/regress/issues/332)) — `deploy/backup.sh` selected the SQLite volume with a loose `grep sqlite_data | head -1`, which — now that the QA volume exists — matched `regress-qa_qa_sqlite_data` first (`-` sorts before `_`) and **would have backed up the QA database instead of prod.** Now uses an exact prod-volume name match plus a refuse-to-guess guard that restarts the backend and exits non-zero if the prod volume isn't found.
+- **QA DB refresh scrubs Schwab tokens** ([#332](https://github.com/ssandy33/regress/issues/332)) — `deploy/qa-refresh-db.sh` restores a prod snapshot into QA; prod snapshots carry encrypted Schwab tokens in `app_settings`, and the backend's fail-closed startup check raised `EncryptionKeyMissing` (QA's intended degraded mode), which bricked qa-backend. The restore now scrubs the four `ENCRYPTED_SETTING_KEYS` rows before restart so qa-backend boots degraded as intended (and prod's encrypted secrets no longer live in the QA volume). A regression test imports `ENCRYPTED_SETTING_KEYS` from `app.services.encryption` so the script's DELETE list and the canonical key list cannot drift.
+- **`python` → `python3` on the host** ([#332](https://github.com/ssandy33/regress/issues/332)) — the VPS has no bare `python` binary; snapshot auto-selection now uses `python3`.
+
+### Notes
+
+- **No cert wipe this release.** `deploy/Caddyfile` did not change, so unlike v1.6.2 this deploy did not wipe `caddy_data` or re-issue TLS certs. `docker-compose.prod.yml` did change (backend/frontend leave `caddy_net`) → prod containers recreated on deploy. Prod verified healthy post-deploy: `https://regression.shawnjsandy.com` → 307 `/dashboard`, `/api/health` → `{"status":"ok"}`.
+- **QA intentionally offline (502).** The QA environment is offline until the post-release VPS redeploy, which the orchestrator runs immediately after this release. Expected state, not a regression.
+
+---
+
 ## v1.6.2 — QA environment (2026-06-12)
 
 **A dedicated QA environment, stood up as a second Docker Compose stack on the same VPS as prod.** `regress-qa` runs backend + frontend only, served at `qa.regression.shawnjsandy.com`; the existing prod Caddy terminates TLS for the QA subdomain and reverse-proxies to the QA containers across a shared external `caddy_net` network. This is the same-VPS precursor to a future dedicated QA host ([#324](https://github.com/ssandy33/regress/issues/324)) — every artifact is forward-portable. Infra/deploy tooling only: no user-facing app change, no API or schema change. Released as a PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (interleaved point release, no themed milestone). Single issue closed ([#330](https://github.com/ssandy33/regress/issues/330)), single PR ([#331](https://github.com/ssandy33/regress/pull/331)), squash-merged 2026-06-12, merge commit [`f55ce7f`](https://github.com/ssandy33/regress/commit/f55ce7f1fc7b8c848ac52bd1b57b43b70794e2b5).
