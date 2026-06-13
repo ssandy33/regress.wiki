@@ -19,7 +19,9 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 | [Fast fundamentals cache](#fast-fundamentals-cache--later--v-future) | Feature | ⏳ later | [V-future](https://github.com/ssandy33/regress/milestone/4) | [#291](https://github.com/ssandy33/regress/issues/291) | A throttle-free data layer every analytics screen reads from |
 | [Trade sync & wheel analytics](#trade-sync--wheel-analytics--later--v15) | Feature | ⏳ later | [V1.5](https://github.com/ssandy33/regress/milestone/34) | [#161](https://github.com/ssandy33/regress/issues/161) (P0), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
 | [OKR scorecard + recovery AI](#okr-scorecard--recovery-plan-ai--later--v-future) | Feature | ⏳ later | [V-future](https://github.com/ssandy33/regress/milestone/9) | [#157](https://github.com/ssandy33/regress/issues/157) (P0), [#159](https://github.com/ssandy33/regress/issues/159) (P0), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
-| [V1.4 — UX polish](#v14--ux-polish--pr-review-follow-ups--ongoing-fill-in) | Cross-cutting | ⏳ ongoing | [V1.4](https://github.com/ssandy33/regress/milestone/8) | ~25 open | Pays down PR-review + rough-edge debt without stalling themed releases |
+| [Deploy hardening](#deploy-hardening--ongoing-fill-in) | Cross-cutting | ⏳ ongoing | [Deploy hardening](https://github.com/ssandy33/regress/milestone/39) | 5 open | Hardens the deploy/ops path — promotion, healthchecks, credential resolution, sign-in robustness |
+| [Scanner Education](#scanner-education--later) | Feature | ⏳ later | [Scanner Education](https://github.com/ssandy33/regress/milestone/40) | 6 open | An educational layer over the Options Scanner — risk context, comparison view, beginner mode |
+| [V1.4 — UX polish](#v14--ux-polish--pr-review-follow-ups--ongoing-fill-in) | Cross-cutting | ⏳ ongoing | [V1.4](https://github.com/ssandy33/regress/milestone/8) | 18 open | Pays down PR-review + rough-edge debt without stalling themed releases |
 | [Opportunities dashboard](#disciplined-opportunity-funnel--icebox-the-scored-surface) | Feature | ❄️ icebox | unscheduled | [#154](https://github.com/ssandy33/regress/issues/154) | The scored-candidate "find" surface — deliberately deferred |
 
 **Status key:** ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later (scheduled, not next) · ❄️ icebox (believed-in, blocked or deferred).
@@ -119,11 +121,31 @@ _[milestone #35](https://github.com/ssandy33/regress/milestone/35) · rolling po
 
 _[milestone #8](https://github.com/ssandy33/regress/milestone/8) · cross-cutting (spans pillars)_
 
-**What it is.** A running bundle of ~25 small items, each under a day — shared-component consolidation ([#115](https://github.com/ssandy33/regress/issues/115)), Schwab import edge cases ([#121](https://github.com/ssandy33/regress/issues/121)), test-coverage backfill ([#86](https://github.com/ssandy33/regress/issues/86), [#122](https://github.com/ssandy33/regress/issues/122), [#123](https://github.com/ssandy33/regress/issues/123)), dashboard notional reconciliation ([#133](https://github.com/ssandy33/regress/issues/133)), and more — paying down PR-review debt and rough edges.
+**What it is.** A running bundle of small items, each under a day — shared-component consolidation ([#115](https://github.com/ssandy33/regress/issues/115)), test-coverage backfill ([#86](https://github.com/ssandy33/regress/issues/86)), dashboard notional reconciliation ([#133](https://github.com/ssandy33/regress/issues/133)), a configurable 8th KPI tile for CSP metrics ([#202](https://github.com/ssandy33/regress/issues/202)), and more — paying down PR-review debt and rough edges.
 
 **Why it's on the list.** It keeps the cockpit polished without holding any themed release hostage to small items; picked up opportunistically between releases, in parallel with the main track.
 
-**Where it stands.** Open, ~25 items, one closed.
+**Where it stands.** Open, 18 items, one closed. _Trimmed 2026-06-13: the deploy/ops items ([#221](https://github.com/ssandy33/regress/issues/221), [#232](https://github.com/ssandy33/regress/issues/232), [#326](https://github.com/ssandy33/regress/issues/326), [#335](https://github.com/ssandy33/regress/issues/335)) split out to the new **Deploy hardening** milestone, the Scanner-education feature work ([#191](https://github.com/ssandy33/regress/issues/191)–[#195](https://github.com/ssandy33/regress/issues/195), [#201](https://github.com/ssandy33/regress/issues/201)) to **Scanner Education**, and three no-near-term-driver items ([#121](https://github.com/ssandy33/regress/issues/121), [#122](https://github.com/ssandy33/regress/issues/122), [#123](https://github.com/ssandy33/regress/issues/123)) iceboxed._
+
+### Deploy hardening · ⏳ ongoing fill-in
+
+_[milestone #39](https://github.com/ssandy33/regress/milestone/39) · deploy/ops theme_
+
+**What it is.** A focused bundle of deploy- and ops-path hardening pulled together once the QA stack made them tractable: image-pinned promotion with gated environments ([#324](https://github.com/ssandy33/regress/issues/324)), the frontend healthcheck probing a redirect and reporting a dead app as healthy ([#232](https://github.com/ssandy33/regress/issues/232)), a stale DB credential row silently overriding an env-supplied half ([#221](https://github.com/ssandy33/regress/issues/221)), the non-atomic `add_ticker` present-check-then-insert ([#326](https://github.com/ssandy33/regress/issues/326)), and a broken GitHub sign-in button when `NEXTAUTH_SECRET` is set but `GITHUB_ID` is empty ([#335](https://github.com/ssandy33/regress/issues/335)).
+
+**Why it's on the list.** These are the rough edges that turn a routine deploy into an incident — a healthcheck that lies, a credential resolution that picks the wrong half, a sign-in page that breaks on a misconfig. Grouping them gives the deploy path one coherent hardening pass instead of scattering them across themed releases.
+
+**Where it stands.** Five issues open. [#232](https://github.com/ssandy33/regress/issues/232) was unblocked 2026-06-13 — the QA stack ([#330](https://github.com/ssandy33/regress/issues/330), shipped v1.6.2) now provides the container-up healthcheck validation cycle whose absence caused its May deferral.
+
+### Scanner Education · ⏳ later
+
+_[milestone #40](https://github.com/ssandy33/regress/milestone/40) · feature theme · [Disciplined opportunity funnel](Strategy#disciplined-opportunity-funnel) pillar_
+
+**What it is.** An educational layer over the Options Scanner that helps a less-experienced trader read what the scanner is showing them: a sticky risk panel for the highlighted row ([#191](https://github.com/ssandy33/regress/issues/191)), earnings/news context inside the trade window ([#192](https://github.com/ssandy33/regress/issues/192)), a comparison view for 2–3 selected strikes ([#193](https://github.com/ssandy33/regress/issues/193)), a beginner-mode global toggle ([#194](https://github.com/ssandy33/regress/issues/194)), a per-row P/L scenario sparkline ([#195](https://github.com/ssandy33/regress/issues/195)), and a spec-drift cleanup pass ([#201](https://github.com/ssandy33/regress/issues/201)).
+
+**Why it's on the list.** The scanner surfaces candidates but doesn't yet teach the trader *why* one strike is riskier than another; this closes that gap, reinforcing disciplined selection rather than just listing rows.
+
+**Where it stands.** Six issues open, none started — a coherent feature bundle awaiting a slot after the themed releases ahead of it.
 
 ### Beyond V1.5 — unmilestoned bets
 
@@ -151,7 +173,9 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-06-13 — Roadmap rewritten for first-60-seconds readability (no scope or status changes). Added the orientation paragraph + at-a-glance table on top; consolidated the two scattered versioning sections ("Version-cutting strategy" + "Versioning details") into one "Versioning rationale" near the end; removed the in-body "Shipped releases / bookmark recap" block as a forward-only leak (that detail lives in the [Changelog](Changelog) and this footer); and reordered the six initiatives into explicit Feature-lane / Platform-spine groupings in build sequence. Mirrors milestones #4 / #5 / #8 / #9 / #29 / #34 / #35 as of today. Observability (V1.3) remains next up.*
+*Last updated: 2026-06-13 — Milestone-structure sync (no release). Created two milestones — **Deploy hardening** ([#39](https://github.com/ssandy33/regress/milestone/39), 5 issues: #324/#221/#232/#326/#335) and **Scanner Education** ([#40](https://github.com/ssandy33/regress/milestone/40), 6 issues: #191–#195/#201) — both split out of V1.4. Iceboxed #121/#122/#123 (no near-term driver). Assigned #202 to V1.4. **V1.4 dropped from ~30 → 18 open.** #232 noted UNBLOCKED by the QA stack (#330). Wiki synced as part of the cleanup (not a release) per the milestone-structure-sync convention.*
+
+*Previous update: 2026-06-13 — Roadmap rewritten for first-60-seconds readability (no scope or status changes). Added the orientation paragraph + at-a-glance table on top; consolidated the two scattered versioning sections ("Version-cutting strategy" + "Versioning details") into one "Versioning rationale" near the end; removed the in-body "Shipped releases / bookmark recap" block as a forward-only leak (that detail lives in the [Changelog](Changelog) and this footer); and reordered the six initiatives into explicit Feature-lane / Platform-spine groupings in build sequence. Mirrors milestones #4 / #5 / #8 / #9 / #29 / #34 / #35 as of today. Observability (V1.3) remains next up.*
 
 *Previous update: 2026-06-12 — v1.6.3 shipped (QA live-rollout fixes — a fix bundle for the v1.6.2 QA rollout). CRITICAL: prod traffic no longer bleeds into the QA stack (backend/frontend leave the shared `caddy_net`; was mitigated live ~20 min same day). Also: `backup.sh` now refuses to guess the SQLite volume so prod backups can't accidentally target the QA DB, and `qa-refresh-db.sh` scrubs Schwab tokens so qa-backend boots degraded. Deploy/ops tooling only; PATCH on the v1.6 line, no initiative phase change; #332/#334 have no milestone.*
 
