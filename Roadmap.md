@@ -1,6 +1,13 @@
 # Roadmap
 
-We're building two durable bets in parallel. The **platform spine** — invisible to the trader — rebuilds the foundation so features ship fast without breaking: Quality v1 (the test pyramid) and Contract v1 (a frozen OpenAPI contract) are done, leaving **Platform v2**, the Python → TypeScript backend port, as the spine's payoff. The **feature lanes** close the trader's learning loop on top of that foundation — observability, a throttle-free fundamentals cache, cycle-level wheel analytics, and an OKR scorecard. The one thing we're deliberately **not** building yet is the scored **Opportunities dashboard** (the "find" half of the funnel): it needs IV-rank computation, persisted scanner output, and per-ticker regression signals that don't exist yet, so only the watchlist *gate* in front of it shipped (v1.6.0). **Where things stand (June 2026):** the watchlist gate shipped, Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start, and **Observability (V1.3) is next up** as the next trader-facing release.
+We're building two durable bets in parallel, on top of the rules engine that shipped in v1.0:
+
+- **🛠 Platform spine** (invisible to the trader) — rebuilds the foundation so features ship fast without breaking. Quality v1 (the test pyramid) and Contract v1 (a frozen OpenAPI contract) are done; **Platform v2**, the Python → TypeScript backend port, is the spine's payoff and all that remains.
+- **✨ Feature lanes** (what the trader sees) — close the learning loop on that foundation: observability, a throttle-free fundamentals cache, cycle-level wheel analytics, and an OKR scorecard.
+
+**Deliberately not building yet:** the scored **Opportunities dashboard** (the "find" half of the funnel). It needs IV-rank computation, persisted scanner output, and per-ticker regression signals that don't exist yet — so only the watchlist *gate* in front of it shipped (v1.6.0).
+
+**Where things stand (June 2026):** the watchlist gate shipped; Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start; and **Observability (V1.3) is next up** as the next trader-facing release.
 
 ## At a glance
 
