@@ -65,6 +65,17 @@ Between CI going green and merge, CodeRabbit's automated review comments are fet
 
 The release-manager owns the merge. For a routine change that is a plain merge to `main`. For a **release-worthy** change the same pass also tags the version, publishes the GitHub release, closes the milestone, and updates the wiki [Roadmap](Roadmap) and [Changelog](Changelog).
 
+**Deploy promotion model** (since [#336](https://github.com/ssandy33/regress/pull/336)) — merging is no longer the same as shipping to production:
+
+| Trigger | Deploys to |
+|---|---|
+| Merge to `main` | **QA** — `qa.regression.shawnjsandy.com`, tracks `main` HEAD |
+| Publish a `-rc.N` pre-release | **QA** — validate the exact tag before promoting |
+| Publish a full GitHub Release | **Production** — `regression.shawnjsandy.com`, deploys the released tag |
+| `workflow_dispatch` | Either stack — break-glass |
+
+Production only moves when a GitHub Release is **published** — the release *is* the deploy gate, and prod checks out the exact released tag (not `main`). So `main` reflects what's on QA, not prod. RC pre-releases (`vX.Y.Z-rc.N`) deploy to QA so the precise tag can be validated before the full release promotes it to production.
+
 ## Cross-cutting rules
 
 - **Tests are mandatory** — every acceptance criterion has automated coverage before merge.
