@@ -13,6 +13,36 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.6.5 — Image-pinned promotion (GHCR) (2026-06-14)
+
+**Deploys now ship the exact artifact CI built, and prod runs the same bytes QA validated.** This release rewires *how* code reaches the servers — build-once-in-CI → push to GHCR → pull-by-digest — replacing the old build-on-the-box model. No app, API, or schema change. Anchored to the [Image-pinned deploys milestone (#41)](https://github.com/ssandy33/regress/milestone/41) and [ADR #338](https://github.com/ssandy33/regress/discussions/338); the registry-pinned-deploy half of epic [#324](https://github.com/ssandy33/regress/issues/324) plus its five sub-issues. Shipped as integration PR [#345](https://github.com/ssandy33/regress/pull/345) (squash-merge, auto-closed all six issues) followed by hotfix PR [#346](https://github.com/ssandy33/regress/pull/346); tagged on main HEAD [`c353385`](https://github.com/ssandy33/regress/commit/c353385a047cf58647917d73a035b101126e5eee). PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (deploy-mechanics only). First release cut under the **build-once → digest-promote** model: QA was validated live on Deploy run [`27493667987`](https://github.com/ssandy33/regress/actions/runs/27493667987) (pull-by-digest + smoke gate green) before the prod release was published, and the prod cutover ran green on Deploy run [`27493935488`](https://github.com/ssandy33/regress/actions/runs/27493935488) (`promote-prod` re-tagged the recorded QA digest, `deploy-prod` pulled it + passed the smoke gate).
+
+### Changed — deploy mechanics
+
+- **Build once in CI, deploy that exact artifact** ([#340](https://github.com/ssandy33/regress/issues/340)) — CI builds the frontend + backend images and pushes them to GHCR. Deploys pull those images **by digest** ([#341](https://github.com/ssandy33/regress/issues/341)) — the box no longer builds anything itself. Ends the "green in CI, breaks on the box" drift class.
+- **Prod runs the same bytes QA validated** ([#342](https://github.com/ssandy33/regress/issues/342)) — promotion to prod is a registry **re-tag of the QA-validated digest**, never a rebuild. The artifact QA smoke-tested is byte-for-byte what prod serves.
+- **Post-deploy smoke gate** ([#343](https://github.com/ssandy33/regress/issues/343)) — a deploy now fails fast if the freshly-deployed app doesn't actually serve. No more silent half-deploys.
+- **Deploy-aware weekly GHCR retention prune** ([#344](https://github.com/ssandy33/regress/issues/344)) — a scheduled Action prunes old images while protecting digests still referenced by a live deploy.
+
+### Fixed
+
+- **Deploy `startup_failure` on the GHCR push** ([#346](https://github.com/ssandy33/regress/pull/346)) — the reusable-workflow permission cap blocked the called `ci.yml` build job from pushing to GHCR. `deploy.yml`'s `ci` job now grants `packages: write`. Without this the first push-to-main after the rewrite produced a 0-job `startup_failure`.
+
+### Deploy model (recap)
+
+`push to main` → CI build + push to GHCR → `deploy-qa` pulls by digest → post-deploy smoke gate → `record-qa-digest`. Publishing a release fires `promote-prod` (re-tag the recorded QA digest to the release tag) → `deploy-prod` (pull the promoted digest + smoke gate). Prod jobs only run on `release: published`.
+
+### Notes
+
+- **Known follow-up (non-blocking).** Three CodeRabbit findings to pin GitHub Actions to commit SHAs were deferred to a future repo-wide workflow-hardening pass.
+- **No migration required.** Operational change only; no user action on upgrade.
+
+### Refs
+
+- Epic: [#324](https://github.com/ssandy33/regress/issues/324) · Sub-issues: [#340](https://github.com/ssandy33/regress/issues/340), [#341](https://github.com/ssandy33/regress/issues/341), [#342](https://github.com/ssandy33/regress/issues/342), [#343](https://github.com/ssandy33/regress/issues/343), [#344](https://github.com/ssandy33/regress/issues/344) · ADR: [#338](https://github.com/ssandy33/regress/discussions/338) · Release: [v1.6.5](https://github.com/ssandy33/regress/releases/tag/v1.6.5)
+
+---
+
 ## v1.6.4 — Deploy hardening (2026-06-14)
 
 **Sign-in robustness, healthcheck honesty, and two backend reliability fixes.** Anchored to the [Deploy hardening milestone (#39)](https://github.com/ssandy33/regress/milestone/39); four issues, four commits, shipped as the single integration PR ([#339](https://github.com/ssandy33/regress/pull/339)), squash-merged 2026-06-14, merge commit [`08db9b8`](https://github.com/ssandy33/regress/commit/08db9b8a716ee7ce7139e972d5532347aa9f662f). PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (deploy/ops + bugfix theme, no user-facing feature). First release cut under the **main→QA, release→prod** promotion model: the #232 healthcheck change was validated live on the QA stack (qa-frontend `Up (healthy)`, probe exit codes `0 0 0`, `/auth/signin`→200 / `/`→307) before the prod release was published.
