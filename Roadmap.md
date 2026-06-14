@@ -7,14 +7,13 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 
 **Deliberately not building yet:** the scored **Opportunities dashboard** (the "find" half of the funnel). It needs IV-rank computation, persisted scanner output, and per-ticker regression signals that don't exist yet — so only the watchlist *gate* in front of it shipped (v1.6.0).
 
-**Where things stand (June 2026):** the watchlist gate shipped; Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start; and **Observability (V1.3) is next up** as the next trader-facing release.
+**Where things stand (June 2026):** the watchlist gate shipped; the **v1.6.4 deploy-hardening** pass shipped (honest healthcheck, env-wins credentials, atomic ticker insert, sign-in robustness); **v1.6.5 — Image-pinned deploys** is the next deploy item (its smoke gate's #232 dependency just landed); Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start; and the next trader-facing themed release is **Covered Call decision support (v1.7.0)**.
 
 ## At a glance
 
 | Name | Lane | Status | Horizon | Open work | What it unlocks |
 |---|---|---|---|---|---|
-| [v1.6.4 — Deploy hardening](https://github.com/ssandy33/regress/milestone/39) | Cross-cutting | ⏭️ | Next | [#221](https://github.com/ssandy33/regress/issues/221), [#326](https://github.com/ssandy33/regress/issues/326), [#335](https://github.com/ssandy33/regress/issues/335), [#232](https://github.com/ssandy33/regress/issues/232) | Four deploy/ops reliability fixes — healthcheck, credential precedence, atomic ticker insert, sign-in robustness |
-| [v1.6.5 — Image-pinned deploys (ADR #338)](https://github.com/ssandy33/regress/milestone/41) | Platform | ⏳ | Later | [#324](https://github.com/ssandy33/regress/issues/324) | Build-once-in-CI, promote-by-digest deploys with a smoke gate |
+| [v1.6.5 — Image-pinned deploys (ADR #338)](https://github.com/ssandy33/regress/milestone/41) | Platform | ⏭️ | Next | [#324](https://github.com/ssandy33/regress/issues/324) | Build-once-in-CI, promote-by-digest deploys with a smoke gate — its smoke gate's #232 dependency shipped in v1.6.4 |
 | [v1.7.0 — Covered Call decision support](https://github.com/ssandy33/regress/milestone/37) | Feature | ⏳ | Later | [#318](https://github.com/ssandy33/regress/issues/318)–[#320](https://github.com/ssandy33/regress/issues/320) | Covered-call roll/assignment decisions — assignment risk, BTC math, cost basis |
 | [v1.8.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
 | [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel (platform-lane — no SemVer tag) |
@@ -139,17 +138,7 @@ _[milestone #8](https://github.com/ssandy33/regress/milestone/8) · cross-cuttin
 
 **Where it stands.** Draining, not growing — 18 items, un-versioned. It feeds the themed milestones and the new `v1.6.x — Patches & Hardening` bucket, then closes empty; it never anchors a release. _Trimmed 2026-06-13 (deploy/ops → v1.6.4, scanner work → its own milestone, three items iceboxed); the scanner work was then iceboxed outright on 2026-06-14._
 
-### v1.6.4 — Deploy hardening · ⏭️ next up
-
-_[milestone #39](https://github.com/ssandy33/regress/milestone/39) · deploy/ops theme · ships as **v1.6.4** (PATCH)_
-
-**What it is.** Four deploy/ops reliability fixes shipped together as v1.6.4: the frontend healthcheck probing a redirect and reporting a dead app as healthy ([#232](https://github.com/ssandy33/regress/issues/232)), a stale DB credential row silently overriding an env-supplied half ([#221](https://github.com/ssandy33/regress/issues/221)), the non-atomic `add_ticker` present-check-then-insert ([#326](https://github.com/ssandy33/regress/issues/326)), and a broken GitHub sign-in button when `NEXTAUTH_SECRET` is set but `GITHUB_ID` is empty ([#335](https://github.com/ssandy33/regress/issues/335)). [#232](https://github.com/ssandy33/regress/issues/232) lands on its own commit for a clean revert boundary and carries a post-merge QA-validation gate.
-
-**Why it's on the list.** These are the rough edges that turn a routine deploy into an incident — a healthcheck that lies, a credential resolution that picks the wrong half, a sign-in page that breaks on a misconfig. Grouping them gives the deploy path one coherent hardening pass. It's PATCH, not MINOR: ops/bugfix work with no user-facing feature.
-
-**Where it stands.** Next up — in implementation on `feat/v1.6.4`. [#232](https://github.com/ssandy33/regress/issues/232) was unblocked 2026-06-13 — the QA stack ([#330](https://github.com/ssandy33/regress/issues/330), shipped v1.6.2) now provides the container-up healthcheck validation cycle whose absence caused its May deferral.
-
-### Image-pinned deploys (ADR #338) · ⏳ later
+### Image-pinned deploys (ADR #338) · ⏭️ next up
 
 _[milestone #41](https://github.com/ssandy33/regress/milestone/41) · deploy/platform theme · anchor [ADR #338](https://github.com/ssandy33/regress/discussions/338) (Accepted) · ships as **v1.6.5**_
 
@@ -157,7 +146,7 @@ _[milestone #41](https://github.com/ssandy33/regress/milestone/41) · deploy/pla
 
 **Why it's on the list.** Today prod is **rebuilt on the host at deploy time** — not the artifact CI tested — so "green in CI" doesn't guarantee "same bytes in prod," deploys are slow and can fail half-built, and there's no exact rollback. Image-pinning makes the deploy reproducible, fast, and atomically reversible, and its smoke gate closes the "broken deploy goes live silently" gap.
 
-**Where it stands.** Later — separated from v1.6.4 because it's a multi-PR deploy-pipeline change whose smoke gate hard-depends on [#232](https://github.com/ssandy33/regress/issues/232) shipping first (in v1.6.4). ADR ratified 2026-06-14; sub-issues file JIT against it, then it ships as v1.6.5.
+**Where it stands.** Next up — the next deploy item now that the v1.6.4 hardening pass shipped. Its smoke gate hard-depended on the honest `/auth/signin` healthcheck ([#232](https://github.com/ssandy33/regress/issues/232)), which **shipped in v1.6.4** (detail in [Changelog](Changelog)) — so the dependency is cleared. ADR ratified 2026-06-14; sub-issues file JIT against it, then it ships as v1.6.5.
 
 ### Beyond the feature chain — unmilestoned bets
 
@@ -185,7 +174,9 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-06-14 — Milestone reorganization (named + ordered to the ado-pulse model). Standardized every milestone to `vX.Y.Z — Theme` and **set due dates** so GitHub finally sorts them in build order. Reconciled the dead `V1.3/V1.5/V1.7/V-future` version-slots to the real next-version line: Covered Call pulled forward → **v1.7.0**, then Observability **v1.8.0**, Fundamentals **v1.9.0**, Wheel analytics **v1.10.0**, OKR **v1.11.0**, Platform v2 **v2.0.0**; Contract v1 Wave 2.5 stays un-versioned (platform-lane policy). Scanner education **iceboxed** (milestone deleted, 6 issues → Icebox). Created a rolling **`v1.6.x — Patches & Hardening`** bucket. **V1.4** renamed to an un-versioned draining fill-in. At-a-glance table reordered to match; per-initiative section labels updated.*
+*Last updated: 2026-06-14 — v1.6.4 shipped (Deploy hardening — honest `/auth/signin` healthcheck #232, env-wins Schwab credentials #221, atomic watchlist `add_ticker` #326, sign-in robustness #335). Milestone [#39](https://github.com/ssandy33/regress/milestone/39) CLOSED. First release under the main→QA / release→prod promotion model: the #232 healthcheck change was validated live on the QA stack (qa-frontend `Up (healthy)`, `/auth/signin`→200) before the prod release was published; prod re-verified healthy post-deploy. PATCH on the v1.6 line. **v1.6.5 — Image-pinned deploys is now ⏭️ next up** — its smoke gate's #232 dependency is cleared. v1.6.4 row removed from At-a-glance + Version milestones (forward-only; detail in [Changelog](Changelog)).*
+
+*Previous update: 2026-06-14 — Milestone reorganization (named + ordered to the ado-pulse model). Standardized every milestone to `vX.Y.Z — Theme` and **set due dates** so GitHub finally sorts them in build order. Reconciled the dead `V1.3/V1.5/V1.7/V-future` version-slots to the real next-version line: Covered Call pulled forward → **v1.7.0**, then Observability **v1.8.0**, Fundamentals **v1.9.0**, Wheel analytics **v1.10.0**, OKR **v1.11.0**, Platform v2 **v2.0.0**; Contract v1 Wave 2.5 stays un-versioned (platform-lane policy). Scanner education **iceboxed** (milestone deleted, 6 issues → Icebox). Created a rolling **`v1.6.x — Patches & Hardening`** bucket. **V1.4** renamed to an un-versioned draining fill-in. At-a-glance table reordered to match; per-initiative section labels updated.*
 
 *Previous update: 2026-06-14 — Deploy hardening sequenced into releases. Milestone #39 renamed **v1.6.4 — Deploy hardening** and scoped to the four reliability fixes (#221/#326/#335/#232), now ⏭️ next up and in implementation on `feat/v1.6.4`. Image-pinning (#324) split into a new milestone **Image-pinned deploys (ADR #338)** ([#41](https://github.com/ssandy33/regress/milestone/41)), anchored to the ratified [ADR #338](https://github.com/ssandy33/regress/discussions/338) (Accepted 2026-06-14), shipping next as v1.6.5. All PATCH on the v1.6 line (ops/bugfix, no feature → not MINOR). At-a-glance Deploy hardening row split into two; per-initiative sections added for both.*
 
