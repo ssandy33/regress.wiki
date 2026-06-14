@@ -13,19 +13,20 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 
 | Name | Lane | Status | Horizon | Open work | What it unlocks |
 |---|---|---|---|---|---|
-| [Contract v1 Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel |
-| [V1.3 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏭️ | Next | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
-| [Platform v2 — TypeScript backend](https://github.com/ssandy33/regress/milestone/29) | Platform | ⏳ | Later | filed JIT ([#29](https://github.com/ssandy33/regress/milestone/29)) | A fast, type-safe backend — the spine the platform lane was built toward |
-| [Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291) | A throttle-free data layer every analytics screen reads from |
-| [V1.5 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
-| [OKR scorecard + recovery AI](https://github.com/ssandy33/regress/milestone/9) | Feature | ⏳ | Later | [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
 | [v1.6.4 — Deploy hardening](https://github.com/ssandy33/regress/milestone/39) | Cross-cutting | ⏭️ | Next | [#221](https://github.com/ssandy33/regress/issues/221), [#326](https://github.com/ssandy33/regress/issues/326), [#335](https://github.com/ssandy33/regress/issues/335), [#232](https://github.com/ssandy33/regress/issues/232) | Four deploy/ops reliability fixes — healthcheck, credential precedence, atomic ticker insert, sign-in robustness |
-| [Image-pinned deploys (ADR #338)](https://github.com/ssandy33/regress/milestone/41) | Platform | ⏳ | Later | [#324](https://github.com/ssandy33/regress/issues/324) | Build-once-in-CI, promote-by-digest deploys with a smoke gate — ships as v1.6.5 |
-| [Scanner Education](https://github.com/ssandy33/regress/milestone/40) | Feature | ⏳ | Later | [#191](https://github.com/ssandy33/regress/issues/191)–[#195](https://github.com/ssandy33/regress/issues/195), [#201](https://github.com/ssandy33/regress/issues/201) | An educational layer over the Options Scanner — risk context, comparison view, beginner mode |
-| [V1.4 — UX polish](https://github.com/ssandy33/regress/milestone/8) | Cross-cutting | ⏳ | Ongoing | [18 open](https://github.com/ssandy33/regress/milestone/8) | Pays down PR-review + rough-edge debt without stalling themed releases |
+| [v1.6.5 — Image-pinned deploys (ADR #338)](https://github.com/ssandy33/regress/milestone/41) | Platform | ⏳ | Later | [#324](https://github.com/ssandy33/regress/issues/324) | Build-once-in-CI, promote-by-digest deploys with a smoke gate |
+| [v1.7.0 — Covered Call decision support](https://github.com/ssandy33/regress/milestone/37) | Feature | ⏳ | Later | [#318](https://github.com/ssandy33/regress/issues/318)–[#320](https://github.com/ssandy33/regress/issues/320) | Covered-call roll/assignment decisions — assignment risk, BTC math, cost basis |
+| [v1.8.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
+| [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel (platform-lane — no SemVer tag) |
+| [v1.9.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291) | A throttle-free data layer every analytics screen reads from |
+| [v1.10.0 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
+| [v1.11.0 — OKR scorecard + recovery AI](https://github.com/ssandy33/regress/milestone/9) | Feature | ⏳ | Later | [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
+| [v2.0.0 — Platform v2: TypeScript backend](https://github.com/ssandy33/regress/milestone/29) | Platform | ⏳ | Later | filed JIT ([#29](https://github.com/ssandy33/regress/milestone/29)) | A fast, type-safe backend — the spine the platform lane was built toward |
 | [Opportunities dashboard](https://github.com/ssandy33/regress/milestone/38) | Feature | ❄️ | Icebox | [#154](https://github.com/ssandy33/regress/issues/154) | The scored-candidate "find" surface — deliberately deferred |
+| [UX polish & PR-review fill-in](https://github.com/ssandy33/regress/milestone/8) | Cross-cutting | ⏳ | Draining | [18 open](https://github.com/ssandy33/regress/milestone/8) | A draining grab-bag — feeds the themed milestones + patch bucket, then closes |
+| [v1.6.x — Patches & Hardening](https://github.com/ssandy33/regress/milestone/42) | Cross-cutting | ⏳ | Ongoing | rolling | A home for stray ops/bug/patch issues on the v1.6 line |
 
-**Status key:** ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later · ❄️ icebox  ·  **Horizon** = how soon it's worked (In progress / Next / Later / Ongoing / Icebox).
+**Status key:** ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later · ❄️ icebox  ·  **Horizon** = how soon it's worked (In progress / Next / Later / Draining / Ongoing / Icebox). Milestones sort by due date in build order; un-dated buckets (fill-in, patches) sink below the committed roadmap.
 
 This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milestones) and is **forward-looking only** — shipped work lives in the [Changelog](Changelog). The strategy framing is five [product pillars](Strategy#product-pillars) inside the [Constrain → Watch → Execute → Manage → Reflect → Learn](Strategy#product-loop) loop on [Strategy](Strategy); [Project Overview](Project-Overview) has the current technical context.
 
@@ -40,7 +41,17 @@ Two lanes run in parallel, and order *within* each is set by dependency, not dat
 
 ### Feature lane
 
-#### Observability & architecture docs · ⏭️ next up · V1.3
+#### Covered Call decision support · ⏳ later · v1.7.0
+
+_Feature lane · [milestone #37](https://github.com/ssandy33/regress/milestone/37) · [Configurable system](Strategy#configurable-trading-system) + [Decision cockpit](Strategy#portfolio-aware-decision-cockpit) pillars_
+
+**What it is.** Decision support for the covered-call leg of the wheel: assignment-risk surfacing, buy-to-close (BTC) math, and cost-basis tracking ([#318](https://github.com/ssandy33/regress/issues/318)–[#320](https://github.com/ssandy33/regress/issues/320)).
+
+**Why it's on the list.** It's small, shippable, and directly serves the trader's day-to-day CC decisions — so it's pulled forward ahead of the larger observability and analytics work as the first themed feature release (`v1.7.0`) after the v1.6.x deploy line.
+
+**Where it stands.** Three issues open, none started; no upstream dependency, which is why it floats to the front of the feature chain.
+
+#### Observability & architecture docs · ⏳ later · v1.8.0
 
 _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/milestone/5) · continues the [Observability Stack epic #64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3)_
 
@@ -48,9 +59,9 @@ _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/mileston
 
 **Why it's on the list.** It makes the running system observable and the codebase legible — both get materially harder to retrofit later. A glance at a Grafana board answers "is the cockpit healthy right now?" without grepping logs, and the C4 docs mean a future contributor (or future-you) doesn't have to re-derive the architecture from source.
 
-**Where it stands.** Next up — the V1.6 watchlist gate it queued behind shipped 2026-06-03. Three issues open, two already closed.
+**Where it stands.** Later — sequenced behind the v1.6.x deploy line and v1.7.0. Three issues open, two already closed.
 
-#### Fast fundamentals cache · ⏳ later · V-future
+#### Fast fundamentals cache · ⏳ later · v1.9.0
 
 _Feature lane · [milestone #4](https://github.com/ssandy33/regress/milestone/4) · supports the [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar · anchor [ADR #290](https://github.com/ssandy33/regress/discussions/290)_
 
@@ -60,7 +71,7 @@ _Feature lane · [milestone #4](https://github.com/ssandy33/regress/milestone/4)
 
 **Where it stands.** One issue open — [#291](https://github.com/ssandy33/regress/issues/291) (title still reads Alpha Vantage; [ADR #290](https://github.com/ssandy33/regress/discussions/290) was revised to FMP after a cost + dimension scorecard). _Originally V1.2; that slot was consumed by the v1.2.0 compliance release, so it waits for a future minor._
 
-#### Trade sync & wheel analytics · ⏳ later · V1.5
+#### Trade sync & wheel analytics · ⏳ later · v1.10.0
 
 _Feature lane · [milestone #34](https://github.com/ssandy33/regress/milestone/34) · [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar (primary)_
 
@@ -70,7 +81,7 @@ _Feature lane · [milestone #34](https://github.com/ssandy33/regress/milestone/3
 
 **Where it stands.** Three issues open, none started; reads from the fundamentals cache above. _Holds the three issues originally scoped to V1.2, relocated when V1.2 narrowed to the single cache-first release; they form a coherent story shipped together._
 
-#### OKR scorecard + recovery-plan AI · ⏳ later · V-future
+#### OKR scorecard + recovery-plan AI · ⏳ later · v1.11.0
 
 _Feature lane · [milestone #9](https://github.com/ssandy33/regress/milestone/9) · [Configurable system](Strategy#configurable-trading-system) + [Decision cockpit](Strategy#portfolio-aware-decision-cockpit) + [Grounded AI](Strategy#grounded-ai-copilot) pillars · anchor [ADR-001](https://github.com/ssandy33/regress/discussions/210)_
 
@@ -88,7 +99,7 @@ _Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/re
 
 **Why it's on the list (and why it's deferred).** The scored surface is the trader's daily "what should I look at today?" view — but it genuinely depends on IV-rank computation, persisted scanner output, and per-ticker regression-signal persistence, none of which exist yet. The shipped gate's data foundation is the natural place to re-evaluate it from. **This is the one thing we're deliberately not building yet.**
 
-**Where it stands.** Gate shipped (detail in [Changelog](Changelog)); Opportunities dashboard iceboxed. _The original icebox dependency list applied to the Opportunities section, not the gate — the gate had been sitting iceboxed under a dependency list that was never its own._
+**Where it stands.** Gate shipped (detail in [Changelog](Changelog)); Opportunities dashboard iceboxed. The **Scanner education** layer ([#191](https://github.com/ssandy33/regress/issues/191)–[#195](https://github.com/ssandy33/regress/issues/195), [#201](https://github.com/ssandy33/regress/issues/201)) was also iceboxed 2026-06-14 — believed-in, but lower priority than the scanner's own capability work; revisit when the scanner gets more investment. _The original icebox dependency list applied to the Opportunities section, not the gate — the gate had been sitting iceboxed under a dependency list that was never its own._
 
 ### Platform spine
 
@@ -118,15 +129,15 @@ _[milestone #35](https://github.com/ssandy33/regress/milestone/35) · rolling po
 
 **Where it stands.** 0 of 6 done — freshly opened, the immediate queue.
 
-### V1.4 — UX polish & PR-review follow-ups · ⏳ ongoing fill-in
+### UX polish & PR-review fill-in · ⏳ draining
 
-_[milestone #8](https://github.com/ssandy33/regress/milestone/8) · cross-cutting (spans pillars)_
+_[milestone #8](https://github.com/ssandy33/regress/milestone/8) · cross-cutting (spans pillars) · un-versioned, draining_
 
 **What it is.** A running bundle of small items, each under a day — shared-component consolidation ([#115](https://github.com/ssandy33/regress/issues/115)), test-coverage backfill ([#86](https://github.com/ssandy33/regress/issues/86)), dashboard notional reconciliation ([#133](https://github.com/ssandy33/regress/issues/133)), a configurable 8th KPI tile for CSP metrics ([#202](https://github.com/ssandy33/regress/issues/202)), and more — paying down PR-review debt and rough edges.
 
 **Why it's on the list.** It keeps the cockpit polished without holding any themed release hostage to small items; picked up opportunistically between releases, in parallel with the main track.
 
-**Where it stands.** Open, 18 items, one closed. _Trimmed 2026-06-13: the deploy/ops items ([#221](https://github.com/ssandy33/regress/issues/221), [#232](https://github.com/ssandy33/regress/issues/232), [#326](https://github.com/ssandy33/regress/issues/326), [#335](https://github.com/ssandy33/regress/issues/335)) split out to the new **Deploy hardening** milestone, the Scanner-education feature work ([#191](https://github.com/ssandy33/regress/issues/191)–[#195](https://github.com/ssandy33/regress/issues/195), [#201](https://github.com/ssandy33/regress/issues/201)) to **Scanner Education**, and three no-near-term-driver items ([#121](https://github.com/ssandy33/regress/issues/121), [#122](https://github.com/ssandy33/regress/issues/122), [#123](https://github.com/ssandy33/regress/issues/123)) iceboxed._
+**Where it stands.** Draining, not growing — 18 items, un-versioned. It feeds the themed milestones and the new `v1.6.x — Patches & Hardening` bucket, then closes empty; it never anchors a release. _Trimmed 2026-06-13 (deploy/ops → v1.6.4, scanner work → its own milestone, three items iceboxed); the scanner work was then iceboxed outright on 2026-06-14._
 
 ### v1.6.4 — Deploy hardening · ⏭️ next up
 
@@ -148,17 +159,7 @@ _[milestone #41](https://github.com/ssandy33/regress/milestone/41) · deploy/pla
 
 **Where it stands.** Later — separated from v1.6.4 because it's a multi-PR deploy-pipeline change whose smoke gate hard-depends on [#232](https://github.com/ssandy33/regress/issues/232) shipping first (in v1.6.4). ADR ratified 2026-06-14; sub-issues file JIT against it, then it ships as v1.6.5.
 
-### Scanner Education · ⏳ later
-
-_[milestone #40](https://github.com/ssandy33/regress/milestone/40) · feature theme · [Disciplined opportunity funnel](Strategy#disciplined-opportunity-funnel) pillar_
-
-**What it is.** An educational layer over the Options Scanner that helps a less-experienced trader read what the scanner is showing them: a sticky risk panel for the highlighted row ([#191](https://github.com/ssandy33/regress/issues/191)), earnings/news context inside the trade window ([#192](https://github.com/ssandy33/regress/issues/192)), a comparison view for 2–3 selected strikes ([#193](https://github.com/ssandy33/regress/issues/193)), a beginner-mode global toggle ([#194](https://github.com/ssandy33/regress/issues/194)), a per-row P/L scenario sparkline ([#195](https://github.com/ssandy33/regress/issues/195)), and a spec-drift cleanup pass ([#201](https://github.com/ssandy33/regress/issues/201)).
-
-**Why it's on the list.** The scanner surfaces candidates but doesn't yet teach the trader *why* one strike is riskier than another; this closes that gap, reinforcing disciplined selection rather than just listing rows.
-
-**Where it stands.** Six issues open, none started — a coherent feature bundle awaiting a slot after the themed releases ahead of it.
-
-### Beyond V1.5 — unmilestoned bets
+### Beyond the feature chain — unmilestoned bets
 
 Believed-in but unscheduled; each earns a milestone only when it becomes the next clear move (or, for ask-driven items, when actually asked for): **alternative brokerage data sources** (resilience for when the Schwab API gate is a single point of failure), **push / email alerting** (alerts that reach the trader beyond the dashboard surface), and **tax-lot accounting** (only if it becomes ask-driven).
 
@@ -184,7 +185,9 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-06-14 — Deploy hardening sequenced into releases. Milestone #39 renamed **v1.6.4 — Deploy hardening** and scoped to the four reliability fixes (#221/#326/#335/#232), now ⏭️ next up and in implementation on `feat/v1.6.4`. Image-pinning (#324) split into a new milestone **Image-pinned deploys (ADR #338)** ([#41](https://github.com/ssandy33/regress/milestone/41)), anchored to the ratified [ADR #338](https://github.com/ssandy33/regress/discussions/338) (Accepted 2026-06-14), shipping next as v1.6.5. All PATCH on the v1.6 line (ops/bugfix, no feature → not MINOR). At-a-glance Deploy hardening row split into two; per-initiative sections added for both.*
+*Last updated: 2026-06-14 — Milestone reorganization (named + ordered to the ado-pulse model). Standardized every milestone to `vX.Y.Z — Theme` and **set due dates** so GitHub finally sorts them in build order. Reconciled the dead `V1.3/V1.5/V1.7/V-future` version-slots to the real next-version line: Covered Call pulled forward → **v1.7.0**, then Observability **v1.8.0**, Fundamentals **v1.9.0**, Wheel analytics **v1.10.0**, OKR **v1.11.0**, Platform v2 **v2.0.0**; Contract v1 Wave 2.5 stays un-versioned (platform-lane policy). Scanner education **iceboxed** (milestone deleted, 6 issues → Icebox). Created a rolling **`v1.6.x — Patches & Hardening`** bucket. **V1.4** renamed to an un-versioned draining fill-in. At-a-glance table reordered to match; per-initiative section labels updated.*
+
+*Previous update: 2026-06-14 — Deploy hardening sequenced into releases. Milestone #39 renamed **v1.6.4 — Deploy hardening** and scoped to the four reliability fixes (#221/#326/#335/#232), now ⏭️ next up and in implementation on `feat/v1.6.4`. Image-pinning (#324) split into a new milestone **Image-pinned deploys (ADR #338)** ([#41](https://github.com/ssandy33/regress/milestone/41)), anchored to the ratified [ADR #338](https://github.com/ssandy33/regress/discussions/338) (Accepted 2026-06-14), shipping next as v1.6.5. All PATCH on the v1.6 line (ops/bugfix, no feature → not MINOR). At-a-glance Deploy hardening row split into two; per-initiative sections added for both.*
 
 *Previous update: 2026-06-13 — At-a-glance table reformatted to match the [ado-pulse](https://github.com/ssandy33/ado-pulse/wiki/Roadmap) conventions it was modeled on (cosmetic only, no scope/status change): **Status** is now icon-only (text moved to the key); the redundant **Target** column was dropped and a plain-bucket **Horizon** column (In progress / Next / Later / Ongoing / Icebox) added in its place; version tags folded into the **Name** where one exists (V1.3, V1.4, V1.5); **Open work** normalized (priority annotations dropped, milestone counts made clickable); and **Name** cells now link straight to the GitHub milestone (ado-pulse behavior) instead of the in-page section. Per-initiative sections below unchanged.*
 
