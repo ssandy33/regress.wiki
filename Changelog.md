@@ -13,6 +13,29 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.6.4 — Deploy hardening (2026-06-14)
+
+**Sign-in robustness, healthcheck honesty, and two backend reliability fixes.** Anchored to the [Deploy hardening milestone (#39)](https://github.com/ssandy33/regress/milestone/39); four issues, four commits, shipped as the single integration PR ([#339](https://github.com/ssandy33/regress/pull/339)), squash-merged 2026-06-14, merge commit [`08db9b8`](https://github.com/ssandy33/regress/commit/08db9b8a716ee7ce7139e972d5532347aa9f662f). PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (deploy/ops + bugfix theme, no user-facing feature). First release cut under the **main→QA, release→prod** promotion model: the #232 healthcheck change was validated live on the QA stack (qa-frontend `Up (healthy)`, probe exit codes `0 0 0`, `/auth/signin`→200 / `/`→307) before the prod release was published.
+
+### Fixed
+
+- **Sign-in no longer renders a dead GitHub button** ([#335](https://github.com/ssandy33/regress/issues/335)) — with `NEXTAUTH_SECRET` set but `GITHUB_ID`/`GITHUB_SECRET` blank (the QA default), the page rendered a "Sign in with GitHub" button that handed off with an empty `client_id` and 404'd. `page.jsx` is now a server component that reads the server-only creds and passes a non-secret `githubConfigured` boolean to a client `SignInForm`; when false it shows a "GitHub OAuth is not configured for this environment" notice. An operator-facing startup warning is emitted in `auth.js` when creds are half-configured. The middleware enforcement gate (keyed on `NEXTAUTH_SECRET` alone) is unchanged.
+- **Schwab credential precedence is now per-field, env-wins** ([#221](https://github.com/ssandy33/regress/issues/221)) — `get_schwab_credentials()` only short-circuited when *both* env vars were set; with exactly one set, the DB-fallback branch let a stale `app_settings` row clobber the env-supplied half. The DB is now consulted only for a half the env didn't supply, mirroring `get_fred_api_key` / `get_slack_webhook_url`.
+- **Watchlist `add_ticker` is now atomic** ([#326](https://github.com/ssandy33/regress/issues/326)) — a present-check-then-insert race meant two concurrent adds of the same new ticker could both pass the existence check and race to a duplicate `INSERT`, surfacing a 500. The insert is now wrapped in `try/except IntegrityError: db.rollback()` → idempotent no-op (ORM-portable, no dialect-specific `ON CONFLICT`).
+
+### Ops note — frontend healthcheck now probes `/auth/signin` ([#232](https://github.com/ssandy33/regress/issues/232))
+
+- The Docker frontend healthcheck now probes **`/auth/signin`** (a real, middleware-excluded page that returns **200** in both auth-on and auth-off deployments) instead of **`/`** (a **307** redirect that passed `< 400` the instant Next.js was listening — so a dead app reported healthy, [#229](https://github.com/ssandy33/regress/issues/229)). Applied identically to `docker-compose.prod.yml` and `docker-compose.qa.yml`.
+- **Revert boundary:** the change is the isolated `/auth/signin` healthcheck lines in `docker-compose.{prod,qa}.yml`. A too-strict probe could mark a working frontend unhealthy — watch the first prod deploy's `docker compose ps` health state; if it flaps, revert just those lines without touching the other three fixes.
+- **Scope guard:** a server-side HTTP probe proves the served HTML is a real page, NOT client hydration — #229-class hydration failures remain out of scope (the CI e2e lane).
+
+### Verification
+
+- **Backend:** `1632 passed, 59 skipped`; classifier ✅, `tdd_red` gate ✅, OpenAPI snapshot ✅ (no route-shape changes).
+- **QA gate (pre-prod):** live QA stack confirmed `qa-frontend` / `qa-backend` both `Up (healthy)`; running container healthcheck command is the `/auth/signin` probe with recent exit codes `0 0 0`; externally `/auth/signin`→200, `/`→307.
+
+---
+
 ## v1.6.3 — QA live-rollout fixes (2026-06-12)
 
 **A bundle of three ops-script bugs surfaced during the live QA-environment rollout on the VPS earlier today (post-v1.6.2).** All three are fixed with regression tests. Deploy/ops tooling only: no user-facing app change, no API or schema change. Released as a PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (fix bundle for v1.6.2's QA rollout). Two issues closed ([#332](https://github.com/ssandy33/regress/issues/332), high; [#334](https://github.com/ssandy33/regress/issues/334), critical), single PR ([#333](https://github.com/ssandy33/regress/pull/333)), squash-merged 2026-06-12, merge commit [`9fc16e0`](https://github.com/ssandy33/regress/commit/9fc16e0c02e8110b1dabc48e82206d90dcbc64db).
