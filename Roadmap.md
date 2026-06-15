@@ -7,17 +7,18 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 
 **Deliberately not building yet:** the scored **Opportunities dashboard** (the "find" half of the funnel). It needs IV-rank computation, persisted scanner output, and per-ticker regression signals that don't exist yet — so only the watchlist *gate* in front of it shipped (v1.6.0).
 
-**Where things stand (June 2026):** the watchlist gate shipped; the **v1.6.4 deploy-hardening** pass shipped (honest healthcheck, env-wins credentials, atomic ticker insert, sign-in robustness); **v1.6.5 — Image-pinned deploys (GHCR)** shipped (build-once-in-CI → promote-by-digest → smoke gate; prod cut over green); **v1.7.0 — Covered Call decision support** shipped (depth-aware assignment risk, the buy-to-close decision-math panel, per-share cost basis — roll-comparison #347 carved out as a fast-follow); Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start; and the next trader-facing themed release is **Observability & architecture docs (v1.8.0)**.
+**Where things stand (June 2026):** the watchlist gate shipped; the **v1.6.4 deploy-hardening** pass shipped (honest healthcheck, env-wins credentials, atomic ticker insert, sign-in robustness); **v1.6.5 — Image-pinned deploys (GHCR)** shipped (build-once-in-CI → promote-by-digest → smoke gate; prod cut over green); **v1.7.0 — Covered Call decision support** shipped (depth-aware assignment risk, the buy-to-close decision-math panel, per-share cost basis — roll-comparison #347 carved out as a fast-follow, now the **v1.8.0** theme); Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start; and the next trader-facing themed release is **Covered Call roll comparison (v1.8.0)**.
 
 ## At a glance
 
 | Name | Lane | Status | Horizon | Open work | What it unlocks |
 |---|---|---|---|---|---|
-| [v1.8.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏭️ | Next | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
+| [v1.8.0 — Covered Call roll comparison](https://github.com/ssandy33/regress/milestone/43) | Feature | ⏭️ | Next | [#347](https://github.com/ssandy33/regress/issues/347) | Close-and-reopen economics, net-credit-roll-up flagging + new breakeven — the "roll" leg of assign/close/roll |
+| [v1.9.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
 | [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel (platform-lane — no SemVer tag) |
-| [v1.9.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291) | A throttle-free data layer every analytics screen reads from |
-| [v1.10.0 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
-| [v1.11.0 — OKR scorecard + recovery AI](https://github.com/ssandy33/regress/milestone/9) | Feature | ⏳ | Later | [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
+| [v1.10.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291) | A throttle-free data layer every analytics screen reads from |
+| [v1.11.0 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
+| [v1.12.0 — OKR scorecard + recovery AI](https://github.com/ssandy33/regress/milestone/9) | Feature | ⏳ | Later | [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
 | [v2.0.0 — Platform v2: TypeScript backend](https://github.com/ssandy33/regress/milestone/29) | Platform | ⏳ | Later | filed JIT ([#29](https://github.com/ssandy33/regress/milestone/29)) | A fast, type-safe backend — the spine the platform lane was built toward |
 | [Opportunities dashboard](https://github.com/ssandy33/regress/milestone/38) | Feature | ❄️ | Icebox | [#154](https://github.com/ssandy33/regress/issues/154) | The scored-candidate "find" surface — deliberately deferred |
 | [UX polish & PR-review fill-in](https://github.com/ssandy33/regress/milestone/8) | Cross-cutting | ⏳ | Draining | [18 open](https://github.com/ssandy33/regress/milestone/8) | A draining grab-bag — feeds the themed milestones + patch bucket, then closes |
@@ -34,11 +35,21 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 Two lanes run in parallel, and order *within* each is set by dependency, not date:
 
 - **Platform spine** (sequential, hard prerequisites): **Quality v1 ✅ → Contract v1 ✅ → Platform v2 ⏳.** Contract tests needed the integration-layer test pyramid, and the TypeScript port needs the frozen OpenAPI contract — each is a hard gate on the next, so the spine can only be built in this order. The first two are done; only Platform v2 remains.
-- **Feature lanes** (parallel to the spine, ordered by data dependency): observability is the next themed release, then an analytics chain where the **fundamentals cache** underlies **wheel analytics**, which in turn feeds the **OKR scorecard**. The opportunity funnel's scored surface sits at the end, deferred.
+- **Feature lanes** (parallel to the spine, ordered by data dependency): Covered Call roll comparison is the next themed release (the fast-follow finishing the v1.7.0 decision-support theme), then observability, then an analytics chain where the **fundamentals cache** underlies **wheel analytics**, which in turn feeds the **OKR scorecard**. The opportunity funnel's scored surface sits at the end, deferred.
 
 ### Feature lane
 
-#### Observability & architecture docs · ⏭️ next · v1.8.0
+#### Covered Call roll comparison · ⏭️ next · v1.8.0
+
+_Feature lane · [milestone #43](https://github.com/ssandy33/regress/milestone/43) · completes the v1.7.0 Covered Call decision-support theme · carved out of [#319](https://github.com/ssandy33/regress/issues/319)_
+
+**What it is.** The "roll" leg of the assign / close / roll decision: comparing rolling a covered call against live chain quotes so the trader sees close-and-reopen economics, net-credit-roll-up flagging, and the new breakeven at a glance ([#347](https://github.com/ssandy33/regress/issues/347), P2). It was deliberately carved out of the v1.7.0 buy-to-close decision-math work ([#319](https://github.com/ssandy33/regress/issues/319)) as a net-new algorithm and sequenced as a fast-follow.
+
+**Why it's on the list.** v1.7.0 shipped assignment-risk depth, the buy-to-close panel, and per-share cost basis — the "assign" and "close" legs of the decision. Roll comparison is the missing third leg; shipping it completes the Covered Call decision-support story rather than leaving it two-thirds done.
+
+**Where it stands.** Next up — one issue open ([#347](https://github.com/ssandy33/regress/issues/347)), the immediate themed release after v1.7.0.
+
+#### Observability & architecture docs · ⏳ later · v1.9.0
 
 _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/milestone/5) · continues the [Observability Stack epic #64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3)_
 
@@ -46,9 +57,9 @@ _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/mileston
 
 **Why it's on the list.** It makes the running system observable and the codebase legible — both get materially harder to retrofit later. A glance at a Grafana board answers "is the cockpit healthy right now?" without grepping logs, and the C4 docs mean a future contributor (or future-you) doesn't have to re-derive the architecture from source.
 
-**Where it stands.** Next up — the v1.6.x deploy line and v1.7.0 have shipped, so this is the next themed feature release. Three issues open, two already closed.
+**Where it stands.** Later — sequenced behind the v1.8.0 Covered Call roll-comparison fast-follow. Three issues open, two already closed.
 
-#### Fast fundamentals cache · ⏳ later · v1.9.0
+#### Fast fundamentals cache · ⏳ later · v1.10.0
 
 _Feature lane · [milestone #4](https://github.com/ssandy33/regress/milestone/4) · supports the [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar · anchor [ADR #290](https://github.com/ssandy33/regress/discussions/290)_
 
@@ -58,7 +69,7 @@ _Feature lane · [milestone #4](https://github.com/ssandy33/regress/milestone/4)
 
 **Where it stands.** One issue open — [#291](https://github.com/ssandy33/regress/issues/291) (title still reads Alpha Vantage; [ADR #290](https://github.com/ssandy33/regress/discussions/290) was revised to FMP after a cost + dimension scorecard). _Originally V1.2; that slot was consumed by the v1.2.0 compliance release, so it waits for a future minor._
 
-#### Trade sync & wheel analytics · ⏳ later · v1.10.0
+#### Trade sync & wheel analytics · ⏳ later · v1.11.0
 
 _Feature lane · [milestone #34](https://github.com/ssandy33/regress/milestone/34) · [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar (primary)_
 
@@ -68,7 +79,7 @@ _Feature lane · [milestone #34](https://github.com/ssandy33/regress/milestone/3
 
 **Where it stands.** Three issues open, none started; reads from the fundamentals cache above. _Holds the three issues originally scoped to V1.2, relocated when V1.2 narrowed to the single cache-first release; they form a coherent story shipped together._
 
-#### OKR scorecard + recovery-plan AI · ⏳ later · v1.11.0
+#### OKR scorecard + recovery-plan AI · ⏳ later · v1.12.0
 
 _Feature lane · [milestone #9](https://github.com/ssandy33/regress/milestone/9) · [Configurable system](Strategy#configurable-trading-system) + [Decision cockpit](Strategy#portfolio-aware-decision-cockpit) + [Grounded AI](Strategy#grounded-ai-copilot) pillars · anchor [ADR-001](https://github.com/ssandy33/regress/discussions/210)_
 
@@ -152,7 +163,9 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-06-15 — v1.7.0 shipped (Covered Call decision support — depth-aware assignment risk [#318](https://github.com/ssandy33/regress/issues/318), the buy-to-close decision-math panel [#319](https://github.com/ssandy33/regress/issues/319), per-share cost basis in the Positions table [#320](https://github.com/ssandy33/regress/issues/320)). Single integration PR [#348](https://github.com/ssandy33/regress/pull/348), squash-merged (merge commit `e69c7f0`), all three issues closed. Milestone [#37](https://github.com/ssandy33/regress/milestone/37) CLOSED. **MINOR** on the v1 line — first themed feature release after the v1.6.x deploy line. Roll-comparison ([#347](https://github.com/ssandy33/regress/issues/347)) was carved out of #319 as a net-new algorithm and left open as a fast-follow (no milestone). v1.7.0 row removed from At-a-glance + the Covered Call initiative section removed (forward-only; detail in [Changelog](Changelog)); **v1.8.0 — Observability & architecture docs is now ⏭️ next up**. Deploy: push-to-main fired the QA deploy on merge; the `release: published` prod cutover ran on publishing the v1.7.0 release.*
+*Last updated: 2026-06-15 — Milestone renumbering (no release). The roll-comparison fast-follow ([#347](https://github.com/ssandy33/regress/issues/347)), carved out of #319 during v1.7.0, was given its own themed milestone — **v1.8.0 — Covered Call roll comparison** ([#43](https://github.com/ssandy33/regress/milestone/43)) — completing the Covered Call decision-support theme. Every existing version-numbered feature milestone shifted up one minor to make room: Observability **v1.8.0 → v1.9.0** ([#5](https://github.com/ssandy33/regress/milestone/5)), Fundamentals cache **v1.9.0 → v1.10.0** ([#4](https://github.com/ssandy33/regress/milestone/4)), Wheel analytics **v1.10.0 → v1.11.0** ([#34](https://github.com/ssandy33/regress/milestone/34)), OKR scorecard **v1.11.0 → v1.12.0** ([#9](https://github.com/ssandy33/regress/milestone/9)); Platform v2 **v2.0.0** unchanged. **v1.8.0 — Covered Call roll comparison is now ⏭️ next up.** New initiative section + At-a-glance row added; all shifted sections/rows renumbered; Strategic-initiatives sequencing note updated to put roll comparison ahead of observability.*
+
+*Previous update: 2026-06-15 — v1.7.0 shipped (Covered Call decision support — depth-aware assignment risk [#318](https://github.com/ssandy33/regress/issues/318), the buy-to-close decision-math panel [#319](https://github.com/ssandy33/regress/issues/319), per-share cost basis in the Positions table [#320](https://github.com/ssandy33/regress/issues/320)). Single integration PR [#348](https://github.com/ssandy33/regress/pull/348), squash-merged (merge commit `e69c7f0`), all three issues closed. Milestone [#37](https://github.com/ssandy33/regress/milestone/37) CLOSED. **MINOR** on the v1 line — first themed feature release after the v1.6.x deploy line. Roll-comparison ([#347](https://github.com/ssandy33/regress/issues/347)) was carved out of #319 as a net-new algorithm and left open as a fast-follow (no milestone). v1.7.0 row removed from At-a-glance + the Covered Call initiative section removed (forward-only; detail in [Changelog](Changelog)); **v1.8.0 — Observability & architecture docs is now ⏭️ next up**. Deploy: push-to-main fired the QA deploy on merge; the `release: published` prod cutover ran on publishing the v1.7.0 release.*
 
 *Previous update: 2026-06-14 — v1.6.5 shipped (Image-pinned promotion — build-once-in-CI → push to GHCR → pull-by-digest, with registry re-tag promotion of the QA-validated digest to prod and a post-deploy smoke gate; deploy-aware weekly GHCR prune). Epic [#324](https://github.com/ssandy33/regress/issues/324) + sub-issues #340–#344 closed; hotfix #346 granted `packages: write` to clear a Deploy `startup_failure`. Milestone [#41](https://github.com/ssandy33/regress/milestone/41) CLOSED. First release under the build-once → digest-promote model: QA validated live on the push-to-main Deploy run (pull-by-digest + smoke gate green) before publishing; the `release: published` prod cutover ran green (`promote-prod` re-tagged the recorded QA digest, `deploy-prod` pulled + passed the smoke gate — no Environment-approval stall). PATCH on the v1.6 line (deploy mechanics only). Image-pinned deploys initiative removed from At-a-glance + Version milestones (forward-only; detail in [Changelog](Changelog)). Known follow-up: 3 deferred CodeRabbit "pin Actions to SHA" findings → future workflow-hardening pass.*
 
