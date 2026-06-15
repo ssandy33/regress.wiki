@@ -7,14 +7,13 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 
 **Deliberately not building yet:** the scored **Opportunities dashboard** (the "find" half of the funnel). It needs IV-rank computation, persisted scanner output, and per-ticker regression signals that don't exist yet — so only the watchlist *gate* in front of it shipped (v1.6.0).
 
-**Where things stand (June 2026):** the watchlist gate shipped; the **v1.6.4 deploy-hardening** pass shipped (honest healthcheck, env-wins credentials, atomic ticker insert, sign-in robustness); **v1.6.5 — Image-pinned deploys (GHCR)** shipped (build-once-in-CI → promote-by-digest → smoke gate; prod cut over green); Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start; and the next trader-facing themed release is **Covered Call decision support (v1.7.0)**.
+**Where things stand (June 2026):** the watchlist gate shipped; the **v1.6.4 deploy-hardening** pass shipped (honest healthcheck, env-wins credentials, atomic ticker insert, sign-in robustness); **v1.6.5 — Image-pinned deploys (GHCR)** shipped (build-once-in-CI → promote-by-digest → smoke gate; prod cut over green); **v1.7.0 — Covered Call decision support** shipped (depth-aware assignment risk, the buy-to-close decision-math panel, per-share cost basis — roll-comparison #347 carved out as a fast-follow); Contract v1's small polish punch-list is the last gate before the TypeScript rebuild can start; and the next trader-facing themed release is **Observability & architecture docs (v1.8.0)**.
 
 ## At a glance
 
 | Name | Lane | Status | Horizon | Open work | What it unlocks |
 |---|---|---|---|---|---|
-| [v1.7.0 — Covered Call decision support](https://github.com/ssandy33/regress/milestone/37) | Feature | ⏳ | Later | [#318](https://github.com/ssandy33/regress/issues/318)–[#320](https://github.com/ssandy33/regress/issues/320) | Covered-call roll/assignment decisions — assignment risk, BTC math, cost basis |
-| [v1.8.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
+| [v1.8.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏭️ | Next | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
 | [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel (platform-lane — no SemVer tag) |
 | [v1.9.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291) | A throttle-free data layer every analytics screen reads from |
 | [v1.10.0 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
@@ -39,17 +38,7 @@ Two lanes run in parallel, and order *within* each is set by dependency, not dat
 
 ### Feature lane
 
-#### Covered Call decision support · ⏳ later · v1.7.0
-
-_Feature lane · [milestone #37](https://github.com/ssandy33/regress/milestone/37) · [Configurable system](Strategy#configurable-trading-system) + [Decision cockpit](Strategy#portfolio-aware-decision-cockpit) pillars_
-
-**What it is.** Decision support for the covered-call leg of the wheel: assignment-risk surfacing, buy-to-close (BTC) math, and cost-basis tracking ([#318](https://github.com/ssandy33/regress/issues/318)–[#320](https://github.com/ssandy33/regress/issues/320)).
-
-**Why it's on the list.** It's small, shippable, and directly serves the trader's day-to-day CC decisions — so it's pulled forward ahead of the larger observability and analytics work as the first themed feature release (`v1.7.0`) after the v1.6.x deploy line.
-
-**Where it stands.** Three issues open, none started; no upstream dependency, which is why it floats to the front of the feature chain.
-
-#### Observability & architecture docs · ⏳ later · v1.8.0
+#### Observability & architecture docs · ⏭️ next · v1.8.0
 
 _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/milestone/5) · continues the [Observability Stack epic #64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3)_
 
@@ -57,7 +46,7 @@ _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/mileston
 
 **Why it's on the list.** It makes the running system observable and the codebase legible — both get materially harder to retrofit later. A glance at a Grafana board answers "is the cockpit healthy right now?" without grepping logs, and the C4 docs mean a future contributor (or future-you) doesn't have to re-derive the architecture from source.
 
-**Where it stands.** Later — sequenced behind the v1.6.x deploy line and v1.7.0. Three issues open, two already closed.
+**Where it stands.** Next up — the v1.6.x deploy line and v1.7.0 have shipped, so this is the next themed feature release. Three issues open, two already closed.
 
 #### Fast fundamentals cache · ⏳ later · v1.9.0
 
@@ -163,7 +152,9 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-06-14 — v1.6.5 shipped (Image-pinned promotion — build-once-in-CI → push to GHCR → pull-by-digest, with registry re-tag promotion of the QA-validated digest to prod and a post-deploy smoke gate; deploy-aware weekly GHCR prune). Epic [#324](https://github.com/ssandy33/regress/issues/324) + sub-issues #340–#344 closed; hotfix #346 granted `packages: write` to clear a Deploy `startup_failure`. Milestone [#41](https://github.com/ssandy33/regress/milestone/41) CLOSED. First release under the build-once → digest-promote model: QA validated live on the push-to-main Deploy run (pull-by-digest + smoke gate green) before publishing; the `release: published` prod cutover ran green (`promote-prod` re-tagged the recorded QA digest, `deploy-prod` pulled + passed the smoke gate — no Environment-approval stall). PATCH on the v1.6 line (deploy mechanics only). Image-pinned deploys initiative removed from At-a-glance + Version milestones (forward-only; detail in [Changelog](Changelog)). Known follow-up: 3 deferred CodeRabbit "pin Actions to SHA" findings → future workflow-hardening pass.*
+*Last updated: 2026-06-15 — v1.7.0 shipped (Covered Call decision support — depth-aware assignment risk [#318](https://github.com/ssandy33/regress/issues/318), the buy-to-close decision-math panel [#319](https://github.com/ssandy33/regress/issues/319), per-share cost basis in the Positions table [#320](https://github.com/ssandy33/regress/issues/320)). Single integration PR [#348](https://github.com/ssandy33/regress/pull/348), squash-merged (merge commit `e69c7f0`), all three issues closed. Milestone [#37](https://github.com/ssandy33/regress/milestone/37) CLOSED. **MINOR** on the v1 line — first themed feature release after the v1.6.x deploy line. Roll-comparison ([#347](https://github.com/ssandy33/regress/issues/347)) was carved out of #319 as a net-new algorithm and left open as a fast-follow (no milestone). v1.7.0 row removed from At-a-glance + the Covered Call initiative section removed (forward-only; detail in [Changelog](Changelog)); **v1.8.0 — Observability & architecture docs is now ⏭️ next up**. Deploy: push-to-main fired the QA deploy on merge; the `release: published` prod cutover ran on publishing the v1.7.0 release.*
+
+*Previous update: 2026-06-14 — v1.6.5 shipped (Image-pinned promotion — build-once-in-CI → push to GHCR → pull-by-digest, with registry re-tag promotion of the QA-validated digest to prod and a post-deploy smoke gate; deploy-aware weekly GHCR prune). Epic [#324](https://github.com/ssandy33/regress/issues/324) + sub-issues #340–#344 closed; hotfix #346 granted `packages: write` to clear a Deploy `startup_failure`. Milestone [#41](https://github.com/ssandy33/regress/milestone/41) CLOSED. First release under the build-once → digest-promote model: QA validated live on the push-to-main Deploy run (pull-by-digest + smoke gate green) before publishing; the `release: published` prod cutover ran green (`promote-prod` re-tagged the recorded QA digest, `deploy-prod` pulled + passed the smoke gate — no Environment-approval stall). PATCH on the v1.6 line (deploy mechanics only). Image-pinned deploys initiative removed from At-a-glance + Version milestones (forward-only; detail in [Changelog](Changelog)). Known follow-up: 3 deferred CodeRabbit "pin Actions to SHA" findings → future workflow-hardening pass.*
 
 *Previous update: 2026-06-14 — v1.6.4 shipped (Deploy hardening — honest `/auth/signin` healthcheck #232, env-wins Schwab credentials #221, atomic watchlist `add_ticker` #326, sign-in robustness #335). Milestone [#39](https://github.com/ssandy33/regress/milestone/39) CLOSED. First release under the main→QA / release→prod promotion model: the #232 healthcheck change was validated live on the QA stack (qa-frontend `Up (healthy)`, `/auth/signin`→200) before the prod release was published; prod re-verified healthy post-deploy. PATCH on the v1.6 line. **v1.6.5 — Image-pinned deploys is now ⏭️ next up** — its smoke gate's #232 dependency is cleared. v1.6.4 row removed from At-a-glance + Version milestones (forward-only; detail in [Changelog](Changelog)).*
 
