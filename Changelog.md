@@ -13,6 +13,41 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.7.0 — Covered Call decision support (2026-06-15)
+
+**Covered-call decision support for the wheel: assign-vs-close-vs-roll, made legible.** Three changes to the short-call surfaces — assignment risk that no longer lies on deep-ITM strikes, a buy-to-close decision-math panel, and per-share cost basis in the Positions table. Anchored to milestone [v1.7.0 (#37)](https://github.com/ssandy33/regress/milestone/37); three issues built in parallel on isolated worktrees off `feat/v1.7.0`, merged in dependency order #318 → #319 → #320, shipped as the single integration PR [#348](https://github.com/ssandy33/regress/pull/348) (squash-merge, merge commit [`e69c7f0`](https://github.com/ssandy33/regress/commit/e69c7f005576b1af94a2465ff368c5124cdf91b3)). **MINOR** on the v1 line — first themed feature release after the v1.6.x deploy line, per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning). Tagged [`v1.7.0`](https://github.com/ssandy33/regress/releases/tag/v1.7.0).
+
+### Added
+
+- **BTC Analysis panel on the buy-to-close detail view** ([#319](https://github.com/ssandy33/regress/issues/319)) — see the buy-to-close math at a glance: intrinsic/extrinsic decomposition, a breakeven line, and an assign-vs-close scenario table at fixed −10% / Flat / +5% / +10% price offsets. New `BtcAnalysis` / `BtcAnalysisScenario` response schemas (`response_model=`, OpenAPI snapshot + `frontend/api/generated/types.ts` regenerated). Scoped strictly to the BTC detail view.
+- **Per-share cost basis in the Positions table** ([#320](https://github.com/ssandy33/regress/issues/320)) — broker and adjusted cost basis now render per-share (both render sites), lined up with the per-share Current column so the two are finally comparable. Additive `broker_cost_basis_per_share` / `adjusted_cost_basis_per_share` on `PositionResponse` (single source of truth, `round(total/shares, 4)`); `shares == 0` renders as `—`. Additive-only — no breaking change.
+
+### Changed
+
+- **The misleading `-1187%` "% premium captured" tile is gone** ([#319](https://github.com/ssandy33/regress/issues/319)) — replaced by "Extrinsic % of mid"; the raw value survives as a muted footnote. Scoped to the BTC detail view.
+
+### Fixed
+
+- **Assignment risk no longer reads "Low" on deep-ITM short calls** ([#318](https://github.com/ssandy33/regress/issues/318), P1 bug) — the model was depth-blind: a deep-in-the-money short call past the 14-DTE window showed "Low". It's now delta-primary depth (`abs(delta) ≥ 0.80` deep, `≥ 0.60` moderate) with a moneyness-% fallback for illiquid strikes; final bucket = `max(timing, depth)`. The F $14.50C @ 17 DTE / delta ≈ 0.93 case now correctly reads **High**. No API shape change.
+
+### Notes
+
+- **Roll-comparison ([#347](https://github.com/ssandy33/regress/issues/347)) is a planned fast-follow, not in this release.** Comparing a roll (close-and-reopen economics: net credit + new breakeven against live chain quotes) was deliberately carved out of #319 as a net-new algorithm and sequenced as a fast-follow. Issue stays open.
+- **No migration required.** Additive surfaces only; no user action on upgrade.
+- **Shared option-leg contract.** #318 owns the leg-index refactor (`build_option_leg_index` / `resolve_leg_delta`, adds `delta` / `delta_source` / `assignment_depth` leg fields); #319 is a pure consumer (zero new fetch). `build_option_mark_index` kept byte-compatible for existing callers.
+
+### Verification
+
+- Backend suite on the merged branch: **1775 passed, 64 skipped**.
+- Playwright e2e: #319 panel 19 passed (incl. tie-state), #320 per-share 25 passed. OpenAPI snapshot + generated TS types: no drift post-merge.
+- All three branches passed Phase 5 review (finapp-code-reviewer) clean; #319 review-polish (tie-state render, unused prop) applied.
+
+### Refs
+
+Closed: [#318](https://github.com/ssandy33/regress/issues/318), [#319](https://github.com/ssandy33/regress/issues/319), [#320](https://github.com/ssandy33/regress/issues/320) · Fast-follow: [#347](https://github.com/ssandy33/regress/issues/347) · PR: [#348](https://github.com/ssandy33/regress/pull/348) · Milestone: [#37](https://github.com/ssandy33/regress/milestone/37) · Release: [v1.7.0](https://github.com/ssandy33/regress/releases/tag/v1.7.0)
+
+---
+
 ## v1.6.5 — Image-pinned promotion (GHCR) (2026-06-14)
 
 **Deploys now ship the exact artifact CI built, and prod runs the same bytes QA validated.** This release rewires *how* code reaches the servers — build-once-in-CI → push to GHCR → pull-by-digest — replacing the old build-on-the-box model. No app, API, or schema change. Anchored to the [Image-pinned deploys milestone (#41)](https://github.com/ssandy33/regress/milestone/41) and [ADR #338](https://github.com/ssandy33/regress/discussions/338); the registry-pinned-deploy half of epic [#324](https://github.com/ssandy33/regress/issues/324) plus its five sub-issues. Shipped as integration PR [#345](https://github.com/ssandy33/regress/pull/345) (squash-merge, auto-closed all six issues) followed by hotfix PR [#346](https://github.com/ssandy33/regress/pull/346); tagged on main HEAD [`c353385`](https://github.com/ssandy33/regress/commit/c353385a047cf58647917d73a035b101126e5eee). PATCH on the v1.6 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) (deploy-mechanics only). First release cut under the **build-once → digest-promote** model: QA was validated live on Deploy run [`27493667987`](https://github.com/ssandy33/regress/actions/runs/27493667987) (pull-by-digest + smoke gate green) before the prod release was published, and the prod cutover ran green on Deploy run [`27493935488`](https://github.com/ssandy33/regress/actions/runs/27493935488) (`promote-prod` re-tagged the recorded QA digest, `deploy-prod` pulled it + passed the smoke gate).
