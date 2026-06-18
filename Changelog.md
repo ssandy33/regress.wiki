@@ -13,6 +13,36 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.7.1 — QA test-data seeding + deterministic stub pricing (2026-06-18)
+
+**Internal test-infrastructure release — no product surface change, behavior-neutral on prod.** Gives QA ([qa.regression.shawnjsandy.com](https://qa.regression.shawnjsandy.com)) a repeatable, prod-safe way to seed the position archetypes that exercise the v1.7.0 covered-call surfaces, so future releases can be acceptance-tested on QA *before* promotion to prod instead of being eyeballed against real prod positions. Anchored to milestone [v1.7.1 (#44)](https://github.com/ssandy33/regress/milestone/44); closes [#349](https://github.com/ssandy33/regress/issues/349). Shipped as integration PR [#351](https://github.com/ssandy33/regress/pull/351) (squash-merge, merge commit [`420cdb9`](https://github.com/ssandy33/regress/commit/420cdb9ab5a45f5fb914dd5123c237d24790de58)). **PATCH** on the v1.7 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — internal test infra, no product change. Tagged [`v1.7.1`](https://github.com/ssandy33/regress/releases/tag/v1.7.1); prod cutover ran green on Deploy run [`27746388917`](https://github.com/ssandy33/regress/actions/runs/27746388917) (`promote-prod` re-tagged the recorded QA digest, `deploy-prod` pulled it + smoke gate HTTP 200).
+
+### Added — QA only
+
+- **`seed-qa` CLI** ([#349](https://github.com/ssandy33/regress/issues/349)) — `python -m app.cli seed-qa` seeds 7 synthetic position archetypes (SEEDA–SEEDG) covering the v1.7.0 surfaces: [#318](https://github.com/ssandy33/regress/issues/318) assignment-risk depth (High / Watch / Low), [#319](https://github.com/ssandy33/regress/issues/319) BTC decision panel (populated + degraded `—`), and [#320](https://github.com/ssandy33/regress/issues/320) per-share basis. Idempotent (tagged delete-then-reseed via a sentinel in `Position.notes`, non-destructive to manual QA rows), `--dry-run`, non-zero exit on any archetype failure.
+- **Deterministic stub-pricing layer** — #318/#319 compute from a live Schwab feed QA doesn't have, so a QA-gated `StubSchwabClient` now supplies Schwab-shaped synthetic quotes/marks and the *priced* (not just degraded) states render on QA. This makes the `pricing_source="stub"` value already frozen in the OpenAPI schema reachable — **QA-only**, not a contract change (the two stub tables are internal, no route-shape change).
+- **Auto-seed on QA deploy** — every merge-to-main QA deploy re-runs `seed-qa`, keeping QA populated for acceptance testing.
+
+### Notes — prod safety
+
+- **Behavior-neutral on prod.** `docker-compose.prod.yml` sets `APP_ENV=production` and never sets `PRICING_MODE` (defaults to `live`), so `StubSchwabClient` is unreachable and `pricing_source="stub"` cannot be emitted on prod. `assert_seed_allowed()` hard-blocks `seed-qa` under `APP_ENV=production` before any DB write. The QA auto-seed deploy step is gated to `environment=qa` and never runs on the prod path.
+- **No migration required.** `SchwabClient` re-exported in `dashboard.py` / `btc_detail.py` so all 45 existing monkeypatch targets keep working unchanged.
+
+### Known limitation — follow-up in v1.7.2
+
+The QA seeding **mechanism** still needs hardening — tracked as [#360](https://github.com/ssandy33/regress/issues/360) (per [ADR #359](https://github.com/ssandy33/regress/discussions/359)) in milestone **v1.7.2 — QA test-data mechanism hardening**: retire the prod-snapshot restore in favor of a full-reset test-only synthetic seed as the sole QA data source, make auto-seed reliable + visible in the deploy log, and add a cache bust so seeded data renders immediately. Until #360 lands, treat QA seed state as best-effort — confirm the 7 SEED* archetypes are present before an acceptance pass.
+
+### Verification
+
+- 29 new tests (18 unit / 11 integration); classifier + tdd_red gates clean. Backend suite green (1261 unit / 545 integration).
+- Prod deploy promoted the byte-identical QA-validated GHCR digest (re-tag, no rebuild — [ADR #338](https://github.com/ssandy33/regress/discussions/338)); smoke gate on `/auth/signin` returned HTTP 200, all prod containers healthy.
+
+### Refs
+
+Closed: [#349](https://github.com/ssandy33/regress/issues/349) · Follow-up: [#360](https://github.com/ssandy33/regress/issues/360) ([ADR #359](https://github.com/ssandy33/regress/discussions/359)) · PR: [#351](https://github.com/ssandy33/regress/pull/351) · Milestone: [#44](https://github.com/ssandy33/regress/milestone/44) · Release: [v1.7.1](https://github.com/ssandy33/regress/releases/tag/v1.7.1)
+
+---
+
 ## v1.7.0 — Covered Call decision support (2026-06-15)
 
 **Covered-call decision support for the wheel: assign-vs-close-vs-roll, made legible.** Three changes to the short-call surfaces — assignment risk that no longer lies on deep-ITM strikes, a buy-to-close decision-math panel, and per-share cost basis in the Positions table. Anchored to milestone [v1.7.0 (#37)](https://github.com/ssandy33/regress/milestone/37); three issues built in parallel on isolated worktrees off `feat/v1.7.0`, merged in dependency order #318 → #319 → #320, shipped as the single integration PR [#348](https://github.com/ssandy33/regress/pull/348) (squash-merge, merge commit [`e69c7f0`](https://github.com/ssandy33/regress/commit/e69c7f005576b1af94a2465ff368c5124cdf91b3)). **MINOR** on the v1 line — first themed feature release after the v1.6.x deploy line, per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning). Tagged [`v1.7.0`](https://github.com/ssandy33/regress/releases/tag/v1.7.0).
