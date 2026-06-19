@@ -13,6 +13,41 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.7.2 — Covered-call decision language + leg-panel polish (2026-06-19)
+
+**Sharpens the buy-to-close decision surfaces for the wheel, plus internal QA/test-infra hardening.** Three user-visible fixes found during QA validation of the v1.7 surfaces — strategy-aware "called away" wording, a bridge link to the full analysis, and removal of the trade-execution button that didn't belong in a decision-support tool — alongside two behavior-neutral internal hardening tracks. Anchored to milestone [v1.7.2 — QA test-data mechanism hardening (#45)](https://github.com/ssandy33/regress/milestone/45); closes [#360](https://github.com/ssandy33/regress/issues/360), [#362](https://github.com/ssandy33/regress/issues/362), [#363](https://github.com/ssandy33/regress/issues/363), [#364](https://github.com/ssandy33/regress/issues/364), [#355](https://github.com/ssandy33/regress/issues/355). Shipped as integration PR [#365](https://github.com/ssandy33/regress/pull/365) (squash-merge, merge commit [`40a0148`](https://github.com/ssandy33/regress/commit/40a0148a2e793e59227b3214b4257c4c3467c2d5)). **PATCH** on the v1.7 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — UX/terminology fixes + internal infra, no new product surface. Tagged [`v1.7.2`](https://github.com/ssandy33/regress/releases/tag/v1.7.2); prod cutover ran green on Deploy run [`27805880101`](https://github.com/ssandy33/regress/actions/runs/27805880101), all prod containers confirmed `Up (healthy)`.
+
+### Changed — user-visible
+
+- **Covered-call BTC analysis now says "called away," not "assigned"** ([#363](https://github.com/ssandy33/regress/issues/363)) — strategy-aware terminology: a short call going ITM is described as the shares being **called away**; a cash-secured put is still **assigned**. The wording now matches the actual mechanics of each leg.
+- **"See full analysis →" bridge link from the inline leg panel** ([#362](https://github.com/ssandy33/regress/issues/362)) — the quick inline "Review" panel on a leg now links straight to the full buy-to-close decision screen, closing the decision-view gap.
+
+### Removed — user-visible
+
+- **The "buy to close" action button is gone from the decision surfaces** ([#364](https://github.com/ssandy33/regress/issues/364)) — regress is decision-support + journaling, not trade execution. **"Open in Journal" remains** so a decision can still be recorded after acting in the broker. Supersedes the earlier relabel.
+
+### Added — internal (QA-only / infra)
+
+- **QA test-data mechanism hardening** ([#360](https://github.com/ssandy33/regress/issues/360), [ADR #359](https://github.com/ssandy33/regress/discussions/359)) — `seed-qa` is now an authoritative **full-reset, test-only** QA source (prod-guarded: wipes positions/trades/stubs only, preserves settings/sessions/watchlist); the prod-snapshot restore is retired for QA; auto-seed is reliable + visible (a `seeded=N` gate fails the deploy on mismatch); a qa-frontend cache-bust makes seeded data render without a manual restart. **Gated to QA — no prod behavior change.**
+- **Test-traceability infrastructure** ([#355](https://github.com/ssandy33/regress/issues/355), [ADR #356](https://github.com/ssandy33/regress/discussions/356)) — `ac` pytest marker + AC-IDs, an issue-body-derived AC registry with offline sync, a generated `TEST-MATRIX.md` (13/13 covered), and CI drift + coverage gates. Internal tooling only.
+
+### Notes — prod safety + deploy provenance
+
+- **Behavior-neutral on prod.** Both internal tracks (#360 QA seeding, #355 traceability) are QA/CI-only; the prod path emits no new behavior. The three user-visible changes (#362/#363/#364) are UX/terminology only — no schema or migration change.
+- **No migration required.**
+- **Deploy-provenance caveat (follow-up needed).** Despite the [ADR #338](https://github.com/ssandy33/regress/discussions/338) intent that prod promote the *exact recorded QA digest*, the release-event Deploy run **rebuilt** the images from commit `40a0148` rather than re-tagging the digest recorded by the QA push run — so the backend digest promoted to prod (`sha256:aad11ef…`) differs from the QA-validated backend digest (`sha256:bdf529…`). Same source commit, prod confirmed healthy, but the byte-for-byte QA→prod guarantee did not hold on this run. The frontend image is build-time env-agnostic per ADR #338 so its rebuild is equivalent. Tracked for the deploy-hardening follow-up (#369/#370/#371 lane).
+
+### Verification
+
+- CI green on the release commit `40a0148` (CI + CodeQL + QA Deploy all success); QA-validated (full-reset seed confirmed, #362/#363/#364 eyeballed live on QA).
+- Prod Deploy run [`27805880101`](https://github.com/ssandy33/regress/actions/runs/27805880101): `promote-prod` + `deploy-prod` green. **Backend explicitly confirmed `Up (healthy)`** on the box (the smoke gate only checks the frontend page — #370 gap — so backend health was verified directly), frontend healthy, prod disk 56% (post-RCA-#368 cleanup, no pressure).
+
+### Refs
+
+Closed: [#360](https://github.com/ssandy33/regress/issues/360) · [#362](https://github.com/ssandy33/regress/issues/362) · [#363](https://github.com/ssandy33/regress/issues/363) · [#364](https://github.com/ssandy33/regress/issues/364) · [#355](https://github.com/ssandy33/regress/issues/355) · ADRs: [#359](https://github.com/ssandy33/regress/discussions/359), [#356](https://github.com/ssandy33/regress/discussions/356) · PR: [#365](https://github.com/ssandy33/regress/pull/365) · Milestone: [#45](https://github.com/ssandy33/regress/milestone/45) · Release: [v1.7.2](https://github.com/ssandy33/regress/releases/tag/v1.7.2)
+
+---
+
 ## v1.7.1 — QA test-data seeding + deterministic stub pricing (2026-06-18)
 
 **Internal test-infrastructure release — no product surface change, behavior-neutral on prod.** Gives QA ([qa.regression.shawnjsandy.com](https://qa.regression.shawnjsandy.com)) a repeatable, prod-safe way to seed the position archetypes that exercise the v1.7.0 covered-call surfaces, so future releases can be acceptance-tested on QA *before* promotion to prod instead of being eyeballed against real prod positions. Anchored to milestone [v1.7.1 (#44)](https://github.com/ssandy33/regress/milestone/44); closes [#349](https://github.com/ssandy33/regress/issues/349). Shipped as integration PR [#351](https://github.com/ssandy33/regress/pull/351) (squash-merge, merge commit [`420cdb9`](https://github.com/ssandy33/regress/commit/420cdb9ab5a45f5fb914dd5123c237d24790de58)). **PATCH** on the v1.7 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — internal test infra, no product change. Tagged [`v1.7.1`](https://github.com/ssandy33/regress/releases/tag/v1.7.1); prod cutover ran green on Deploy run [`27746388917`](https://github.com/ssandy33/regress/actions/runs/27746388917) (`promote-prod` re-tagged the recorded QA digest, `deploy-prod` pulled it + smoke gate HTTP 200).
