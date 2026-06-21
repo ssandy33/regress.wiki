@@ -13,6 +13,39 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.7.3 — Deploy & QA hardening (2026-06-20)
+
+**Closes the deploy-provenance gap flagged on v1.7.2 and routes expiration-urgency actions to a real decision screen.** This is the first release where prod promotes the *exact* QA-validated image digest instead of rebuilding (ADR #338 / #373) — the byte-for-byte QA→prod guarantee the v1.7.2 notes said "did not hold" now holds. Plus two user-visible surfaces (expiration "Review legs" → decision screen, seamless QA data refresh) and a deploy-host hardening bundle. Anchored to milestone [v1.7.3 — Deploy & QA hardening (#47)](https://github.com/ssandy33/regress/milestone/47); closes [#366](https://github.com/ssandy33/regress/issues/366), [#367](https://github.com/ssandy33/regress/issues/367), [#369](https://github.com/ssandy33/regress/issues/369), [#370](https://github.com/ssandy33/regress/issues/370), [#371](https://github.com/ssandy33/regress/issues/371), [#373](https://github.com/ssandy33/regress/issues/373), [#375](https://github.com/ssandy33/regress/issues/375). Shipped as integration PR [#378](https://github.com/ssandy33/regress/pull/378) (squash-merge, merge commit [`659b65d`](https://github.com/ssandy33/regress/commit/659b65d99b267f20a06b5163482515069465d422)). **PATCH** on the v1.7 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — UX fixes + deploy/infra hardening, no new product surface. Tagged [`v1.7.3`](https://github.com/ssandy33/regress/releases/tag/v1.7.3).
+
+### Changed — user-visible
+
+- **Expiration-urgency "Review legs" now opens a decision screen** ([#375](https://github.com/ssandy33/regress/issues/375)) — the action previously dead-ended on the Journal table; it now routes straight to the buy-to-close / roll decision flow for the expiring position.
+- **QA data refreshes without bouncing the frontend** ([#367](https://github.com/ssandy33/regress/issues/367)) — reseeding QA data updates in place; the frontend container no longer restarts during a refresh, so the app stays up.
+
+### Changed — deploy & infrastructure
+
+- **Prod promotes the QA-validated digest instead of rebuilding** ([#373](https://github.com/ssandy33/regress/issues/373), [ADR #338](https://github.com/ssandy33/regress/discussions/338)) — `promote-prod` downloads the `qa-deployed-digests` artifact recorded by the QA Deploy run for the release commit, re-tags those exact `@sha256:` digests to prod, asserts equality (`Prod promotion verified: backend … == …`), and **fails closed** if the artifact is missing. Rebuild is forbidden. This release is the first to exercise the corrected path — directly closing the v1.7.2 provenance caveat.
+- **Deploy smoke gate now checks backend health** ([#370](https://github.com/ssandy33/regress/issues/370)) — the gate previously only verified the frontend page rendered; it now also asserts backend health, closing the gap that required manual backend verification on prior releases.
+- **QA auto-seed result is visible in the deploy log** ([#366](https://github.com/ssandy33/regress/issues/366)) — at-a-glance confirmation the QA reseed ran.
+- **Docker build cache reclaimed during deploy** ([#369](https://github.com/ssandy33/regress/issues/369)) — prevents disk-full outages on the deploy host.
+- **Low-disk-headroom alerting** ([#371](https://github.com/ssandy33/regress/issues/371)) — alerts on the deploy host at ~85% utilization before it becomes an outage.
+
+### Notes — prod safety
+
+- **No migration required.** The user-visible changes (#375 routing, #367 refresh behavior) are UI/deploy-behavior only — no schema or migration change. The deploy/infra bundle (#366/#369/#370/#371/#373) is pipeline-only.
+- #380 (QA seed-scrub) and #381 (cryptography bump) on `main` are **not** part of this release — they merged after #378 as separate v1.7.x patches under milestone #46 and ship later. v1.7.3 is tagged at the #378 merge commit `659b65d`.
+
+### Verification
+
+- CI green on the release commit `659b65d` (CI run [`27814162605`](https://github.com/ssandy33/regress/actions/runs/27814162605) + CodeQL success); QA-validated (`/api/health` 200, QA Deploy [`27814162642`](https://github.com/ssandy33/regress/actions/runs/27814162642) recorded the `qa-deployed-digests` artifact). The `Frontend Playwright (shakedown)` job is the known intermittent flake and did not block the QA deploy.
+- Prod Deploy run [`27894555114`](https://github.com/ssandy33/regress/actions/runs/27894555114): **green end-to-end** — first run of the corrected #373 path. `promote-prod` **succeeded** (downloaded the `qa-deployed-digests` artifact from the QA Deploy run, re-tagged the recorded `@sha256:` digests, asserted equality — the job fails closed on any mismatch or missing artifact, so success means the `Prod promotion verified: backend … == …` assertion passed; **no rebuild**), `deploy-prod` **succeeded** (pulled the QA-validated digest). Prod healthy post-cutover: `https://regression.shawnjsandy.com/api/health` → **200** `{"status":"ok"}`, Axiom logging flushing cleanly. QA-validated backend digest: `sha256:861f7d08…c1353d`; frontend: `sha256:b9156dc2…e9c94b`. (The aggregated run-log archive was not yet retrievable at release time to quote the literal `Prod promotion verified` line — the job outcome + fail-closed semantics confirm it.)
+
+### Refs
+
+Closed: [#366](https://github.com/ssandy33/regress/issues/366) · [#367](https://github.com/ssandy33/regress/issues/367) · [#369](https://github.com/ssandy33/regress/issues/369) · [#370](https://github.com/ssandy33/regress/issues/370) · [#371](https://github.com/ssandy33/regress/issues/371) · [#373](https://github.com/ssandy33/regress/issues/373) · [#375](https://github.com/ssandy33/regress/issues/375) · ADR: [#338](https://github.com/ssandy33/regress/discussions/338) · PR: [#378](https://github.com/ssandy33/regress/pull/378) · Milestone: [#47](https://github.com/ssandy33/regress/milestone/47) · Release: [v1.7.3](https://github.com/ssandy33/regress/releases/tag/v1.7.3)
+
+---
+
 ## v1.7.2 — Covered-call decision language + leg-panel polish (2026-06-19)
 
 **Sharpens the buy-to-close decision surfaces for the wheel, plus internal QA/test-infra hardening.** Three user-visible fixes found during QA validation of the v1.7 surfaces — strategy-aware "called away" wording, a bridge link to the full analysis, and removal of the trade-execution button that didn't belong in a decision-support tool — alongside two behavior-neutral internal hardening tracks. Anchored to milestone [v1.7.2 — QA test-data mechanism hardening (#45)](https://github.com/ssandy33/regress/milestone/45); closes [#360](https://github.com/ssandy33/regress/issues/360), [#362](https://github.com/ssandy33/regress/issues/362), [#363](https://github.com/ssandy33/regress/issues/363), [#364](https://github.com/ssandy33/regress/issues/364), [#355](https://github.com/ssandy33/regress/issues/355). Shipped as integration PR [#365](https://github.com/ssandy33/regress/pull/365) (squash-merge, merge commit [`40a0148`](https://github.com/ssandy33/regress/commit/40a0148a2e793e59227b3214b4257c4c3467c2d5)). **PATCH** on the v1.7 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — UX/terminology fixes + internal infra, no new product surface. Tagged [`v1.7.2`](https://github.com/ssandy33/regress/releases/tag/v1.7.2); prod cutover ran green on Deploy run [`27805880101`](https://github.com/ssandy33/regress/actions/runs/27805880101), all prod containers confirmed `Up (healthy)`.
