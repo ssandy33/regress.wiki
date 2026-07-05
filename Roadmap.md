@@ -11,8 +11,7 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 
 | Name | Lane | Status | Horizon | Open work | What it unlocks |
 |---|---|---|---|---|---|
-| [v1.8.0 — Equity Transaction Import](https://github.com/ssandy33/regress/milestone/43) | Feature | ⏭️ | Next themed feature | [7 open](https://github.com/ssandy33/regress/milestone/43) | Completes the wheel's entry leg — equity-transaction import ([#382](https://github.com/ssandy33/regress/issues/382), PRD [#384](https://github.com/ssandy33/regress/discussions/384)) so directly-bought shares are recognized as covered-call collateral |
-| [v1.9.0 — Covered Call roll comparison](https://github.com/ssandy33/regress/milestone/49) | Feature | ⏳ | Later | [#347](https://github.com/ssandy33/regress/issues/347) | The roll leg of assign/close/roll — close-and-reopen economics, net-credit-roll-up flagging, new breakeven at a glance |
+| [v1.9.0 — Covered Call roll comparison](https://github.com/ssandy33/regress/milestone/49) | Feature | ⏭️ | Next themed feature | [#347](https://github.com/ssandy33/regress/issues/347) | The roll leg of assign/close/roll — close-and-reopen economics, net-credit-roll-up flagging, new breakeven at a glance |
 | [v1.10.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
 | [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel (platform-lane — no SemVer tag) |
 | [v1.11.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291), [#361](https://github.com/ssandy33/regress/issues/361), [#376](https://github.com/ssandy33/regress/issues/376) | A throttle-free data layer every analytics screen reads from + live option pricing + per-scenario probability/expected-move in the BTC decision economics |
@@ -34,21 +33,11 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 Two lanes run in parallel, and order *within* each is set by dependency, not date:
 
 - **Platform spine** (sequential, hard prerequisites): **Quality v1 ✅ → Contract v1 ✅ → Platform v2 ⏳.** Contract tests needed the integration-layer test pyramid, and the TypeScript port needs the frozen OpenAPI contract — each is a hard gate on the next, so the spine can only be built in this order. The first two are done; only Platform v2 remains.
-- **Feature lanes** (parallel to the spine, ordered by data dependency): **v1.8.0 — Equity Transaction Import** is the next themed release (so directly-bought shares are recognized as covered-call collateral), then **v1.9.0 — Covered Call roll comparison** (the roll fast-follow finishing the v1.7.0 decision-support theme), then observability, then an analytics chain where the **fundamentals cache** underlies **wheel analytics**, which in turn feeds the **OKR scorecard**. The opportunity funnel's scored surface sits at the end, deferred. _(The v1.7.1 QA test-data-seeding patch shipped 2026-06-18 — detail in the [Changelog](Changelog).)_
+- **Feature lanes** (parallel to the spine, ordered by data dependency): **v1.9.0 — Covered Call roll comparison** is the next themed release (the roll fast-follow finishing the v1.7.0 decision-support theme, now that **v1.8.0 — Equity Transaction Import shipped 2026-07-04** and directly-bought shares are recognized as covered-call collateral), then observability, then an analytics chain where the **fundamentals cache** underlies **wheel analytics**, which in turn feeds the **OKR scorecard**. The opportunity funnel's scored surface sits at the end, deferred. _(v1.8.0 Equity Transaction Import shipped 2026-07-04 — detail in the [Changelog](Changelog).)_
 
 ### Feature lane
 
-#### Equity Transaction Import · ⏭️ next themed feature · v1.8.0
-
-_Feature lane · [milestone #43](https://github.com/ssandy33/regress/milestone/43) · anchor: [PRD #384](https://github.com/ssandy33/regress/discussions/384)_
-
-**What it is.** The wheel's entry leg — recognizing directly-bought shares so a covered call written against them has real collateral. Today the Schwab CSV importer silently drops directly-purchased stock, so shares only land via assignment and a covered call written against bought shares has no recognized collateral. This arc fixes that (tracked by [#382](https://github.com/ssandy33/regress/issues/382)): the parser recognizes equity buy/sell + dividend rows ([#385](https://github.com/ssandy33/regress/issues/385)), a recomputer derives weighted-average basis + realized P&L on sells ([#386](https://github.com/ssandy33/regress/issues/386)), a dedup key handles same-day equity lots/dividends ([#388](https://github.com/ssandy33/regress/issues/388)), dividend income is attributed to the ticker position ([#387](https://github.com/ssandy33/regress/issues/387)), the import preview counts equity rows + renders options-only columns as N/A ([#389](https://github.com/ssandy33/regress/issues/389), needs-design), and an E2E test proves imported shares are valid CC collateral ([#390](https://github.com/ssandy33/regress/issues/390)).
-
-**Why it's on the list.** Until directly-bought shares are imported, a covered call written against them has no recognized collateral — so the importer dropping equity rows is the gap that blocks the entry leg of the wheel. Pairing it with the v1.9.0 roll comparison closes the covered-call story at both ends.
-
-**Where it stands.** ⏭️ Next up — the next themed feature release, seven issues open (the equity-import arc [#382](https://github.com/ssandy33/regress/issues/382) / [#385](https://github.com/ssandy33/regress/issues/385)–[#390](https://github.com/ssandy33/regress/issues/390)). The v1.7.x line (through v1.7.3) is fully shipped, so v1.8.0 is the first trader-facing release after it.
-
-#### Covered Call roll comparison · ⏳ later · v1.9.0
+#### Covered Call roll comparison · ⏭️ next themed feature · v1.9.0
 
 _Feature lane · [milestone #49](https://github.com/ssandy33/regress/milestone/49) · finishes the v1.7.0 Covered Call decision-support theme (carved out of [#319](https://github.com/ssandy33/regress/issues/319) §4)_
 
@@ -56,7 +45,7 @@ _Feature lane · [milestone #49](https://github.com/ssandy33/regress/milestone/4
 
 **Why it's on the list.** v1.7.0 shipped assignment-risk depth, the buy-to-close panel, and per-share cost basis — the "assign" and "close" legs of the decision. Roll comparison is the missing third leg, completing the covered-call decision-support theme.
 
-**Where it stands.** Later — sequenced right behind v1.8.0 as a fast-follow. One issue open ([#347](https://github.com/ssandy33/regress/issues/347)).
+**Where it stands.** ⏭️ Next up — sequenced as the fast-follow now that v1.8.0 shipped (2026-07-04). One issue open ([#347](https://github.com/ssandy33/regress/issues/347)).
 
 #### Observability & architecture docs · ⏳ later · v1.10.0
 
@@ -172,4 +161,4 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-06-22. This page is forward-only; per-release history lives in the [Changelog](Changelog).*
+*Last updated: 2026-07-04 — v1.8.0 Equity Transaction Import shipped; removed from the roadmap (now in the [Changelog](Changelog)), v1.9.0 Covered Call roll comparison promoted to next themed release. This page is forward-only; per-release history lives in the [Changelog](Changelog).*
