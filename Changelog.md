@@ -13,6 +13,48 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.8.0 — Equity Transaction Import (2026-07-04)
+
+**Schwab CSV imports now understand stock buys, sells, and dividends — not just options — so equity positions carry accurate share counts and cost basis, and imported shares count as valid covered-call collateral.** This is the headline milestone [v1.8.0 — Equity Transaction Import (#43)](https://github.com/ssandy33/regress/milestone/43); closes [#382](https://github.com/ssandy33/regress/issues/382), [#385](https://github.com/ssandy33/regress/issues/385), [#386](https://github.com/ssandy33/regress/issues/386), [#387](https://github.com/ssandy33/regress/issues/387), [#388](https://github.com/ssandy33/regress/issues/388), [#389](https://github.com/ssandy33/regress/issues/389), [#390](https://github.com/ssandy33/regress/issues/390). The feature shipped as integration PR [#392](https://github.com/ssandy33/regress/pull/392) (merge commit [`b4d0ad8`](https://github.com/ssandy33/regress/commit/b4d0ad8c1)); follow-on fixes for unmatched-sell surfacing, deploy hardening, the version bump, and three accessibility passes landed on `main` afterward and ride in this tag. **MINOR** bump per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — new product surface, backward-compatible. Tagged [`v1.8.0`](https://github.com/ssandy33/regress/releases/tag/v1.8.0) at `2732bfe`.
+
+### Added — Equity Transaction Import
+
+- **Import stock buys, sells, and dividends from Schwab CSV exports** ([#382](https://github.com/ssandy33/regress/issues/382)) — equity positions get accurate share counts and cost basis.
+- **Parser recognizes equity buy/sell + dividend rows** ([#385](https://github.com/ssandy33/regress/issues/385)) — equity rows are never silently dropped on import.
+- **Weighted-average basis aggregation + realized P&L on stock sells** ([#386](https://github.com/ssandy33/regress/issues/386)).
+- **Dividend income captured in the journal**, attributed to the correct ticker position ([#387](https://github.com/ssandy33/regress/issues/387)).
+- **Dedup key extended** so same-day equity lots and dividends aren't collapsed into one record ([#388](https://github.com/ssandy33/regress/issues/388)).
+- **Import preview shows equity row count** and renders options-only columns as N/A beside equity rows ([#389](https://github.com/ssandy33/regress/issues/389)).
+- **Imported shares proven valid covered-call collateral** via end-to-end coverage ([#390](https://github.com/ssandy33/regress/issues/390)).
+
+### Fixed
+
+- **Import preview + result now surface unmatched sells** (AC3c/Q2) instead of dropping them silently ([#397](https://github.com/ssandy33/regress/issues/397)).
+- **Accessibility:** Settings form fields associated with their labels ([#408](https://github.com/ssandy33/regress/issues/408)); Analysis sidebar controls labeled + page `<h1>` added ([#409](https://github.com/ssandy33/regress/issues/409)); option-scanner filters labeled + heading order corrected ([#410](https://github.com/ssandy33/regress/issues/410)).
+
+### Changed — deploy & infrastructure
+
+- **Deploy force-recreates containers and asserts the running image digest** ([#395](https://github.com/ssandy33/regress/issues/395)) — a stale container now fails the deploy instead of silently serving old code.
+- **QA token-scrub no longer eats the deploy heredoc's stdin** ([#398](https://github.com/ssandy33/regress/issues/398)) — fixes silent no-op deploys.
+- **Digest assertion reads `RepoDigests` from the image, not the container** ([#399](https://github.com/ssandy33/regress/issues/399)).
+- **FastAPI `version` bumped to 1.8.0** + OpenAPI snapshot regenerated ([#404](https://github.com/ssandy33/regress/issues/404)) — the snapshot `info.version` diff is the deliberate release marker.
+
+### Notes — prod safety
+
+- **No migration required.** Equity import is additive and opt-in; no schema-forcing user action on upgrade.
+- Prod promotes the **exact QA-validated GHCR digest** by registry re-tag — no rebuild (ADR #338 / #373). QA-validated backend digest `sha256:0cda6ca9…f27151e`, frontend `sha256:06aca7d4…8c039e`. Prod moves v1.7.3 → v1.8.0.
+
+### Verification
+
+- CI green on release commit `2732bfe` (CI run [`28278944986`](https://github.com/ssandy33/regress/actions/runs/28278944986)); QA-validated on Deploy run [`28278945090`](https://github.com/ssandy33/regress/actions/runs/28278945090), which recorded the non-expired `qa-deployed-digests` artifact `promote-prod` consumes.
+- Prod Deploy run [`28725194577`](https://github.com/ssandy33/regress/actions/runs/28725194577) (release-triggered): promotion of the QA-validated digest to prod.
+
+### Refs
+
+Closed: [#382](https://github.com/ssandy33/regress/issues/382) · [#385](https://github.com/ssandy33/regress/issues/385) · [#386](https://github.com/ssandy33/regress/issues/386) · [#387](https://github.com/ssandy33/regress/issues/387) · [#388](https://github.com/ssandy33/regress/issues/388) · [#389](https://github.com/ssandy33/regress/issues/389) · [#390](https://github.com/ssandy33/regress/issues/390) · [#397](https://github.com/ssandy33/regress/issues/397) · [#408](https://github.com/ssandy33/regress/issues/408) · [#409](https://github.com/ssandy33/regress/issues/409) · [#410](https://github.com/ssandy33/regress/issues/410) · PR: [#392](https://github.com/ssandy33/regress/pull/392) · Milestone: [#43](https://github.com/ssandy33/regress/milestone/43) · Release: [v1.8.0](https://github.com/ssandy33/regress/releases/tag/v1.8.0)
+
+---
+
 ## v1.7.3 — Deploy & QA hardening (2026-06-20)
 
 **Closes the deploy-provenance gap flagged on v1.7.2 and routes expiration-urgency actions to a real decision screen.** This is the first release where prod promotes the *exact* QA-validated image digest instead of rebuilding (ADR #338 / #373) — the byte-for-byte QA→prod guarantee the v1.7.2 notes said "did not hold" now holds. Plus two user-visible surfaces (expiration "Review legs" → decision screen, seamless QA data refresh) and a deploy-host hardening bundle. Anchored to milestone [v1.7.3 — Deploy & QA hardening (#47)](https://github.com/ssandy33/regress/milestone/47); closes [#366](https://github.com/ssandy33/regress/issues/366), [#367](https://github.com/ssandy33/regress/issues/367), [#369](https://github.com/ssandy33/regress/issues/369), [#370](https://github.com/ssandy33/regress/issues/370), [#371](https://github.com/ssandy33/regress/issues/371), [#373](https://github.com/ssandy33/regress/issues/373), [#375](https://github.com/ssandy33/regress/issues/375). Shipped as integration PR [#378](https://github.com/ssandy33/regress/pull/378) (squash-merge, merge commit [`659b65d`](https://github.com/ssandy33/regress/commit/659b65d99b267f20a06b5163482515069465d422)). **PATCH** on the v1.7 line per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — UX fixes + deploy/infra hardening, no new product surface. Tagged [`v1.7.3`](https://github.com/ssandy33/regress/releases/tag/v1.7.3).
