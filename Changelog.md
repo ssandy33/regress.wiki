@@ -13,6 +13,40 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.9.0 — Dashboard ↔ Brokerage Account Parity (2026-07-10)
+
+**Your dashboard now reconciles to what your broker actually shows — account value, cash, and day change line up with Schwab; the freshness pill tells the truth about market hours; and P&L is presented on two honest bases so adjusted-cost-basis positions can't quietly mislead you.** Headline milestone [v1.9.0 — Dashboard ↔ Brokerage Account Parity (#51)](https://github.com/ssandy33/regress/milestone/51); anchored to [PRD #415](https://github.com/ssandy33/regress/discussions/415), basis methodology per [ADR #416](https://github.com/ssandy33/regress/discussions/416) (accepted, Option B). Closes [#417](https://github.com/ssandy33/regress/issues/417), [#418](https://github.com/ssandy33/regress/issues/418), [#419](https://github.com/ssandy33/regress/issues/419), [#420](https://github.com/ssandy33/regress/issues/420), [#421](https://github.com/ssandy33/regress/issues/421), [#422](https://github.com/ssandy33/regress/issues/422). Shipped as integration PR [#423](https://github.com/ssandy33/regress/pull/423) (squash-merge, merge commit [`2271fb6`](https://github.com/ssandy33/regress/commit/2271fb6400be3ed47ca537d4cbb9969502538a8f)). **MINOR** bump per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — new dashboard surface, backward-compatible. Tagged [`v1.9.0`](https://github.com/ssandy33/regress/releases/tag/v1.9.0) at `2271fb6`.
+
+### Added — account parity (the headline)
+
+- **Account totals reconcile to the brokerage** ([#420](https://github.com/ssandy33/regress/issues/420)) — account value, the cash line, and options are now included in totals, so the dashboard matches what you see at Schwab.
+- **Per-position and account-level day change** ([#421](https://github.com/ssandy33/regress/issues/421)) — every position, and the account as a whole, now shows today's dollar and percent change.
+- **Dual-basis P&L with raw-basis review triggers** ([#422](https://github.com/ssandy33/regress/issues/422)) — headline P&L uses adjusted cost basis, with the raw broker basis shown as a secondary line; when the two diverge enough to matter the position surfaces a review trigger, so you're never reading a single basis blindly. Basis methodology per [ADR #416](https://github.com/ssandy33/regress/discussions/416) (Option B).
+
+### Fixed
+
+- **Market-hours-aware freshness pill** ([#417](https://github.com/ssandy33/regress/issues/417)) — stale per-symbol quotes no longer hide under a green "Cache fresh" pill; the pill now reflects real quote age and whether the market is open.
+- **DTE off-by-one on option legs** ([#418](https://github.com/ssandy33/regress/issues/418)) — a 13-day expiry no longer displays as 12d.
+- **Realized P/L tile** ([#419](https://github.com/ssandy33/regress/issues/419)) — no longer stuck at "0% lifetime" and no longer cross-contaminated by unrealized P&L.
+
+### Notes — prod safety
+
+- **No migration required.** The dual-basis and day-change surfaces are additive; no schema-forcing user action on upgrade.
+- **Known follow-up — [#424](https://github.com/ssandy33/regress/issues/424)** (schema drift: `create_all` doesn't add columns to existing tables). Surfaced in QA because [#421](https://github.com/ssandy33/regress/issues/421) added columns to the QA-only `QuoteStub` table and the existing QA DB didn't pick them up. **Does not affect production:** `QuoteStub` is QA-only (`StubSchwabClient` is refused on prod), no prod-read table gained columns this release, and `create_all` creates the fresh table cleanly on a prod DB. Tracked as a durable-migration fix.
+- **Internal `FastAPI(version=)` still reads `1.8.0`** — the app self-version deliberately lags the release tag (it last jumped 1.6.1→1.8.0 in [#404](https://github.com/ssandy33/regress/issues/404)); a follow-up version-string bump is a cosmetic loose end, not a functional gap. It was intentionally left un-bumped here because a new commit would have invalidated the QA-validated image digest that prod promotes.
+- Prod promotes the **exact QA-validated GHCR digest** by registry re-tag — no rebuild (ADR #338 / #373). QA-validated backend digest `sha256:6804203996…ce0983`, frontend `sha256:c135b057e5…09f8fe4`. Prod moves v1.8.0 → v1.9.0.
+
+### Verification
+
+- CI green on release commit `2271fb6` (CI run [`28822635466`](https://github.com/ssandy33/regress/actions/runs/28822635466)); QA-validated on Deploy run [`28822635665`](https://github.com/ssandy33/regress/actions/runs/28822635665), which recorded the non-expired `qa-deployed-digests` artifact `promote-prod` consumes (expires 2026-10-04).
+- Prod Deploy run [`29141877504`](https://github.com/ssandy33/regress/actions/runs/29141877504) (release-triggered): `promote-prod` re-tagged the QA-validated digests to `v1.9.0` and `deploy-prod` asserted the running image digest equals the QA-validated one. Post-deploy checks: `/api/health` 200 and unauthenticated `GET /api/dashboard` → 401 (auth required, not 500) on `regression.shawnjsandy.com`.
+
+### Refs
+
+Closed: [#417](https://github.com/ssandy33/regress/issues/417) · [#418](https://github.com/ssandy33/regress/issues/418) · [#419](https://github.com/ssandy33/regress/issues/419) · [#420](https://github.com/ssandy33/regress/issues/420) · [#421](https://github.com/ssandy33/regress/issues/421) · [#422](https://github.com/ssandy33/regress/issues/422) · PR: [#423](https://github.com/ssandy33/regress/pull/423) · Milestone: [#51](https://github.com/ssandy33/regress/milestone/51) · PRD: [#415](https://github.com/ssandy33/regress/discussions/415) · ADR: [#416](https://github.com/ssandy33/regress/discussions/416) · Release: [v1.9.0](https://github.com/ssandy33/regress/releases/tag/v1.9.0) · Follow-up: [#424](https://github.com/ssandy33/regress/issues/424)
+
+---
+
 ## v1.8.0 — Equity Transaction Import (2026-07-04)
 
 **Schwab CSV imports now understand stock buys, sells, and dividends — not just options — so equity positions carry accurate share counts and cost basis, and imported shares count as valid covered-call collateral.** This is the headline milestone [v1.8.0 — Equity Transaction Import (#43)](https://github.com/ssandy33/regress/milestone/43); closes [#382](https://github.com/ssandy33/regress/issues/382), [#385](https://github.com/ssandy33/regress/issues/385), [#386](https://github.com/ssandy33/regress/issues/386), [#387](https://github.com/ssandy33/regress/issues/387), [#388](https://github.com/ssandy33/regress/issues/388), [#389](https://github.com/ssandy33/regress/issues/389), [#390](https://github.com/ssandy33/regress/issues/390). The feature shipped as integration PR [#392](https://github.com/ssandy33/regress/pull/392) (merge commit [`b4d0ad8`](https://github.com/ssandy33/regress/commit/b4d0ad8c1)); follow-on fixes for unmatched-sell surfacing, deploy hardening, the version bump, and three accessibility passes landed on `main` afterward and ride in this tag. **MINOR** bump per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — new product surface, backward-compatible. Tagged [`v1.8.0`](https://github.com/ssandy33/regress/releases/tag/v1.8.0) at `2732bfe`.
