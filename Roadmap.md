@@ -11,16 +11,16 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 
 | Name | Lane | Status | Horizon | Open work | What it unlocks |
 |---|---|---|---|---|---|
-| [v1.9.0 — Covered Call roll comparison](https://github.com/ssandy33/regress/milestone/49) | Feature | ⏭️ | Next themed feature | [#347](https://github.com/ssandy33/regress/issues/347) | The roll leg of assign/close/roll — close-and-reopen economics, net-credit-roll-up flagging, new breakeven at a glance |
-| [v1.10.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
+| [v1.10.0 — Covered Call roll comparison](https://github.com/ssandy33/regress/milestone/49) | Feature | ⏭️ | Next themed feature | [#347](https://github.com/ssandy33/regress/issues/347) | The roll leg of assign/close/roll — close-and-reopen economics, net-credit-roll-up flagging, new breakeven at a glance |
+| [v1.11.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
 | [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel (platform-lane — no SemVer tag) |
-| [v1.11.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291), [#361](https://github.com/ssandy33/regress/issues/361), [#376](https://github.com/ssandy33/regress/issues/376) | A throttle-free data layer every analytics screen reads from + live option pricing + per-scenario probability/expected-move in the BTC decision economics |
-| [v1.12.0 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
-| [v1.13.0 — OKR scorecard + recovery AI](https://github.com/ssandy33/regress/milestone/9) | Feature | ⏳ | Later | [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
+| [v1.12.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291), [#361](https://github.com/ssandy33/regress/issues/361), [#376](https://github.com/ssandy33/regress/issues/376) | A throttle-free data layer every analytics screen reads from + live option pricing + per-scenario probability/expected-move in the BTC decision economics |
+| [v1.13.0 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
+| [v1.14.0 — OKR scorecard + recovery AI](https://github.com/ssandy33/regress/milestone/9) | Feature | ⏳ | Later | [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
 | [v2.0.0 — Platform v2: TypeScript backend](https://github.com/ssandy33/regress/milestone/29) | Platform | ⏳ | Later | filed JIT ([#29](https://github.com/ssandy33/regress/milestone/29)) | A fast, type-safe backend — the spine the platform lane was built toward |
 | [Opportunities dashboard](https://github.com/ssandy33/regress/milestone/38) | Feature | ❄️ | Icebox | [#154](https://github.com/ssandy33/regress/issues/154) | The scored-candidate "find" surface — deliberately deferred |
 | [UX polish & PR-review fill-in](https://github.com/ssandy33/regress/milestone/8) | Cross-cutting | ⏳ | Draining | [18 open](https://github.com/ssandy33/regress/milestone/8) | A draining grab-bag — feeds the themed milestones + patch bucket, then closes |
-| [v1.8.x — Patches & Hardening](https://github.com/ssandy33/regress/milestone/48) | Cross-cutting | ⏳ | Ongoing | [#379](https://github.com/ssandy33/regress/issues/379) | Rolling catch-all for stray ops/dependency/patch issues on the v1.8 line (continues the now-drained v1.7.x bucket) — currently the QA stale-Schwab-token crash-loop root-cause fix, already merged to main / live on QA via PR [#383](https://github.com/ssandy33/regress/pull/383), to be cataloged under v1.8.x at the next patch cut |
+| [v1.9.x — v1.9 line catch-all](https://github.com/ssandy33/regress/milestone/50) | Cross-cutting | ⏳ | Ongoing | [#405](https://github.com/ssandy33/regress/issues/405) | Rolling catch-all for stray ops/dependency/patch issues on the v1.9 line (succeeds the now-drained v1.8.x bucket) — currently the `script-src` CSP block on string-eval in the prod dashboard |
 
 **Status key:** ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later · ❄️ icebox  ·  **Horizon** = how soon it's worked (In progress / Next / Later / Draining / Ongoing / Icebox). Milestones sort by due date in build order; un-dated buckets (fill-in, patches) sink below the committed roadmap.
 
@@ -33,11 +33,11 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 Two lanes run in parallel, and order *within* each is set by dependency, not date:
 
 - **Platform spine** (sequential, hard prerequisites): **Quality v1 ✅ → Contract v1 ✅ → Platform v2 ⏳.** Contract tests needed the integration-layer test pyramid, and the TypeScript port needs the frozen OpenAPI contract — each is a hard gate on the next, so the spine can only be built in this order. The first two are done; only Platform v2 remains.
-- **Feature lanes** (parallel to the spine, ordered by data dependency): **v1.9.0 — Covered Call roll comparison** is the next themed release (the roll fast-follow finishing the v1.7.0 decision-support theme, now that **v1.8.0 — Equity Transaction Import shipped 2026-07-04** and directly-bought shares are recognized as covered-call collateral), then observability, then an analytics chain where the **fundamentals cache** underlies **wheel analytics**, which in turn feeds the **OKR scorecard**. The opportunity funnel's scored surface sits at the end, deferred. _(v1.8.0 Equity Transaction Import shipped 2026-07-04 — detail in the [Changelog](Changelog).)_
+- **Feature lanes** (parallel to the spine, ordered by data dependency): **v1.10.0 — Covered Call roll comparison** is the next themed release (the roll fast-follow finishing the v1.7.0 decision-support theme, now that **v1.9.0 — Dashboard ↔ Brokerage Account Parity shipped 2026-07-10**), then observability, then an analytics chain where the **fundamentals cache** underlies **wheel analytics**, which in turn feeds the **OKR scorecard**. The opportunity funnel's scored surface sits at the end, deferred. _(v1.8.0 Equity Transaction Import shipped 2026-07-04 and v1.9.0 Dashboard ↔ Brokerage Account Parity shipped 2026-07-10 — detail in the [Changelog](Changelog).)_
 
 ### Feature lane
 
-#### Covered Call roll comparison · ⏭️ next themed feature · v1.9.0
+#### Covered Call roll comparison · ⏭️ next themed feature · v1.10.0
 
 _Feature lane · [milestone #49](https://github.com/ssandy33/regress/milestone/49) · finishes the v1.7.0 Covered Call decision-support theme (carved out of [#319](https://github.com/ssandy33/regress/issues/319) §4)_
 
@@ -45,9 +45,9 @@ _Feature lane · [milestone #49](https://github.com/ssandy33/regress/milestone/4
 
 **Why it's on the list.** v1.7.0 shipped assignment-risk depth, the buy-to-close panel, and per-share cost basis — the "assign" and "close" legs of the decision. Roll comparison is the missing third leg, completing the covered-call decision-support theme.
 
-**Where it stands.** ⏭️ Next up — sequenced as the fast-follow now that v1.8.0 shipped (2026-07-04). One issue open ([#347](https://github.com/ssandy33/regress/issues/347)).
+**Where it stands.** ⏭️ Next up — sequenced as the fast-follow now that v1.9.0 shipped (2026-07-10). One issue open ([#347](https://github.com/ssandy33/regress/issues/347)).
 
-#### Observability & architecture docs · ⏳ later · v1.10.0
+#### Observability & architecture docs · ⏳ later · v1.11.0
 
 _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/milestone/5) · continues the [Observability Stack epic #64](https://github.com/ssandy33/regress/issues/64) (Phases 1–2 shipped in V0.3)_
 
@@ -55,9 +55,9 @@ _Feature/platform · [milestone #5](https://github.com/ssandy33/regress/mileston
 
 **Why it's on the list.** It makes the running system observable and the codebase legible — both get materially harder to retrofit later. A glance at a Grafana board answers "is the cockpit healthy right now?" without grepping logs, and the C4 docs mean a future contributor (or future-you) doesn't have to re-derive the architecture from source.
 
-**Where it stands.** Later — sequenced behind the v1.9.0 Covered Call roll-comparison fast-follow. Three issues open, two already closed.
+**Where it stands.** Later — sequenced behind the v1.10.0 Covered Call roll-comparison fast-follow. Three issues open, two already closed.
 
-#### Fast fundamentals cache · ⏳ later · v1.11.0
+#### Fast fundamentals cache · ⏳ later · v1.12.0
 
 _Feature lane · [milestone #4](https://github.com/ssandy33/regress/milestone/4) · supports the [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar · anchor [ADR #290](https://github.com/ssandy33/regress/discussions/290)_
 
@@ -67,7 +67,7 @@ _Feature lane · [milestone #4](https://github.com/ssandy33/regress/milestone/4)
 
 **Where it stands.** Three issues open — [#291](https://github.com/ssandy33/regress/issues/291) (title still reads Alpha Vantage; [ADR #290](https://github.com/ssandy33/regress/discussions/290) was revised to FMP after a cost + dimension scorecard), [#361](https://github.com/ssandy33/regress/issues/361) (live option pricing → BTC economics, added after v1.7.0 left the BTC numbers estimate-only), and [#376](https://github.com/ssandy33/regress/issues/376) (per-scenario probability / expected-move in the BTC table — depends on #361's IV/chain data). _Originally V1.2; that slot was consumed by the v1.2.0 compliance release, so it waits for a future minor._
 
-#### Trade sync & wheel analytics · ⏳ later · v1.12.0
+#### Trade sync & wheel analytics · ⏳ later · v1.13.0
 
 _Feature lane · [milestone #34](https://github.com/ssandy33/regress/milestone/34) · [Trade memory & cycle analytics](Strategy#trade-memory-and-cycle-analytics) pillar (primary)_
 
@@ -77,7 +77,7 @@ _Feature lane · [milestone #34](https://github.com/ssandy33/regress/milestone/3
 
 **Where it stands.** Three issues open, none started; reads from the fundamentals cache above. _Holds the three issues originally scoped to V1.2, relocated when V1.2 narrowed to the single cache-first release; they form a coherent story shipped together._
 
-#### OKR scorecard + recovery-plan AI · ⏳ later · v1.13.0
+#### OKR scorecard + recovery-plan AI · ⏳ later · v1.14.0
 
 _Feature lane · [milestone #9](https://github.com/ssandy33/regress/milestone/9) · [Configurable system](Strategy#configurable-trading-system) + [Decision cockpit](Strategy#portfolio-aware-decision-cockpit) + [Grounded AI](Strategy#grounded-ai-copilot) pillars · anchor [ADR-001](https://github.com/ssandy33/regress/discussions/210)_
 
@@ -161,4 +161,6 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-07-04 — v1.8.0 Equity Transaction Import shipped; removed from the roadmap (now in the [Changelog](Changelog)), v1.9.0 Covered Call roll comparison promoted to next themed release. This page is forward-only; per-release history lives in the [Changelog](Changelog).*
+*Last updated: 2026-07-10 — v1.9.0 Dashboard ↔ Brokerage Account Parity shipped (milestone #51, detail in the [Changelog](Changelog)); the feature lane renumbered by one minor to match the issue tracker — Covered Call roll comparison promoted to **v1.10.0** and next themed release, Observability → v1.11.0, fundamentals cache → v1.12.0, trade sync → v1.13.0, OKR scorecard → v1.14.0; the patch bucket rolled from the drained v1.8.x to the active v1.9.x line (#50). This page is forward-only; per-release history lives in the [Changelog](Changelog).*
+
+*Previous update: 2026-07-04 — v1.8.0 Equity Transaction Import shipped; removed from the roadmap (now in the [Changelog](Changelog)), Covered Call roll comparison promoted to next themed release.*
