@@ -13,6 +13,37 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.9.2 — Account-summary reconcile against a fresh broker value (2026-07-19)
+
+**The dashboard's account-summary "reconcile" indicator now tells the truth: it stops falsely reporting that your computed account value doesn't match the broker when the two actually agree.** Patch release on the v1.9 line, milestone [v1.9.2 (#53)](https://github.com/ssandy33/regress/milestone/53); closes [#429](https://github.com/ssandy33/regress/issues/429). **PATCH** bump per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — pure bug fix, backward-compatible. Tagged [`v1.9.2`](https://github.com/ssandy33/regress/releases/tag/v1.9.2) at [`1ff97a6`](https://github.com/ssandy33/regress/commit/1ff97a67187cfafceb724757890b62ffd2600a47).
+
+### Fixed
+
+- **Account-summary reconcile reads correctly** ([#429](https://github.com/ssandy33/regress/issues/429), PR [#431](https://github.com/ssandy33/regress/pull/431)). The reconcile indicator was falsely reporting that the computed account value *didn't match the broker* even when the two agreed within ~$2. Root cause: it compared freshly-computed live equity (live quotes + options + cash) against a **15-minute-stale** broker net-liquidation (`liquidationValue`). The comparison is now **freshness-gated** — it reconciles against a freshness-bounded broker value, fetching a fresh `get_account_value(force_refresh=True)` only when the cached one is stale-for-reconcile — and **tri-state**: `reconciled` / `mismatch` / `unavailable`. The computed sum remains the headline figure.
+
+### Notes — prod safety
+
+- **No migration required.** The schema change adds an optional `reconcile_state` field to `DashboardAccountSummary`; the existing `reconciles: bool` is retained → non-breaking. **No prod DB table gained columns**, so the [#424](https://github.com/ssandy33/regress/issues/424) `create_all` migration gap does not apply here.
+- The reconcile fix performs at most one bounded extra Schwab account call per dashboard load, and only when the broker value is stale-for-reconcile.
+
+### Test hardening / CI (rode this tag)
+
+- **GHCR image-prune no longer aborts on a non-empty exclusion set** ([#430](https://github.com/ssandy33/regress/issues/430)) — fixes the `${!ARR[*]:-default}` bash trap that made the prune step fail.
+- **Auto-merge patch & minor Dependabot PRs once checks pass** ([#372](https://github.com/ssandy33/regress/issues/372)).
+- **Test hardening** ([#427](https://github.com/ssandy33/regress/issues/427), [#428](https://github.com/ssandy33/regress/issues/428)).
+
+### Verification
+
+- CI green on release commit [`1ff97a6`](https://github.com/ssandy33/regress/commit/1ff97a67187cfafceb724757890b62ffd2600a47) (CI run [`29721153881`](https://github.com/ssandy33/regress/actions/runs/29721153881)); QA-validated on Deploy run [`29721154003`](https://github.com/ssandy33/regress/actions/runs/29721154003), which recorded the non-expired `qa-deployed-digests` artifact `promote-prod` consumes.
+- Prod Deploy run [`29721921560`](https://github.com/ssandy33/regress/actions/runs/29721921560) (release-triggered): `promote-prod` re-tagged the exact QA-validated digests to `v1.9.2` with **MISMATCH=0**, and `deploy-prod` asserted the running image digest equals the QA-validated one (backend `sha256:ab315eee…aa8d2de1`, frontend `sha256:0abd2f6c…b2f8f25`). Prod moves v1.9.1 → v1.9.2 with **no rebuild**. The `Frontend Playwright (shakedown)` job flaked (documented, non-blocking) and did not gate the prod stages.
+- Post-deploy checks on `regression.shawnjsandy.com`: `/api/health` **200** (logging healthy) and unauthenticated `GET /api/dashboard` → **401** (auth required, not 500); prod backend logs show no `build_dashboard_payload` or dashboard 500s.
+
+### Refs
+
+Closed: [#429](https://github.com/ssandy33/regress/issues/429) · PR: [#431](https://github.com/ssandy33/regress/pull/431) · Supporting: [#430](https://github.com/ssandy33/regress/pull/430), [#372](https://github.com/ssandy33/regress/pull/372), [#427](https://github.com/ssandy33/regress/pull/427), [#428](https://github.com/ssandy33/regress/pull/428) · Milestone: [#53](https://github.com/ssandy33/regress/milestone/53) · Release: [v1.9.2](https://github.com/ssandy33/regress/releases/tag/v1.9.2)
+
+---
+
 ## v1.9.1 — Equity import: put-assignment share double-count fix (2026-07-19)
 
 **Importing a put assignment no longer double-counts the delivered shares — so equity positions carry the right share count, and covered-call sizing built on that basis stops over-sizing.** Patch release on the v1.9 line, milestone [v1.9.1 (#52)](https://github.com/ssandy33/regress/milestone/52); closes [#425](https://github.com/ssandy33/regress/issues/425). **PATCH** bump per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — pure bug fix, backward-compatible. Tagged [`v1.9.1`](https://github.com/ssandy33/regress/releases/tag/v1.9.1) at [`cac49ca`](https://github.com/ssandy33/regress/commit/cac49cadbca5d3585b3b6204b3edc3e30f837c92).
