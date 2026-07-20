@@ -13,6 +13,41 @@ Versions that require manual user action on upgrade.
 
 ---
 
+## v1.9.1 — Equity import: put-assignment share double-count fix (2026-07-19)
+
+**Importing a put assignment no longer double-counts the delivered shares — so equity positions carry the right share count, and covered-call sizing built on that basis stops over-sizing.** Patch release on the v1.9 line, milestone [v1.9.1 (#52)](https://github.com/ssandy33/regress/milestone/52); closes [#425](https://github.com/ssandy33/regress/issues/425). **PATCH** bump per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — pure bug fix, backward-compatible. Tagged [`v1.9.1`](https://github.com/ssandy33/regress/releases/tag/v1.9.1) at [`cac49ca`](https://github.com/ssandy33/regress/commit/cac49cadbca5d3585b3b6204b3edc3e30f837c92).
+
+### Fixed
+
+- **Equity import no longer double-counts put-assignment share delivery** ([#425](https://github.com/ssandy33/regress/issues/425)). When a put assignment arrived as a `buy_stock` leg alongside the same-day assignment record, the importer counted the shares twice — inflating the position's share count (e.g. 200 shares where only 100 were delivered) and, in turn, over-sizing the covered-call suggestions built on that inflated basis. The importer now nets the put-assignment delivery leg so shares reconcile to the true delivered quantity. This is the code fix so the double-count can't recur on future imports.
+
+### Notes — existing prod data
+
+- The one affected prod position (F) was **already corrected out-of-band** ahead of this release — shares brought from 200 → 100 and cost basis rederived to **$1,320.66**. This release carries the code fix that prevents the same double-count on future imports; **no data backfill is required**.
+- **No migration required.** The schema touches are Pydantic **API models** (`ImportPreviewTrade.is_assignment_leg`, all optional/defaulted → non-breaking) plus a QA seed archetype. **No prod DB table gained columns**, so the [#424](https://github.com/ssandy33/regress/issues/424) `create_all` migration gap does not apply here.
+
+### Test hardening (rode this tag)
+
+- **Weekend-robust dashboard freshness assertion** ([#428](https://github.com/ssandy33/regress/issues/428)) — fixes an integration-test flake where the freshness check failed when the suite ran over a weekend.
+- **Production CSP regression guard for `/dashboard`** ([#427](https://github.com/ssandy33/regress/issues/427)) — adds a `securitypolicyviolation` regression guard (covering the now-closed [#405](https://github.com/ssandy33/regress/issues/405) `script-src` block) so a CSP violation on the prod dashboard route is caught by the test suite rather than in production.
+
+### Verification
+
+- CI green on release commit [`cac49ca`](https://github.com/ssandy33/regress/commit/cac49cadbca5d3585b3b6204b3edc3e30f837c92) (CI run [`29178822196`](https://github.com/ssandy33/regress/actions/runs/29178822196)); QA-validated on Deploy run [`29178822231`](https://github.com/ssandy33/regress/actions/runs/29178822231), which recorded the non-expired `qa-deployed-digests` artifact `promote-prod` consumes.
+- Prod Deploy run [`29718449740`](https://github.com/ssandy33/regress/actions/runs/29718449740) (release-triggered): `promote-prod` re-tagged the exact QA-validated digests to `v1.9.1` with **MISMATCH=0**, and `deploy-prod` asserted the running image digest equals the QA-validated one (`digest-assert OK` for backend `sha256:d0a896e0…c290bf4e` and frontend `sha256:c1b769f0…266a30e8b`). Prod moves v1.9.0 → v1.9.1 with **no rebuild**. The `Frontend Playwright (shakedown)` job flaked (documented, non-blocking) and did not gate the prod stages.
+- Post-deploy checks on `regression.shawnjsandy.com`: `/api/health` **200** (logging healthy) and unauthenticated `GET /api/dashboard` → **401** (auth required, not 500); prod backend logs show no `build_dashboard_payload` or import 500s.
+
+### Known follow-ups
+
+- **QA-deploy token scrub** — on the v1.9.1 QA deploy the QA backend crash-looped on stale `schwab_*` token rows (`EncryptionKeyMissing`, [#379](https://github.com/ssandy33/regress/issues/379)-adjacent); cleared manually and QA re-verified healthy (seed reconciles to 100 shares). QA-only condition — does not affect the prod image or digest. The deploy-time token scrub deadlocks when tokens block startup; hardening tracked as a follow-up.
+- **[#424](https://github.com/ssandy33/regress/issues/424)** `create_all` migration gap remains open (does not apply to this release — no prod schema change).
+
+### Refs
+
+Closed: [#425](https://github.com/ssandy33/regress/issues/425) · PRs: [#426](https://github.com/ssandy33/regress/pull/426), [#427](https://github.com/ssandy33/regress/pull/427), [#428](https://github.com/ssandy33/regress/pull/428) · Milestone: [#52](https://github.com/ssandy33/regress/milestone/52) · Release: [v1.9.1](https://github.com/ssandy33/regress/releases/tag/v1.9.1) · Follow-up: [#424](https://github.com/ssandy33/regress/issues/424)
+
+---
+
 ## v1.9.0 — Dashboard ↔ Brokerage Account Parity (2026-07-10)
 
 **Your dashboard now reconciles to what your broker actually shows — account value, cash, and day change line up with Schwab; the freshness pill tells the truth about market hours; and P&L is presented on two honest bases so adjusted-cost-basis positions can't quietly mislead you.** Headline milestone [v1.9.0 — Dashboard ↔ Brokerage Account Parity (#51)](https://github.com/ssandy33/regress/milestone/51); anchored to [PRD #415](https://github.com/ssandy33/regress/discussions/415), basis methodology per [ADR #416](https://github.com/ssandy33/regress/discussions/416) (accepted, Option B). Closes [#417](https://github.com/ssandy33/regress/issues/417), [#418](https://github.com/ssandy33/regress/issues/418), [#419](https://github.com/ssandy33/regress/issues/419), [#420](https://github.com/ssandy33/regress/issues/420), [#421](https://github.com/ssandy33/regress/issues/421), [#422](https://github.com/ssandy33/regress/issues/422). Shipped as integration PR [#423](https://github.com/ssandy33/regress/pull/423) (squash-merge, merge commit [`2271fb6`](https://github.com/ssandy33/regress/commit/2271fb6400be3ed47ca537d4cbb9969502538a8f)). **MINOR** bump per the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) — new dashboard surface, backward-compatible. Tagged [`v1.9.0`](https://github.com/ssandy33/regress/releases/tag/v1.9.0) at `2271fb6`.
