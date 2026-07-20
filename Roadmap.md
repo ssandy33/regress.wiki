@@ -1,8 +1,8 @@
 # Roadmap
 
-We're building two durable bets in parallel, on top of the rules engine that shipped in v1.0:
+We're building on top of the rules engine that shipped in v1.0, along two lanes:
 
-- **🛠 Platform spine** (invisible to the trader) — rebuilds the foundation so features ship fast without breaking. Quality v1 (the test pyramid) and Contract v1 (a frozen OpenAPI contract) are done; **Platform v2**, the Python → TypeScript backend port, is the spine's payoff and all that remains.
+- **🛠 Platform spine** (invisible to the trader) — the foundation that lets features ship fast without breaking. Quality v1 (the test pyramid) and Contract v1 (a frozen OpenAPI contract) are done and in active use; only Contract v1's Wave 2.5 polish punch-list remains. **The stack stays Python / FastAPI** — the previously-planned Platform v2 TypeScript backend port was dropped 2026-07-19.
 - **✨ Feature lanes** (what the trader sees) — close the learning loop on that foundation: observability, a throttle-free fundamentals cache, cycle-level wheel analytics, and an OKR scorecard.
 
 **Deliberately not building yet:** the scored **Opportunities dashboard** (the "find" half of the funnel). It needs IV-rank computation, persisted scanner output, and per-ticker regression signals that don't exist yet — so only the watchlist *gate* in front of it shipped (v1.6.0).
@@ -13,14 +13,13 @@ We're building two durable bets in parallel, on top of the rules engine that shi
 |---|---|---|---|---|---|
 | [v1.10.0 — Covered Call roll comparison](https://github.com/ssandy33/regress/milestone/49) | Feature | ⏭️ | Next themed feature | [#347](https://github.com/ssandy33/regress/issues/347) | The roll leg of assign/close/roll — close-and-reopen economics, net-credit-roll-up flagging, new breakeven at a glance |
 | [v1.11.0 — Observability & architecture docs](https://github.com/ssandy33/regress/milestone/5) | Feature | ⏳ | Later | [#67](https://github.com/ssandy33/regress/issues/67), [#31](https://github.com/ssandy33/regress/issues/31), [#293](https://github.com/ssandy33/regress/issues/293) | "Is the cockpit healthy right now?" at a glance + a legible architecture |
-| [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract for the TS port to read as gospel (platform-lane — no SemVer tag) |
+| [Contract v1 — Wave 2.5 polish](https://github.com/ssandy33/regress/milestone/35) | Platform | 🔨 | In progress | [#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316) | A clean OpenAPI contract keeping frontend type-gen + contract tests honest (platform-lane — no SemVer tag) |
 | [v1.12.0 — Fast fundamentals cache](https://github.com/ssandy33/regress/milestone/4) | Feature | ⏳ | Later | [#291](https://github.com/ssandy33/regress/issues/291), [#361](https://github.com/ssandy33/regress/issues/361), [#376](https://github.com/ssandy33/regress/issues/376) | A throttle-free data layer every analytics screen reads from + live option pricing + per-scenario probability/expected-move in the BTC decision economics |
 | [v1.13.0 — Trade sync & wheel analytics](https://github.com/ssandy33/regress/milestone/34) | Feature | ⏳ | Later | [#161](https://github.com/ssandy33/regress/issues/161), [#74](https://github.com/ssandy33/regress/issues/74), [#52](https://github.com/ssandy33/regress/issues/52) | Turns the journal into cycle-level evidence the system works |
 | [v1.14.0 — OKR scorecard + recovery AI](https://github.com/ssandy33/regress/milestone/9) | Feature | ⏳ | Later | [#157](https://github.com/ssandy33/regress/issues/157), [#159](https://github.com/ssandy33/regress/issues/159), [#181](https://github.com/ssandy33/regress/issues/181) | A 6-KR "is my system working?" scorecard + first grounded-AI surface |
-| [v2.0.0 — Platform v2: TypeScript backend](https://github.com/ssandy33/regress/milestone/29) | Platform | ⏳ | Later | filed JIT ([#29](https://github.com/ssandy33/regress/milestone/29)) | A fast, type-safe backend — the spine the platform lane was built toward |
 | [Opportunities dashboard](https://github.com/ssandy33/regress/milestone/38) | Feature | ❄️ | Icebox | [#154](https://github.com/ssandy33/regress/issues/154) | The scored-candidate "find" surface — deliberately deferred |
 | [UX polish & PR-review fill-in](https://github.com/ssandy33/regress/milestone/8) | Cross-cutting | ⏳ | Draining | [18 open](https://github.com/ssandy33/regress/milestone/8) | A draining grab-bag — feeds the themed milestones + patch bucket, then closes |
-| [v1.9.x — v1.9 line catch-all](https://github.com/ssandy33/regress/milestone/50) | Cross-cutting | ⏳ | Ongoing | [#405](https://github.com/ssandy33/regress/issues/405) | Rolling catch-all for stray ops/dependency/patch issues on the v1.9 line (succeeds the now-drained v1.8.x bucket) — currently the `script-src` CSP block on string-eval in the prod dashboard |
+| [v1.9.x — v1.9 line catch-all](https://github.com/ssandy33/regress/milestone/50) | Cross-cutting | ⏳ | Ongoing | none open | Rolling catch-all for stray ops/dependency/patch issues on the v1.9 line (succeeds the now-drained v1.8.x bucket) — currently empty; the `script-src` CSP block ([#405](https://github.com/ssandy33/regress/issues/405)) shipped its regression guard in v1.9.1 |
 
 **Status key:** ✅ shipped · 🔨 in progress · ⏭️ next up · ⏳ later · ❄️ icebox  ·  **Horizon** = how soon it's worked (In progress / Next / Later / Draining / Ongoing / Icebox). Milestones sort by due date in build order; un-dated buckets (fill-in, patches) sink below the committed roadmap.
 
@@ -32,7 +31,7 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 Two lanes run in parallel, and order *within* each is set by dependency, not date:
 
-- **Platform spine** (sequential, hard prerequisites): **Quality v1 ✅ → Contract v1 ✅ → Platform v2 ⏳.** Contract tests needed the integration-layer test pyramid, and the TypeScript port needs the frozen OpenAPI contract — each is a hard gate on the next, so the spine can only be built in this order. The first two are done; only Platform v2 remains.
+- **Platform spine** (sequential, hard prerequisites): **Quality v1 ✅ → Contract v1 ✅.** Contract tests needed the integration-layer test pyramid — a hard gate — so the spine was built in that order. Both are done and in active use; only Contract v1's Wave 2.5 polish punch-list remains. **The stack stays Python / FastAPI** — the previously-planned Platform v2 TypeScript port was dropped 2026-07-19.
 - **Feature lanes** (parallel to the spine, ordered by data dependency): **v1.10.0 — Covered Call roll comparison** is the next themed release (the roll fast-follow finishing the v1.7.0 decision-support theme, now that **v1.9.0 — Dashboard ↔ Brokerage Account Parity shipped 2026-07-10**), then observability, then an analytics chain where the **fundamentals cache** underlies **wheel analytics**, which in turn feeds the **OKR scorecard**. The opportunity funnel's scored surface sits at the end, deferred. _(v1.8.0 Equity Transaction Import shipped 2026-07-04 and v1.9.0 Dashboard ↔ Brokerage Account Parity shipped 2026-07-10 — detail in the [Changelog](Changelog).)_
 
 ### Feature lane
@@ -99,15 +98,9 @@ _Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/re
 
 ### Platform spine
 
-#### Platform v2 — TypeScript backend · ⏳ later · ships as `v2.0.0`
+The platform spine is **complete and staying on Python / FastAPI.** Quality v1 (the test pyramid, [PRD #261](https://github.com/ssandy33/regress/discussions/261)) and Contract v1 (the frozen OpenAPI contract, [PRD #262](https://github.com/ssandy33/regress/discussions/262)) both shipped and are in active use as Python-side tooling; the only remaining spine work is the [Contract v1 Wave 2.5 polish punch-list](#contract-v1-wave-25--polish-punch-list--in-progress) below.
 
-_Platform spine · [PRD #263](https://github.com/ssandy33/regress/discussions/263) · stack [ADR #264](https://github.com/ssandy33/regress/discussions/264) · [milestone #29](https://github.com/ssandy33/regress/milestone/29)_
-
-**What it is.** A port of the FastAPI/SQLAlchemy backend to Node.js LTS 22.x + Fastify + Drizzle + Zod via a strangler-fig migration — route families move one at a time behind the frozen OpenAPI contract, with bug-for-bug Fernet-compatible token encryption during cutover. Python stays canonical until the final flip; `v2.0.0` is tagged when the last family cuts over, then Python is kept read-only for a 30-day soak before retirement.
-
-**Why it's on the list.** It's the spine the entire platform lane was built toward — and the only Platform-lane event large enough to justify a major version bump.
-
-**Where it stands.** Forward; pre-flight spikes (Drizzle ↔ SQLAlchemy parity, Schwab client port, Vitest E2E proof, contract equivalence) are filed just-in-time. **Both hard prerequisites — Quality v1 and Contract v1 — are met**; the only thing between here and starting is the [Contract v1 Wave 2.5 polish](#contract-v1-wave-25--polish-punch-list--in-progress) punch-list below. _Sequencing discipline (Quality v1 → Contract v1 → Platform v2) is stated at the top of this section._
+The previously-planned **Platform v2 TypeScript backend port was dropped 2026-07-19 — the project is staying on Python / FastAPI.** Milestone [#29](https://github.com/ssandy33/regress/milestone/29) is closed and its anchor [PRD #263](https://github.com/ssandy33/regress/discussions/263) / stack [ADR #264](https://github.com/ssandy33/regress/discussions/264) are closed as withdrawn. There is no longer a planned MAJOR (`v2.0.0`) release; the project continues on the `v1` line.
 
 ---
 
@@ -121,7 +114,7 @@ _[milestone #35](https://github.com/ssandy33/regress/milestone/35) · rolling po
 
 **What it is.** The small cleanup list Contract v1's Schemathesis run surfaced — six issues ([#311](https://github.com/ssandy33/regress/issues/311)–[#316](https://github.com/ssandy33/regress/issues/316)): backfilling `response_model=` on the settings, health, and assets/options endpoints that were still untyped (Groups A–D), declaring the 400/502 error responses adversarial inputs trigger (Group E), and a minor Ruff lint pass.
 
-**Why it's on the list.** Contract v1 is architecturally complete (milestone closed 2026-05-25), so these are loose ends, not blockers — Platform v2 isn't formally gated on them. But the TS port will read the OpenAPI contract as gospel, so starting clean beats starting with a punch-list. In practice it's the **last thing standing before Platform v2 can begin.**
+**Why it's on the list.** Contract v1 is architecturally complete (milestone closed 2026-05-25), so these are loose ends, not blockers. A clean OpenAPI contract keeps the frontend type-generation and contract tests honest, so it's worth closing out. In practice it's the **last open item on the platform spine.**
 
 **Where it stands.** 0 of 6 done — freshly opened, the immediate queue.
 
@@ -147,11 +140,11 @@ The parallel tracks don't map to SemVer the obvious way, so the rule is worth st
 
 | Bump | Format | Triggers on | Examples |
 |---|---|---|---|
-| **MAJOR** | `vN.0.0` | Breaking runtime / language / contract change | `v2.0.0` reserved for Platform v2 (Python → TS cutover) |
+| **MAJOR** | `vN.0.0` | Breaking runtime / language / contract change | none planned — the project stays on the `v1` line (Python / FastAPI) |
 | **MINOR** | `v1.X.0` | A themed feature milestone (`V1.X — Theme`) ships | `v1.1.0` Stock Research page; `v1.2.0` per-trade compliance + Quality v1 GA |
 | **PATCH** | `v1.X.Y` | Interleaved point release outside a themed milestone | `v1.0.3`–`v1.0.10`; small additive features allowed; QA/test-infra patches (e.g. `v1.7.1` QA seeding) ride the patch line too |
 
-Two non-obvious conventions. (1) The project's **looser PATCH rule** lets a third-digit release carry small additive features, so themed milestones own the second digit — strict SemVer would call `v1.0.7`'s sizing-cap feature a MINOR. (2) **Platform-lane work ships without SemVer tags:** Quality v1 and Contract v1 were 100% internal (zero API-surface, schema, or deployed-behaviour change), so burning major bumps on internal methodology would erode the SemVer signal; each got a `<milestone>-shipped` git-log bookmark instead (`quality-v1-shipped`, `contract-v1-shipped`). **Platform v2 is the exception** — the language / runtime / ORM change is materially different under an equivalent contract, which is textbook MAJOR. Once `v2.0.0` ships the `v1` line freezes, and any pending v1 work (e.g. V1.4) migrates *ahead of* the cutover, not after.
+Two non-obvious conventions. (1) The project's **looser PATCH rule** lets a third-digit release carry small additive features, so themed milestones own the second digit — strict SemVer would call `v1.0.7`'s sizing-cap feature a MINOR. (2) **Platform-lane work ships without SemVer tags:** Quality v1 and Contract v1 were 100% internal (zero API-surface, schema, or deployed-behaviour change), so burning major bumps on internal methodology would erode the SemVer signal; each got a `<milestone>-shipped` git-log bookmark instead (`quality-v1-shipped`, `contract-v1-shipped`). **No MAJOR bump is currently planned** — the project stays on the `v1` line on Python / FastAPI. (The Platform v2 TypeScript port, which would have been the one runtime/language change large enough to justify `v2.0.0`, was dropped 2026-07-19.)
 
 ---
 
@@ -161,6 +154,8 @@ This page mirrors [GitHub Milestones](https://github.com/ssandy33/regress/milest
 
 ---
 
-*Last updated: 2026-07-10 — v1.9.0 Dashboard ↔ Brokerage Account Parity shipped (milestone #51, detail in the [Changelog](Changelog)); the feature lane renumbered by one minor to match the issue tracker — Covered Call roll comparison promoted to **v1.10.0** and next themed release, Observability → v1.11.0, fundamentals cache → v1.12.0, trade sync → v1.13.0, OKR scorecard → v1.14.0; the patch bucket rolled from the drained v1.8.x to the active v1.9.x line (#50). This page is forward-only; per-release history lives in the [Changelog](Changelog).*
+*Last updated: 2026-07-19 — v1.9.1 (equity-import put-assignment share double-count fix, milestone #52) shipped and promoted to prod; detail in the [Changelog](Changelog). **Platform v2 dropped 2026-07-19 — staying Python / FastAPI:** the TypeScript backend port and its planned `v2.0.0` milestone (#29) were withdrawn, so the Platform-v2 lane, the `v2.0.0` row, and the post-`v2.0.0` migration language are removed here; Quality v1 and Contract v1 (Python-side tooling) stay. The v1.9.x catch-all (#50) drained — #405's CSP regression guard shipped in v1.9.1. This page is forward-only; per-release history lives in the [Changelog](Changelog).*
+
+*Previous update: 2026-07-10 — v1.9.0 Dashboard ↔ Brokerage Account Parity shipped (milestone #51, detail in the [Changelog](Changelog)); the feature lane renumbered by one minor to match the issue tracker — Covered Call roll comparison promoted to **v1.10.0** and next themed release, Observability → v1.11.0, fundamentals cache → v1.12.0, trade sync → v1.13.0, OKR scorecard → v1.14.0; the patch bucket rolled from the drained v1.8.x to the active v1.9.x line (#50).*
 
 *Previous update: 2026-07-04 — v1.8.0 Equity Transaction Import shipped; removed from the roadmap (now in the [Changelog](Changelog)), Covered Call roll comparison promoted to next themed release.*
