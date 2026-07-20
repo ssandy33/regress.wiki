@@ -96,11 +96,7 @@ _Feature lane · [PRD #213 — Watchlist Feature](https://github.com/ssandy33/re
 
 **Where it stands.** Gate shipped (detail in [Changelog](Changelog)); Opportunities dashboard iceboxed. The **Scanner education** layer ([#191](https://github.com/ssandy33/regress/issues/191)–[#195](https://github.com/ssandy33/regress/issues/195), [#201](https://github.com/ssandy33/regress/issues/201)) was also iceboxed 2026-06-14 — believed-in, but lower priority than the scanner's own capability work; revisit when the scanner gets more investment. _The original icebox dependency list applied to the Opportunities section, not the gate — the gate had been sitting iceboxed under a dependency list that was never its own._
 
-### Platform spine
-
-The platform spine is **complete and staying on Python / FastAPI.** Quality v1 (the test pyramid, [PRD #261](https://github.com/ssandy33/regress/discussions/261)) and Contract v1 (the frozen OpenAPI contract, [PRD #262](https://github.com/ssandy33/regress/discussions/262)) both shipped and are in active use as Python-side tooling; the only remaining spine work is the [Contract v1 Wave 2.5 polish punch-list](#contract-v1-wave-25--polish-punch-list--in-progress) below.
-
-The previously-planned **Platform v2 TypeScript backend port was dropped 2026-07-19 — the project is staying on Python / FastAPI.** Milestone [#29](https://github.com/ssandy33/regress/milestone/29) is closed and its anchor [PRD #263](https://github.com/ssandy33/regress/discussions/263) / stack [ADR #264](https://github.com/ssandy33/regress/discussions/264) are closed as withdrawn. There is no longer a planned MAJOR (`v2.0.0`) release; the project continues on the `v1` line.
+> **Platform spine — complete, staying Python / FastAPI.** Quality v1 (the test pyramid, [PRD #261](https://github.com/ssandy33/regress/discussions/261)) and Contract v1 (the frozen OpenAPI contract, [PRD #262](https://github.com/ssandy33/regress/discussions/262)) both shipped and are in active use as Python-side tooling; the only remaining spine work is the [Contract v1 Wave 2.5 polish punch-list](#contract-v1-wave-25--polish-punch-list--in-progress) below. The previously-planned Platform v2 TypeScript backend port was **dropped 2026-07-19** ([milestone #29](https://github.com/ssandy33/regress/milestone/29), [PRD #263](https://github.com/ssandy33/regress/discussions/263), [ADR #264](https://github.com/ssandy33/regress/discussions/264) closed as withdrawn) — no MAJOR (`v2.0.0`) release is planned.
 
 ---
 
