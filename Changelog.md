@@ -4,12 +4,60 @@
 
 Versions that require manual user action on upgrade.
 
+- **[v1.9.4](https://github.com/ssandy33/regress/releases/tag/v1.9.4)** — re-save **Settings → Trading Rules** with the covered-call distance rule at **10%**. Saved `rules_config` rows that store `min_call_distance_pct: 5.0` are not migrated to the new 10% default.
 - **[v1.0.7](https://github.com/ssandy33/regress/releases/tag/v1.0.7)** — users who had previously customized an absolute-dollar per-position sizing cap must **re-set it as a percentage** on Settings → Trading Rules. A one-time blue informational banner explains this on first post-upgrade load (dismissible; dismissal persists). The `rules_config` v1→v2 migration drops the prior dollar value and defaults to **25%** — no honest dollar→percentage conversion exists without knowing account size at migration time. Also: this release ships **CHAIN-UNVERIFIED** — see the post-tag Schwab verification checklist in the [v1.0.7 release notes](https://github.com/ssandy33/regress/releases/tag/v1.0.7).
 - **[v0.5.7.1](https://github.com/ssandy33/regress/releases/tag/v0.5.7.1)** — existing Schwab-connected users must **re-authorize once** so the new token carries the `readonly` scope. Tokens minted before this release will continue to return empty `/transactions` responses. Re-authorize from Settings → Schwab.
 - **[v0.5.3](https://github.com/ssandy33/regress/releases/tag/v0.5.3)** — run `make reconcile-positions ARGS=--apply` (or Settings → Reconcile Journal) to refresh any leg whose synthetic calendar `closed_at` was masking a real resolving trade. No-op if you've already reconciled after [#136](https://github.com/ssandy33/regress/pull/136) / [#137](https://github.com/ssandy33/regress/pull/137) and have no stuck synthetic stamps.
 - **[v0.5.1](https://github.com/ssandy33/regress/releases/tag/v0.5.1)** — run `make reconcile-positions ARGS=--apply` to re-stamp `Trade.closed_at` on legs closed before this fix.
 - **[v0.5.0](https://github.com/ssandy33/regress/releases/tag/v0.5.0)** — run `make reconcile-positions ARGS=--apply` to re-derive position labels and recompute lifecycle state.
 - **[v0.3.0](https://github.com/ssandy33/regress/releases/tag/v0.3.0)** — install the Loki Docker plugin and set `GRAFANA_ADMIN_PASSWORD` before deploying.
+
+---
+
+## v1.9.4 — Covered Call scanner: one consistent 10% rule (2026-10-04)
+
+**The Covered Call scanner now explains the 10% rule the same, correct way in the primer, the rejection messages and the "One rule away" hint. Every rejected strike names the dollar strike that would pass.** This is a patch release on the v1.9 line. It closes [#456](https://github.com/ssandy33/regress/issues/456) (PR [#457](https://github.com/ssandy33/regress/pull/457)). It is a **PATCH** bump under the [Versioning model](https://github.com/ssandy33/regress/wiki/Roadmap#versioning) because it is a backward-compatible bug fix. Tagged [`v1.9.4`](https://github.com/ssandy33/regress/releases/tag/v1.9.4) at [`5f0cfeb`](https://github.com/ssandy33/regress/commit/5f0cfeb2bf39e240c06020feea850c5fcaae2c6d). There is no `v1.9.3` tag. The fix planned for v1.9.3, the dashboard badge fix ([#436](https://github.com/ssandy33/regress/issues/436)), reaches prod in this tag.
+
+### Fixed
+
+- **Covered Call scanner: one consistent 10% rule** ([#456](https://github.com/ssandy33/regress/issues/456), PR [#457](https://github.com/ssandy33/regress/pull/457)). The rule is **strike ≥ cost basis × 1.10**. The existing `min_call_distance_pct` trading rule is now the only place that sets it, and its **default goes from 5 to 10**. Worked example for ticker F (basis $13.21): the required strike is **$14.53**.
+  - Primer: "~90% of cost basis" becomes "at least 110% of your cost basis, so if your shares are called away, you lock in at least a 10% gain."
+  - $10.00 strike, before: "Strike sits -24.3% above your $13.21 basis…" plus a separate cost-basis failure, so the strike was counted twice. Now: "Strike $10.00 is 24.3% below your $13.21 basis. Your 10% rule needs a strike of at least $14.53." It counts as one failure.
+  - $12.99 strike: the "One rule away" hint now appears: "Would pass — strike $12.99 is 1.7% below your $13.21 basis. Your 10% rule needs a strike of at least $14.53."
+  - **Cent-precision math** (Decimal, half-up) fixes an older float bug: an $11.00 strike on a $10.00 basis used to fail the rule.
+  - The `below_cost_basis` check is folded into the 10% rule, not removed. It is hidden only when the 10% rule already rejected the strike and the floor is no stricter than the 10% margin.
+- **Dashboard: the reconcile badge now sits inside the Account value tile, and the tiles are the same height again** ([#436](https://github.com/ssandy33/regress/issues/436), PR [#442](https://github.com/ssandy33/regress/pull/442)). This fix has been on QA since 2026-07-30 and reaches prod in this release.
+
+### Notes — prod safety
+
+- **Post-deploy ops step:** saved `rules_config` rows that store `min_call_distance_pct: 5.0` are **not migrated**. Re-save **Settings → Trading Rules** at 10% on prod. The scanner page is not affected because it sends its own value.
+- **Not breaking.** Response shapes are unchanged. The OpenAPI snapshot and the generated types changed only one default value and one docstring. No prod DB table gained columns, so the [#424](https://github.com/ssandy33/regress/issues/424) `create_all` gap does not apply.
+- **The QA sign-off gate was skipped for this release at the user's explicit request.** Prod still received the exact image digest that QA deployed.
+
+### Also in this tag
+
+- CI: the Playwright shakedown now runs against a real backend and waits for a health check before testing ([#434](https://github.com/ssandy33/regress/pull/434)).
+- Dependency bumps:
+  - next 16.2.6 → 16.3.8 ([#440](https://github.com/ssandy33/regress/pull/440), [#453](https://github.com/ssandy33/regress/pull/453))
+  - next-auth ([#441](https://github.com/ssandy33/regress/pull/441))
+  - axios → 1.20.0 ([#435](https://github.com/ssandy33/regress/pull/435), [#451](https://github.com/ssandy33/regress/pull/451))
+  - pyjwt → 2.15.0 ([#450](https://github.com/ssandy33/regress/pull/450))
+  - ws, nanoid, browserslist, brace-expansion and @babel/core ([#432](https://github.com/ssandy33/regress/pull/432), [#445](https://github.com/ssandy33/regress/pull/445), [#446](https://github.com/ssandy33/regress/pull/446), [#454](https://github.com/ssandy33/regress/pull/454), [#455](https://github.com/ssandy33/regress/pull/455))
+
+### Verification
+
+- **QA:** Deploy run [`37271831947`](https://github.com/ssandy33/regress/actions/runs/37271831947) on `5f0cfeb` succeeded and recorded the `qa-deployed-digests` artifact. It needed two reruns of the failed jobs because of the Schemathesis contract-test flake described below.
+- **Prod:** Deploy run [`37273113381`](https://github.com/ssandy33/regress/actions/runs/37273113381), triggered by publishing the release, needed one rerun of the failed jobs for the same flake.
+  - `promote-prod` re-tagged the QA-validated digests to `v1.9.4` with **MISMATCH=0**.
+  - `deploy-prod` reported `digest-assert OK` for backend `sha256:5677ae1e…39868329` and frontend `sha256:0ea055fb…0b74ff1`.
+  - The smoke gate returned HTTP 200.
+  - Prod moved from v1.9.2 to v1.9.4 with **no rebuild**.
+- **Post-deploy checks** on `regression.shawnjsandy.com`: `/api/health` returned **200** with logging healthy and no flush error. An unauthenticated `GET /api/dashboard` returned **401**.
+- **CI flake seen during this release:** `tests/contract/test_contract_master.py` failed intermittently on `PUT /api/journal/positions/{position_id}` and `PUT /api/positions/{position_id}/research/thesis`. In both cases the fuzzer sent a malformed JSON body and FastAPI answered with a 400 that the API spec doesn't list. This is the same pattern as the existing Group E exclusions. The likely trigger is the unpinned `schemathesis>=4.0,<5` requirement, which moved from 4.24.x to 4.29.2. It is unrelated to this release's code.
+
+### Refs
+
+Closed: [#456](https://github.com/ssandy33/regress/issues/456) · PR: [#457](https://github.com/ssandy33/regress/pull/457) · Also shipped: [#442](https://github.com/ssandy33/regress/pull/442) (closes [#436](https://github.com/ssandy33/regress/issues/436)) · Release: [v1.9.4](https://github.com/ssandy33/regress/releases/tag/v1.9.4)
 
 ---
 
